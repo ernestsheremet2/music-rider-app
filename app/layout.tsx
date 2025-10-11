@@ -25,6 +25,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" type="image/svg+xml" href="/branding/icon.svg" />
+        <link rel="icon" type="image/svg+xml" sizes="192x192" href="/branding/icon.svg" />
+        <link rel="apple-touch-icon" href="/branding/icon.svg" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         style={{ flex: 1 }}
