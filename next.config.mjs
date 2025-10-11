@@ -1,4 +1,11 @@
 import { withGluestackUI } from '@gluestack/ui-next-adapter';
+import nextPWA from '@ducanh2912/next-pwa';
+
+const withPWA = nextPWA({
+  dest: "public",
+  disable: process.env.NODE_ENV === 'development',
+});
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export', // for SPA build
@@ -11,4 +18,4 @@ const nextConfig = {
   transpilePackages: [],
 };
 
-export default withGluestackUI(nextConfig);
+export default withPWA(withGluestackUI(nextConfig));
