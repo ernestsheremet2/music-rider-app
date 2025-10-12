@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: 'Artist Rider',
   description: 'Music Tech Translator',
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
