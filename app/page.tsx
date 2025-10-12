@@ -1,7 +1,7 @@
 'use client';
 
 import EmptyPage from '@/components/empty-page';
-import { Fab, FabLabel } from '@/components/ui/fab';
+import { Fab, FabLabel } from '@/components/ui';
 import Link from 'next/link';
 import React, { FC, JSX } from 'react';
 
