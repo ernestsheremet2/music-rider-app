@@ -1,24 +1,17 @@
 'use client';
 
 import EmptyPage from '@/components/empty-page';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 import React, { FC, JSX } from 'react';
 
 const Page: FC = (): JSX.Element => {
   return (
     <>
       <EmptyPage pageName={'Home'}>
-        {/*<Fab*/}
-        {/*  size="md"*/}
-        {/*  placement="bottom center"*/}
-        {/*  isHovered={false}*/}
-        {/*  isDisabled={false}*/}
-        {/*  isPressed={false}*/}
-        {/*>*/}
-        {/*  <Link href={'/rider'}>*/}
-        {/*    /!*<FabIcon as={AddIcon} />*!/*/}
-        {/*    <FabLabel>Go To Rider</FabLabel>*/}
-        {/*  </Link>*/}
-        {/*</Fab>*/}
+        <Link className={'absolute bottom-8'} href={'/rider'}>
+          <Button variant="default">Go To Rider</Button>
+        </Link>
       </EmptyPage>
     </>
   );
