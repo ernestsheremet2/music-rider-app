@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'Rider',
     description: 'Music Tech Translator',
     start_url: '/',
-    display: 'fullscreen',
+    display: 'standalone',
     background_color: '#ffffff',
     theme_color: '#07689f',
     icons: [
