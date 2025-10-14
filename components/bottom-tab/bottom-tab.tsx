@@ -1,48 +1,38 @@
 'use client';
 
 import { HStack, Pressable, Text } from '@/components/ui';
-import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { type FC, useState } from 'react';
 
-const tabs = [
-  {
-    label: 'Group',
-    link: '',
-  },
-  {
-    label: 'Instruments',
-    link: '',
-  },
-  {
-    label: 'Monitors',
-    link: '',
-  },
-  {
-    label: 'Stage plan',
-    link: '',
-  },
-  {
-    label: 'PA System/FOH',
-    link: '',
-  },
-];
+export type TabItem = {
+  label: string;
+  path: string;
+}
 
-const BottomTab = () => {
-  const [selectedTab, setSelectedTab] = useState(tabs[0].label);
+interface BottomTabProps {
+  tabs: TabItem[];
+}
+
+const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
+  const pathname = usePathname();
+
+  const getTabPathname = (tabPath: string): string => `/rider/${tabPath}`;
 
   return (
     <HStack className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full p-1.5 items-center border border-outline-200">
       {tabs.map(tab => (
-        <Pressable
-          key={tab.label}
+        <Link
+          key={tab.path}
           className={`rounded-full px-3 py-1.5 ${
-            selectedTab === tab.label ? 'bg-background-100' : 'bg-transparent'
+            pathname === getTabPathname(tab.path) ? 'bg-background-100' : 'bg-transparent'
           }`}
-          onPress={() => setSelectedTab(tab.label)}
+          href={getTabPathname(tab.path)}
         >
-          <Text size="sm" className="font-medium">
+          <div className="text-sm font-medium">
             {tab.label}
-          </Text>
-        </Pressable>
+          </div>
+        </Link>
       ))}
     </HStack>
   );
