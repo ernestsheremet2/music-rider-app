@@ -1,4 +1,3 @@
-import { withGluestackUI } from '@gluestack/ui-next-adapter';
 import nextPWA from '@ducanh2912/next-pwa';
 
 const withPWA = nextPWA({
@@ -50,4 +49,4 @@ const nextConfig = {
   transpilePackages: [],
 };
 
-export default withPWA(withGluestackUI(nextConfig));
+export default withPWA(nextConfig);

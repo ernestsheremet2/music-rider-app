@@ -1,4 +1,4 @@
-import { Heading } from '@/components/ui/heading';
+import { TypographyH1 } from '@/components/ui/typography';
 import React, { FC, JSX } from 'react';
 
 interface EmptyPageProp {
@@ -9,7 +9,7 @@ interface EmptyPageProp {
 const EmptyPage: FC<EmptyPageProp> = ({ pageName, children }): JSX.Element => {
   return (
     <div className={'flex items-center justify-center h-full w-full'}>
-      <Heading>{pageName}</Heading>
+      <TypographyH1>{pageName}</TypographyH1>
 
       {children}
     </div>
