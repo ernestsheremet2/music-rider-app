@@ -1,4 +1,5 @@
 import nextPWA from '@ducanh2912/next-pwa';
+import type { NextConfig } from 'next';
 
 const withPWA = nextPWA({
   dest: "public",
@@ -38,7 +39,7 @@ const withPWA = nextPWA({
 });
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
   output: 'export', // for SPA build
   eslint: {
     ignoreDuringBuilds: true,
