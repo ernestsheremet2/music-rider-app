@@ -38,7 +38,6 @@ const withPWA = nextPWA({
   // ],
 });
 
-/** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
   output: 'export', // for SPA build
   eslint: {
