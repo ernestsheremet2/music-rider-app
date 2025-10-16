@@ -43,6 +43,7 @@ jobs:
         password: ${{ secrets.FTP_PASSWORD }}
         local-dir: out/
         server-dir: 'artist-rider.com/'
+#        dangerous-clean-slate: true
 
     - name: Send Telegram Message
       uses: appleboy/telegram-action@master
