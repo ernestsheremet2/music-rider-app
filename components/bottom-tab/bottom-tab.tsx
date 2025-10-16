@@ -38,11 +38,11 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
                   <Tooltip>
                     <TooltipTrigger>
                       <>
+                        {/*transition-all duration-30 ease-in-out*/}
                         <div
                           className={`
                             relative flex flex-col items-center justify-center
                             px-3 py-2 rounded-xl min-w-[60px]
-                            transition-all duration-30 ease-in-out
                             ${
                             isActive
                               ? 'text-white shadow-lg scale-105'
@@ -58,10 +58,11 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
                               : {}
                           }
                         >
+                          {/*transition-all duration-30*/}
                           <div
-                            className={`transition-all duration-30
-                              ${isActive ? 'scale-110' : 'group-hover:scale-105'}
-                            `}
+                            // className={`
+                            //   ${isActive ? 'scale-110' : 'group-hover:scale-105'}
+                            // `}
                           >
                             <div className="w-6 h-6 flex items-center justify-center">
                               {tab.icon}
@@ -91,9 +92,9 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
                       </>
                     </TooltipTrigger>
 
-                    <TooltipContent>
-                      <p>{tab.label}</p>
-                    </TooltipContent>
+                    {/*<TooltipContent>*/}
+                    {/*  <p>{tab.label}</p>*/}
+                    {/*</TooltipContent>*/}
                   </Tooltip>
                 </Link>
               );

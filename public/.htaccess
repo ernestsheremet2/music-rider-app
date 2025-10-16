@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# Redirect requests for non-existent files/directories to index.html (or specific dynamic route)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /index.html [L]
+
+# Optional: Remove .html extension for cleaner URLs
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)\.html$ /$1 [R=301,L]
+
+# Optional: Enforce/remove trailing slashes (adjust as needed)
+# RewriteCond %{REQUEST_URI} !(\.[a-zA-Z0-9]{1,5}|/)$
+# RewriteRule ^(.*)$ /$1/ [R=301,L]
