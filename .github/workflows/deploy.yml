@@ -57,4 +57,4 @@ jobs:
           
           Changes:
           https://github.com/${{ github.repository }}/commit/${{github.sha}}
-          Site: https://artist-rider.com
+          app: https://artist-rider.com
