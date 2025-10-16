@@ -46,3 +46,5 @@ sw.js
 workbox-*.js
 worker-*.js
 swe-worker-*.js
+
+*.log

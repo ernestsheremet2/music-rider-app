@@ -40,7 +40,7 @@ const withPWA = nextPWA({
 
 const nextConfig: NextConfig = {
   output: 'export', // for SPA build
-  trailingSlash: true,
+  trailingSlash: true, // for SEO and reload PWA
 
   eslint: {
     ignoreDuringBuilds: true,
