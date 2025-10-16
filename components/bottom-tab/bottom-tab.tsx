@@ -7,7 +7,7 @@ import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 
 export type TabItem = {
   label: string;
-  path: string;
+  path: string; // TODO type path by AppPaths
   icon: React.ReactNode;
 };
 
@@ -17,8 +17,6 @@ interface BottomTabProps {
 
 const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
   const pathname = usePathname();
-
-  const getTabPathname = (tabPath: string): string => `/riders/${tabPath}`;
 
   return (
     <>
@@ -31,10 +29,10 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
         <div className="bg-white/90 border border-gray-200/10 rounded-2xl p-2">
           <div className="flex justify-between items-center space-x-1">
             {tabs.map(tab => {
-              const isActive = pathname === getTabPathname(tab.path);
+              const isActive = pathname === tab.path;
 
               return (
-                <Link key={tab.path} href={getTabPathname(tab.path)} className="relative group">
+                <Link key={tab.path} href={tab.path} className="relative group">
                   <Tooltip>
                     <TooltipTrigger>
                       <>

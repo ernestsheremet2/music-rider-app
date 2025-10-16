@@ -1,5 +1,8 @@
-import nextPWA from '@ducanh2912/next-pwa';
 import type { NextConfig } from 'next';
+import nextPWA from '@ducanh2912/next-pwa';
+import nextRoutes from "nextjs-routes/config";
+
+const withRoutes = nextRoutes();
 
 const withPWA = nextPWA({
   dest: "public",
@@ -41,6 +44,8 @@ const withPWA = nextPWA({
 const nextConfig: NextConfig = {
   output: 'export', // for SPA build
   trailingSlash: true, // for SEO and reload PWA
+
+  reactStrictMode: true, // for typed NextRoutes
 
   eslint: {
     ignoreDuringBuilds: true,
@@ -91,4 +96,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPWA(nextConfig);
+export default withRoutes(withPWA(nextConfig));

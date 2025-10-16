@@ -6,7 +6,6 @@ const pallete = {
   red: '#ac3c44',
   green: '#09732b',
 
-
   grayDark: '#3c4856',
   grayLite: '#a0acbd',
 }

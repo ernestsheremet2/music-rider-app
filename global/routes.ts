@@ -28,7 +28,7 @@
 
 export const AppPaths = {
   rider: {
-    path: '/rider/',
+    path: '/riders/',
     group: {
       path: 'group/',
     },
@@ -48,4 +48,8 @@ export const AppPaths = {
   productDetail: (id: string) => ({ path: `/product/${id}` }),
 } as const;
 
+type RiderPathKeys = Exclude<keyof typeof AppPaths.rider, 'path'>
+
 // throw new Error(`Invalid route: ${route}`);
+
+export const getRiderPath = (key: RiderPathKeys): string => AppPaths.rider.path + AppPaths.rider[key].path;
