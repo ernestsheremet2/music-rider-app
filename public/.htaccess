@@ -1,8 +1,10 @@
-    RewriteEngine On
-    RewriteBase /
-
-    # Check if the requested file without .html exists with .html extension
-    RewriteCond %{REQUEST_FILENAME} !-f
+#    RewriteEngine On
+#    RewriteBase /
+#
+#    # Check if the requested file without .html exists with .html extension
+#    RewriteCond %{REQUEST_FILENAME} !-f
 #    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
-    RewriteRule ^(.*)$ /$1.html [L]
+#    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+#    RewriteRule ^(.*)$ /$1.html [L]
+#
+#    DirectorySlash Off
