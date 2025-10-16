@@ -25,11 +25,11 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
       {/* Backdrop blur effect */}
       {/*<div className="fixed bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white/80 to-transparent backdrop-blur-sm pointer-events-none" />*/}
 
-      {/* Main tab container */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+      {/* Main tab container  max-w-2xl */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-16px)] max-w-md">
         {/*backdrop-blur-xl shadow-lg shadow-gray-200/20*/}
         <div className="bg-white/90 border border-gray-200/10 rounded-2xl p-2">
-          <div className="flex items-center space-x-1">
+          <div className="flex justify-between items-center space-x-1">
             {tabs.map(tab => {
               const isActive = pathname === getTabPathname(tab.path);
 
@@ -40,26 +40,26 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
                       <>
                         <div
                           className={`
-                        relative flex flex-col items-center justify-center
-                        px-3 py-2 rounded-xl min-w-[60px]
-                        transition-all duration-300 ease-in-out
-                        ${
-                          isActive
-                            ? 'text-white shadow-lg scale-105'
-                            : 'text-gray-600 hover:bg-gray-100 hover:text-gray-800'
-                        }
-                      `}
+                            relative flex flex-col items-center justify-center
+                            px-3 py-2 rounded-xl min-w-[60px]
+                            transition-all duration-30 ease-in-out
+                            ${
+                            isActive
+                              ? 'text-white shadow-lg scale-105'
+                              : 'text-gray-600 hover:bg-gray-100 hover:text-gray-800'
+                          }
+                          `}
                           style={
                             isActive
                               ? {
-                                  backgroundColor: '#07689f',
-                                  boxShadow: '0 10px 25px rgba(7, 104, 159, 0.25)',
-                                }
+                                backgroundColor: '#07689f',
+                                boxShadow: '0 10px 25px rgba(7, 104, 159, 0.25)',
+                              }
                               : {}
                           }
                         >
                           <div
-                            className={`mb-1 transition-all duration-300
+                            className={`transition-all duration-30
                               ${isActive ? 'scale-110' : 'group-hover:scale-105'}
                             `}
                           >
@@ -102,7 +102,7 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
         </div>
 
         {/* Floating shadow */}
-        <div className="absolute inset-0 bg-gray-900/10 rounded-2xl blur-sm scale-95 -z-10" />
+        <div className="absolute inset-0 bg-gray-900/10 rounded-2xl blur-lg scale-95 -z-10" />
       </div>
     </>
   );
