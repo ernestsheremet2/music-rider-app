@@ -10,7 +10,7 @@ const Page: FC = (): JSX.Element => {
   return (
     <>
       <EmptyPage pageName={'Home'}>
-        <Link className={'absolute bottom-8'} href={'/rider'}>
+        <Link className={'absolute bottom-8'} href={'/riders/group'}>
           <Button variant="default">Go To Rider</Button>
         </Link>
       </EmptyPage>

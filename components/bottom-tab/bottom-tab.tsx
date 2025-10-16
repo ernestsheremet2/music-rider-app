@@ -18,7 +18,7 @@ interface BottomTabProps {
 const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
   const pathname = usePathname();
 
-  const getTabPathname = (tabPath: string): string => `/rider/${tabPath}`;
+  const getTabPathname = (tabPath: string): string => `/riders/${tabPath}`;
 
   return (
     <>
