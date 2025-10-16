@@ -49,4 +49,4 @@ const nextConfig: NextConfig = {
   transpilePackages: [],
 };
 
-export default withPWA(nextConfig);
+export default nextConfig;

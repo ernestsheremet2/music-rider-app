@@ -12,7 +12,6 @@ const Page: FC = (): JSX.Element => {
       <EmptyPage pageName={'Home'}>
         <Link className={'absolute bottom-8'} href={'/rider'}>
           <Button variant="default">Go To Rider</Button>
-          <ArrowUpIcon />
         </Link>
       </EmptyPage>
     </>
