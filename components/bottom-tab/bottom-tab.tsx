@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type FC } from 'react';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 
 export type TabItem = {
   label: string;
@@ -44,25 +44,25 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
                             relative flex flex-col items-center justify-center
                             px-3 py-2 rounded-xl min-w-[60px]
                             ${
-                            isActive
-                              ? 'text-white shadow-lg scale-105'
-                              : 'text-gray-600 hover:bg-gray-100 hover:text-gray-800'
-                          }
+                              isActive
+                                ? 'text-white shadow-lg scale-105'
+                                : 'text-gray-600 hover:bg-gray-100 hover:text-gray-800'
+                            }
                           `}
                           style={
                             isActive
                               ? {
-                                backgroundColor: '#07689f',
-                                boxShadow: '0 10px 25px rgba(7, 104, 159, 0.25)',
-                              }
+                                  backgroundColor: '#07689f',
+                                  boxShadow: '0 10px 25px rgba(7, 104, 159, 0.25)',
+                                }
                               : {}
                           }
                         >
                           {/*transition-all duration-30*/}
                           <div
-                            // className={`
-                            //   ${isActive ? 'scale-110' : 'group-hover:scale-105'}
-                            // `}
+                          // className={`
+                          //   ${isActive ? 'scale-110' : 'group-hover:scale-105'}
+                          // `}
                           >
                             <div className="w-6 h-6 flex items-center justify-center">
                               {tab.icon}
