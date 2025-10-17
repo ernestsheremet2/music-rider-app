@@ -13,7 +13,7 @@ const Header: FC = (): JSX.Element => {
 
         <TypographyH3>Page title</TypographyH3>
 
-        <div />
+        <div className={'min-w-8'} />
       </div>
 
       <div className={'absolute bg-white w-full -bottom-1 h-8 rounded-t-4xl'} />
