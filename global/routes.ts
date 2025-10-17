@@ -26,6 +26,8 @@
 //   },
 // } as const;
 
+import { RouteLiteral } from 'nextjs-routes';
+
 export const AppPaths = {
   rider: {
     path: '/riders/',
@@ -52,4 +54,4 @@ type RiderPathKeys = Exclude<keyof typeof AppPaths.rider, 'path'>
 
 // throw new Error(`Invalid route: ${route}`);
 
-export const getRiderPath = (key: RiderPathKeys): string => AppPaths.rider.path + AppPaths.rider[key].path;
+export const getRiderPath = (key: RiderPathKeys): RouteLiteral => AppPaths.rider.path + AppPaths.rider[key].path;

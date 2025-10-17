@@ -8,7 +8,7 @@ interface EmptyPageProp {
 
 const EmptyPage: FC<EmptyPageProp> = ({ pageName, children }): JSX.Element => {
   return (
-    <div className={'flex items-center justify-center h-full w-full'}>
+    <div className={'flex flex-col gap-6 items-center justify-center h-full w-full'}>
       <TypographyH1>{pageName}</TypographyH1>
 
       {children}
