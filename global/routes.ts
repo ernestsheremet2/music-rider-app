@@ -80,12 +80,14 @@ export const PathTwo = {
 type RoutesType<T> = {
   [K in keyof T]: T[K] extends string
     ? `${K & string}/`
-    : T[K] extends object
-      ? `${K & string}/${RoutesType<T[K]> & string}`
+    : T[K] extends Record<string, unknown>
+      ? `${K & string}/${RoutesType<T[K]>}`
       : never;
 }[keyof T];
 
-type ActuacRoutes = `/${RoutesType<typeof PathTwo>}`;
+type ActualRoutes = `/${RoutesType<typeof PathTwo>}`;
+
+export const p = (path: ActualRoutes) => path;
 
 export const AppPaths = {
   rider: {
