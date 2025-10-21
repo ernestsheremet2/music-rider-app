@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Locale } from '@/types/localization';
+import { TranslationKey } from '@/types/translation-keys';
 
 /**
  * Custom hook for translations with better TypeScript support
@@ -20,7 +21,7 @@ export const useI18n = () => {
   };
 
   // Typed translation function
-  const translate = (key: string, options?: Record<string, unknown>): string => {
+  const translate = (key: TranslationKey, options?: Record<string, unknown>): string => {
     return t(key, options) as string;
   };
 
