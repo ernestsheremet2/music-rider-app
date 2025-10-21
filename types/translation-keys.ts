@@ -1,4 +1,4 @@
-import { enTranslations, TranslationStructure } from '@/data/locales/en';
+import { enTranslations } from '@/data/locales/en';
 
 // Helper type to extract nested keys as dot notation
 type NestedKeyOf<T> = {

@@ -26,11 +26,72 @@
 //   },
 // } as const;
 
-import { RouteLiteral } from 'nextjs-routes';
+import { type Route } from 'nextjs-routes';
+import { KebabCase } from 'type-fest';
+
+export type FileSystemRoutes = Route['pathname'];
+
+type Path = {
+  path: string;
+  children?: Path[];
+};
+
+export const paths: Path[] = [
+  {
+    path: 'riders',
+    children: [
+      {
+        path: 'group',
+      },
+      {
+        path: 'instruments',
+      },
+      {
+        path: 'monitors',
+      },
+      {
+        path: 'stage-plan',
+      },
+      {
+        path: 'pa-system-foh',
+      },
+    ],
+  },
+] as const;
+
+type PathTwoRoute = {
+  [key: string]: {
+    childrens: PathTwoRoute;
+  } | string | ((id: string) => string);
+}
+
+export const PathTwo = {
+  riders: {
+    childrens: {
+      group: '',
+      instruments: '',
+      monitors: '',
+      ['stage-plan']: '',
+      ['pa-system-foh']: '',
+    }
+  },
+  // productDetail: (id: string) => (`/product/${id}`),
+} as const satisfies PathTwoRoute;
+
+type RoutesType<T> = {
+  [K in keyof T]: T[K] extends string
+    ? `${K & string}/`
+    : T[K] extends object
+      ? `${K & string}/${RoutesType<T[K]['childrens']> & string}`
+      : never;
+}[keyof T];
+
+type ActuacRoutes = `/${RoutesType<typeof PathTwo>}`;
 
 export const AppPaths = {
   rider: {
     path: '/riders/',
+
     group: {
       path: 'group/',
     },
@@ -50,8 +111,9 @@ export const AppPaths = {
   productDetail: (id: string) => ({ path: `/product/${id}` }),
 } as const;
 
-type RiderPathKeys = Exclude<keyof typeof AppPaths.rider, 'path'>
+type RiderPathKeys = Exclude<keyof typeof AppPaths.rider, 'path'>;
 
 // throw new Error(`Invalid route: ${route}`);
 
-export const getRiderPath = (key: RiderPathKeys): RouteLiteral => AppPaths.rider.path + AppPaths.rider[key].path;
+export const getRiderPath = (key: RiderPathKeys): FileSystemRoutes =>
+  AppPaths.rider.path + AppPaths.rider[key].path;

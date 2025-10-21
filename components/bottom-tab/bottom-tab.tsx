@@ -7,10 +7,11 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip
 import { RouteLiteral } from 'nextjs-routes';
 import { useI18n } from '@/hooks/useI18n';
 import { TranslationKey } from '@/types/translation-keys';
+import { FileSystemRoutes } from '@/global/routes';
 
 export type TabItem = {
   labelTransKey: TranslationKey;
-  path: RouteLiteral;
+  path: FileSystemRoutes;
   icon: ReactNode;
 };
 

@@ -2,7 +2,9 @@ import type { NextConfig } from 'next';
 import nextPWA from '@ducanh2912/next-pwa';
 import nextRoutes from "nextjs-routes/config";
 
-const withRoutes = nextRoutes();
+const withRoutes = nextRoutes({
+  outDir: "types",
+});
 
 const withPWA = nextPWA({
   dest: "public",
