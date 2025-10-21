@@ -1,65 +1,16 @@
 import EmptyPage from '@/components/empty-page';
 import React, { FC, JSX } from 'react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import TemplateCard from '@/app/riders/group/componants/template-card';
 import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
-import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 
 const Page: FC = (): JSX.Element => {
   return (
     <EmptyPage pageName={'Group'}>
-      <Card className={'w-full'}>
-        <CardHeader>
-          <CardTitle>Share this document</CardTitle>
-          <CardDescription>Anyone with the link can view this document.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex space-x-2">
-            <Input value="http://example.com/link/to/document" readOnly />
-            <Button variant="secondary" className="shrink-0">
-              Copy Link
-            </Button>
-          </div>
-
-          <Separator className="my-4" />
-
-          <div className="space-y-4">
-            <div className="text-sm font-medium">People with access</div>
-            <div className="grid gap-6">
-              <div className="flex items-center justify-between space-x-4">
-                <div className="flex items-center space-x-4">
-                  <Avatar>
-                    <AvatarImage src="/avatars/03.png" />
-                    <AvatarFallback>OM</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="text-sm font-medium leading-none">Olivia Martin</p>
-                    <p className="text-sm text-muted-foreground">m@example.com</p>
-                  </div>
-                </div>
-
-                <Select defaultValue="">
-                  <SelectTrigger className="ml-auto w-[110px]">
-                    <SelectValue placeholder="Select" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="edit">Can edit</SelectItem>
-                    <SelectItem value="view">Can view</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="grid w-full max-w-sm items-center gap-3">
+        <Label htmlFor="groupName">Group Name</Label>
+        <Input id="groupName" type="file" />
+      </div>
     </EmptyPage>
   );
 };

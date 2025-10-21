@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import '../global/styles/index.scss';
 import Header from '@/components/header/header';
+import { ReactNode } from 'react';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en">
@@ -29,7 +30,7 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/branding/icon.svg" />
         <link rel="icon" type="image/svg+xml" sizes="192x192" href="/branding/icon.svg" />
         <link rel="apple-touch-icon" href="/branding/icon.svg" />
-        <meta name="theme-color" content="#07689f" />
+        {/*<meta name="theme-color" content="#07689f" />*/}
       </head>
 
       <body
@@ -37,7 +38,7 @@ export default function RootLayout({
         style={{ flex: 1 }}
       >
         <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll">
-          <Header />
+          {/*<Header />*/}
           {children}
         </div>
       </body>
