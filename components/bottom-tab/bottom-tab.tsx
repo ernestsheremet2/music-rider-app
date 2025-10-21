@@ -6,9 +6,10 @@ import { ReactNode, type FC } from 'react';
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { RouteLiteral } from 'nextjs-routes';
 import { useI18n } from '@/hooks/useI18n';
+import { TranslationKey } from '@/types/translation-keys';
 
 export type TabItem = {
-  labelTransKey: string; // Optional translation key
+  labelTransKey: TranslationKey;
   path: RouteLiteral;
   icon: ReactNode;
 };

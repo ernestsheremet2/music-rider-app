@@ -5,6 +5,7 @@ import { TranslationKey } from '@/types/translation-keys';
 /**
  * Custom hook for translations with better TypeScript support
  */
+
 export const useI18n = () => {
   const { t, i18n } = useTranslation();
 
@@ -20,7 +21,6 @@ export const useI18n = () => {
     return i18n.hasResourceBundle(language, 'translation');
   };
 
-  // Typed translation function
   const translate = (key: TranslationKey, options?: Record<string, unknown>): string => {
     return t(key, options) as string;
   };
