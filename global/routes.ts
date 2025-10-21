@@ -61,18 +61,20 @@ export const paths: Path[] = [
 
 type PathTwoRoute = {
   [key: string]:
-    | PathTwoRoute
+    | { children: PathTwoRoute }
     | string
     | ((id: string) => string);
 };
 
 export const PathTwo = {
   riders: {
-    group: '',
-    instruments: '',
-    monitors: '',
-    ['stage-plan']: '',
-    ['pa-system-foh']: '',
+    children: {
+      group: '',
+      instruments: '',
+      monitors: '',
+      ['stage-plan']: '',
+      ['pa-system-foh']: '',
+    }
   },
   productDetail: (id: string) => (`/product/${id}`),
 } as const satisfies PathTwoRoute;
@@ -80,14 +82,14 @@ export const PathTwo = {
 type RoutesType<T> = {
   [K in keyof T]: T[K] extends string
     ? `${K & string}/`
-    : T[K] extends Record<string, unknown>
-      ? `${K & string}/${RoutesType<T[K]>}`
+    : T[K] extends Record<'children', unknown>
+      ? `${K & string}/${RoutesType<T[K]['children']>}`
       : never;
 }[keyof T];
 
 type ActualRoutes = `/${RoutesType<typeof PathTwo>}`;
 
-export const p = (path: ActualRoutes) => path;
+export const p = (path: ActualRoutes): ActualRoutes => path;
 
 export const AppPaths = {
   rider: {
