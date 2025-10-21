@@ -23,7 +23,7 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
 
   return (
     <div className="mob-container fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
-      <div className="bg-white/90 border border-gray-200/10 rounded-2xl p-2">
+      <div className="relative bg-white/90 border border-gray-200/10 rounded-2xl p-2">
         <div className="flex justify-between items-center space-x-1">
           {tabs.map(tab => {
             const isActive = pathname === tab.path;
@@ -78,10 +78,10 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
             );
           })}
         </div>
-      </div>
 
-      {/* Floating shadow */}
-      <div className="absolute inset-0 bg-gray-900/10 rounded-2xl blur-lg scale-95 -z-10" />
+        {/* Floating shadow */}
+        <div className="absolute inset-0 bg-gray-900/10 rounded-2xl blur-lg scale-95 -z-10" />
+      </div>
     </div>
   );
 };
