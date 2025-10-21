@@ -9,21 +9,20 @@ interface LocaleProviderProps {
 }
 
 export const LocaleProvider: React.FC<LocaleProviderProps> = ({ children }) => {
-  // TODO: move to redux
+  // TODO: implement by Redux
   const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
-    // Wait for i18n to initialize
-    const checkInitialization = () => {
-      if (i18n.isInitialized) {
-        setIsInitialized(true);
-      } else {
-        // Check again after a short delay
-        setTimeout(checkInitialization, 50);
+    // Ensure i18n is properly initialized
+    const initializeI18n = async () => {
+      if (!i18n.isInitialized) {
+        await i18n.init();
       }
+
+      setIsInitialized(true);
     };
 
-    checkInitialization();
+    void initializeI18n();
   }, []);
 
   // Show loading state while i18n initializes TODO: change loader for my

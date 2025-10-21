@@ -7,8 +7,8 @@ import { Locale } from '@/types/localization';
 export const useI18n = () => {
   const { t, i18n } = useTranslation();
 
-  const changeLanguage = (language: Locale) => {
-    i18n.changeLanguage(language);
+  const changeLanguage = async (language: Locale) => {
+    await i18n.changeLanguage(language);
   };
 
   const getCurrentLanguage = (): Locale => {

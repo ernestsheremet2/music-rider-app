@@ -1,5 +1,5 @@
 import React, { FC, JSX } from 'react';
-import { LocaleProvider } from '@/app/providers/locale-provider';
+import { LocaleProvider } from '@/components/providers/locale-provider';
 
 interface ProvidersProps {
   children: React.ReactNode;
