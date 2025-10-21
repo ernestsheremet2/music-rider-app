@@ -21,7 +21,7 @@ const TemplateCard: FC = (): JSX.Element => {
       </CardHeader>
       <CardContent>
         <div className="flex space-x-2">
-          <Input value="http://example.com/link/to/document" readOnly />
+          <Input value="https://example.com/link/to/document" readOnly />
           <Button variant="secondary" className="shrink-0">
             Copy Link
           </Button>

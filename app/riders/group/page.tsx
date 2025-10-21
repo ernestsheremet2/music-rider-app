@@ -1,6 +1,5 @@
 import EmptyPage from '@/components/empty-page';
 import React, { FC, JSX } from 'react';
-import TemplateCard from '@/app/riders/group/componants/template-card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 

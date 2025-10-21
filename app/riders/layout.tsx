@@ -10,27 +10,27 @@ interface LayoutProps {
 const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
   const tabs: TabItem[] = [
     {
-      label: 'Group',
+      labelTransKey: 'navigation.group',
       path: getRiderPath('group'),
       icon: <Users />,
     },
     {
-      label: 'Instruments',
+      labelTransKey: 'navigation.instruments',
       path: getRiderPath('instruments'),
       icon: <Music />,
     },
     {
-      label: 'Monitors',
+      labelTransKey: 'navigation.monitors',
       path: getRiderPath('monitors'),
       icon: <Volume2 />,
     },
     {
-      label: 'Stage plan',
+      labelTransKey: 'navigation.stagePlan',
       path: getRiderPath('stagePlan'),
       icon: <Map />,
     },
     {
-      label: 'PA System/FOH',
+      labelTransKey: 'navigation.paSystemFoh',
       path: getRiderPath('paSystemFoh'),
       icon: <Mic />,
     },

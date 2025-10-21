@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ReactNode, type FC } from 'react';
-import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { RouteLiteral } from 'nextjs-routes';
+import { useI18n } from '@/hooks/useI18n';
 
 export type TabItem = {
-  label: string;
+  labelTransKey: string; // Optional translation key
   path: RouteLiteral;
   icon: ReactNode;
 };
@@ -18,6 +19,7 @@ interface BottomTabProps {
 
 const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
   const pathname = usePathname();
+  const { t } = useI18n();
 
   return (
     <div className="mob-container fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
@@ -53,15 +55,6 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
                         <div>
                           <div className="w-6 h-6 flex items-center justify-center">{tab.icon}</div>
                         </div>
-
-                        {/*<span*/}
-                        {/*  className={`*/}
-                        {/*    text-[10px] font-medium transition-all duration-300 leading-tight*/}
-                        {/*    ${isActive ? 'font-semibold' : 'font-medium'}*/}
-                        {/*  `}*/}
-                        {/*>*/}
-                        {/*  {tab.label}*/}
-                        {/*</span>*/}
                       </div>
 
                       {/* Hover effect */}
@@ -77,9 +70,9 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
                     </>
                   </TooltipTrigger>
 
-                  {/*<TooltipContent>*/}
-                  {/*  <p>{tab.label}</p>*/}
-                  {/*</TooltipContent>*/}
+                  <TooltipContent>
+                    <p>{t(tab.labelTransKey)}</p>
+                  </TooltipContent>
                 </Tooltip>
               </Link>
             );

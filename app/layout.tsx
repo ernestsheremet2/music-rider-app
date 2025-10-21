@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import '../global/styles/index.scss';
 import Header from '@/components/header/header';
+import { LocaleProvider } from '@/app/providers/locale-provider';
 import { ReactNode } from 'react';
+import { HeaderWithLocale } from '@/components/header/header-with-locale';
+import Providers from '@/app/providers/providers';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -37,10 +40,13 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         style={{ flex: 1 }}
       >
-        <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll">
-          {/*<Header />*/}
-          {children}
-        </div>
+        <Providers>
+          <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll">
+            {/*<Header />*/}
+            <HeaderWithLocale />
+            {children}
+          </div>
+        </Providers>
       </body>
     </html>
   );
