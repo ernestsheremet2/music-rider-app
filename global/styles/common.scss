@@ -1,4 +1,13 @@
 // update tailwind container
+html {
+  min-width: 385px;
+  width: 100%;
+}
+
 .container {
   @apply px-4 mx-auto;
+}
+
+.mob-container {
+  @apply px-4 w-screen max-w-md;
 }

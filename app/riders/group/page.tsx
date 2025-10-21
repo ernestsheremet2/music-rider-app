@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 const Page: FC = (): JSX.Element => {
   return (
     <EmptyPage pageName={'Group'}>
-      <Card className={'w-full max-w-[700px]'}>
+      <Card className={'w-full'}>
         <CardHeader>
           <CardTitle>Share this document</CardTitle>
           <CardDescription>Anyone with the link can view this document.</CardDescription>
