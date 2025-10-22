@@ -8,13 +8,11 @@ import { getRiderPath } from '@/global/routes';
 
 const Page: FC = (): JSX.Element => {
   return (
-    <>
-      <EmptyPage pageName={'Home'}>
-        <Link href={getRiderPath('group')} className={'absolute bottom-8'}>
-          <Button variant="default">Go To Rider</Button>
-        </Link>
-      </EmptyPage>
-    </>
+    <EmptyPage pageNameTransKey={'common.home'}>
+      <Link href={getRiderPath('group')} className={'absolute bottom-8'}>
+        <Button variant="default">Go To Rider</Button>
+      </Link>
+    </EmptyPage>
   );
 };
 

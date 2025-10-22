@@ -1,7 +1,14 @@
+import { TranslationKey } from '@/types/translation-keys';
+
 type DynamicRoute = (id: string) => string;
 
 export type Paths = {
-  [key: string]: { children?: Paths } | string | DynamicRoute;
+  [key: string]:
+    | {
+        children?: Paths;
+        titleTransKey?: TranslationKey;
+      }
+    | DynamicRoute;
 };
 
 export type RoutesTypes<T> = {
