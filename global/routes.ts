@@ -1,3 +1,6 @@
+import { type Route } from 'nextjs-routes';
+import { Paths, RoutesTypes } from '@/types/route-types';
+
 // export const ROUTE_METADATA = {
 //   [RIDER_ROUTES.GROUP]: {
 //     title: 'Group Information',
@@ -26,97 +29,26 @@
 //   },
 // } as const;
 
-import { type Route } from 'nextjs-routes';
-import { KebabCase } from 'type-fest';
-
 export type FileSystemRoutes = Route['pathname'];
 
-type Path = {
-  path: string;
-  children?: Path[];
-};
-
-export const paths: Path[] = [
-  {
-    path: 'riders',
-    children: [
-      {
-        path: 'group',
-      },
-      {
-        path: 'instruments',
-      },
-      {
-        path: 'monitors',
-      },
-      {
-        path: 'stage-plan',
-      },
-      {
-        path: 'pa-system-foh',
-      },
-    ],
-  },
-] as const;
-
-type PathTwoRoute = {
-  [key: string]:
-    | { children: PathTwoRoute }
-    | string
-    | ((id: string) => string);
-};
-
-export const PathTwo = {
+export const AppPaths = {
   riders: {
     children: {
-      group: '',
-      instruments: '',
-      monitors: '',
-      ['stage-plan']: '',
-      ['pa-system-foh']: '',
-    }
-  },
-  productDetail: (id: string) => (`/product/${id}`),
-} as const satisfies PathTwoRoute;
-
-type RoutesType<T> = {
-  [K in keyof T]: T[K] extends string
-    ? `${K & string}/`
-    : T[K] extends Record<'children', unknown>
-      ? `${K & string}/${RoutesType<T[K]['children']>}`
-      : never;
-}[keyof T];
-
-type ActualRoutes = `/${RoutesType<typeof PathTwo>}`;
-
-export const p = (path: ActualRoutes): ActualRoutes => path;
-
-export const AppPaths = {
-  rider: {
-    path: '/riders/',
-
-    group: {
-      path: 'group/',
-    },
-    instruments: {
-      path: 'instruments/',
-    },
-    monitors: {
-      path: 'monitors/',
-    },
-    stagePlan: {
-      path: 'stage-plan/',
-    },
-    paSystemFoh: {
-      path: 'pa-system-foh/',
+      group: {},
+      instruments: {},
+      monitors: {},
+      ['stage-plan']: {},
+      ['pa-system-foh']: {},
     },
   },
-  productDetail: (id: string) => ({ path: `/product/${id}` }),
-} as const;
+  productDetail: (id: string) => `/product/${id}`,
+} as const satisfies Paths;
 
-type RiderPathKeys = Exclude<keyof typeof AppPaths.rider, 'path'>;
+export type AppRoute = `/${RoutesTypes<typeof AppPaths>}/`;
+export type RiderRoutesKey = RoutesTypes<typeof AppPaths.riders.children>;
+
+export const p = (path: AppRoute): AppRoute => path;
 
 // throw new Error(`Invalid route: ${route}`);
 
-export const getRiderPath = (key: RiderPathKeys): FileSystemRoutes =>
-  AppPaths.rider.path + AppPaths.rider[key].path;
+export const getRiderPath = (path: RiderRoutesKey): AppRoute => `/riders/${path}/`;

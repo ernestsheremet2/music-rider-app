@@ -26,12 +26,12 @@ const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
     },
     {
       labelTransKey: 'navigation.stagePlan',
-      path: getRiderPath('stagePlan'),
+      path: getRiderPath('stage-plan'),
       icon: <Map />,
     },
     {
       labelTransKey: 'navigation.paSystemFoh',
-      path: getRiderPath('paSystemFoh'),
+      path: getRiderPath('pa-system-foh'),
       icon: <Mic />,
     },
   ];
