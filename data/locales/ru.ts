@@ -1,30 +1,111 @@
 import { TranslationStructure } from '@/types/localization';
 
 export const ruTranslations: TranslationStructure = {
-  navigation: {
-    group: "Группа",
-    instruments: "Инструменты",
-    monitors: "Мониторы",
-    stagePlan: "План сцены",
-    paSystemFoh: "Звук/FOH",
-  },
   common: {
-    loading: "Загрузка...",
-    error: "Ошибка",
-    success: "Успешно",
-    cancel: "Отмена",
-    save: "Сохранить",
-    edit: "Редактировать",
-    delete: "Удалить",
-    add: "Добавить",
-    search: "Поиск",
-    filter: "Фильтр",
-    clear: "Очистить",
-    submit: "Отправить",
-    close: "Закрыть",
-    back: "Назад",
-    next: "Далее",
-    previous: "Предыдущий",
-    home: "Главная",
+    downloadPdf: 'Скачать PDF',
+    save: 'Сохранить',
+    next: 'Далее',
+    create: 'Создать',
+    cancel: 'Отменить',
+    delete: 'Удалить',
+    error: 'Ошибка',
+
+    noElements: 'Нет элементов',
+    items: 'шт.',
+    comingSoon: 'Скоро-скоро...',
   },
-} as const;
+
+  // RIDER TITLES
+  techRiderHead: 'Технический райдер и план сцены',
+  allNeeds: 'Все, что нужно',
+  paSystem: 'Аудио система и пульт',
+  monitorLines: 'Мониторные линии',
+  microphones: 'Микрофоны',
+  backline: 'Оборудование сцены',
+  drumKit: 'Ударная установка',
+  foh: 'Микшерная консоль в зале',
+  extras: 'Дополнительно',
+  contacts: 'Контакты',
+  comment: 'Комментарий',
+  stagePlan: 'Планы сцены',
+  inputList: 'Input list',
+  other: 'Остальное',
+
+  // TABS
+  info: 'Информация',
+  export: 'Экспорт',
+  settings: 'Настройки',
+  group: 'Группа',
+  instruments: 'Инструменты',
+  monitors: 'Мониторы',
+  aboutProgram: 'О программе',
+  help: 'Помощь',
+  donate: 'Донаты',
+
+  // MODALS
+  editMember: 'Редактировать участника',
+  createNewInstrument: 'Создать новый инструмент',
+  editInstrument: 'Редактировать инструмент',
+  editMonitorLine: 'Мониторная линия',
+
+  // GROUP PAGE
+  groupName: 'Название группы',
+  groupParticipants: 'Участники группы',
+  musicians: 'Музыканты',
+
+  // INSTRUMENTS PAGE
+  hideInactiveInstruments: 'Скрывать неактивные инструменты',
+  hideUnassignedInstruments: 'Скрывать неназначенные инструменты',
+
+  // MONITOR PAGE
+  emptyLine: 'Пустая линия',
+
+  // RIDER PAGE
+  monitorsCaption: 'Мы используем {{count}} мониторных миксов',
+  soundEngineer: 'Звукорежиссер',
+  manager: 'Менеджер',
+
+  // FOH PAGE
+  mixerConsole: 'Микшерная консоль',
+  needIpad: 'Нужен планшет для управления цифровой консолью?',
+
+  // SETTINGS PAGE
+  darkTheme: 'Темная тема',
+  easyMode: 'Подсказки',
+  choicePreset: 'Выбор пресета',
+  choiceLanguage: 'Выбор языка',
+  russian: 'Русский',
+  english: 'Английски',
+  resetApplication: 'Сброс настроек',
+
+  // EDIT INSTRUMENT MODAL
+  musician: 'Музыкант',
+  equipment: 'Оборудование',
+  soundSource: 'Источник звука',
+  stands: 'Стойки',
+  watchAnalog: 'Рассматривать аналогичные',
+  optimizeView: 'Оптимизировать вид',
+  active: 'Активный',
+  selectEquipment: 'Выбор оборудования',
+  selectInstruments: 'Выберите инструменты',
+  customInstrumentName: 'Свой имя инструмента',
+
+  // EDIT PARTICIPANT MODAL
+  nameNick: 'Имя / Ник',
+  phone: 'Телефон',
+  email: 'Электронная почта',
+  role: 'Роль',
+  instrument: 'Инструмент',
+
+  // EDIT MONITOR LINE
+  customMonitorLineName: 'Свое имя мониторной линии',
+
+  defaultPASystemDescription: [
+    'Звуковое давление в районе микшерного пульта должно составлять не менее 110дБ. Звуковая система должна обеспечивать хорошее покрытие помещения.',
+    '',
+    'Параметры мощности:',
+    '- 2x6 кВт для площадок вместимостью до 800 человек',
+    '- 2x10 кВт для площадок вместимостью от 800 до 1200 человек',
+    '- Предпочтительны V-Dosc, EAW, Meyer, EV, JBL',
+  ]
+};

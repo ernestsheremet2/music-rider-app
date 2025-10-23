@@ -34,22 +34,22 @@ export type FileSystemRoutes = Route['pathname'];
 export const AppPaths = {
   main: {},
   riders: {
-    titleTransKey: '',
+    titleTransKey: 'techRiderHead',
     children: {
       group: {
-        titleTransKey: 'group.title',
+        titleTransKey: 'group',
       },
       instruments: {
-        titleTransKey: 'instruments.title',
+        titleTransKey: 'instruments',
       },
       monitors: {
-        titleTransKey: 'monitors.title',
+        titleTransKey: 'monitors',
       },
       ['stage-plan']: {
-        titleTransKey: 'stagePlan.title',
+        titleTransKey: 'stagePlan',
       },
       ['pa-system-foh']: {
-        titleTransKey: 'paSystemFoh.title',
+        titleTransKey: 'paSystem',
       },
     },
   },

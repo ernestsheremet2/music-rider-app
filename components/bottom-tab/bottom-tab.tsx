@@ -72,9 +72,9 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
                     </>
                   </TooltipTrigger>
 
-                  <TooltipContent>
-                    <p>{t(tab.labelTransKey)}</p>
-                  </TooltipContent>
+                  {/*<TooltipContent>*/}
+                  {/*  <p>{t(tab.labelTransKey)}</p>*/}
+                  {/*</TooltipContent>*/}
                 </Tooltip>
               </Link>
             );
