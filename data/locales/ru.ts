@@ -1,4 +1,4 @@
-import type { TranslationStructure } from './en';
+import { TranslationStructure } from '@/types/localization';
 
 export const ruTranslations: TranslationStructure = {
   navigation: {

@@ -1,3 +1,5 @@
+import { enTranslations } from '@/data/locales/en';
+
 export enum Locale {
   English = 'en',
   Russian = 'ru'
@@ -10,6 +12,15 @@ export const LocaleLabels: LocalizedString = {
   [Locale.Russian]: 'Русский',
 };
 
-export type LocalizedContent = {
-  [key in Locale]?: string;
-} | string;
+type AllValuesAsString<T> = {
+  [K in keyof T]: T[K] extends string
+    ? string
+    : T[K] extends object
+      ? // ? AllValuesAsString<T[K]>
+      {
+        [Key in keyof T[K]]: string;
+      }
+      : never;
+};
+
+export type TranslationStructure = AllValuesAsString<typeof enTranslations>;

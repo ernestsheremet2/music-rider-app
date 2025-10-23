@@ -1,6 +1,3 @@
-// English translations for Music Rider App
-// Generated from JSON file - maintains type safety with IntelliSense support
-
 export const enTranslations = {
   navigation: {
     group: 'Group',
@@ -29,16 +26,3 @@ export const enTranslations = {
     home: 'Home',
   },
 } as const;
-
-type AllValuesAsString<T> = {
-  [K in keyof T]: T[K] extends string
-    ? string
-    : T[K] extends object
-      ? // ? AllValuesAsString<T[K]>
-        {
-          [Key in keyof T[K]]: string;
-        }
-      : never;
-};
-
-export type TranslationStructure = AllValuesAsString<typeof enTranslations>;
