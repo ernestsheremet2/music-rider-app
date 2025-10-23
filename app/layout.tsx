@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import '../global/styles/index.scss';
-import Header from '@/components/header/header';
-import { LocaleProvider } from '@/components/providers/locale-provider';
 import { ReactNode } from 'react';
 import { HeaderWithLocale } from '@/components/header/header-with-locale';
 import Providers from '@/components/providers/providers';
+import AppMainFunctions from '@/components/app-main-functions/app-main-functions';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -41,6 +40,7 @@ export default function RootLayout({
         style={{ flex: 1 }}
       >
         <Providers>
+          <AppMainFunctions />
           <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll">
             {/*<Header />*/}
             <HeaderWithLocale />

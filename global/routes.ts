@@ -32,7 +32,9 @@ import { Paths, RoutesTypes } from '@/types/route-types';
 export type FileSystemRoutes = Route['pathname'];
 
 export const AppPaths = {
+  main: {},
   riders: {
+    titleTransKey: '',
     children: {
       group: {
         titleTransKey: 'group.title',
@@ -54,7 +56,7 @@ export const AppPaths = {
   productDetail: (id: string) => `/product/${id}`,
 } as const satisfies Paths;
 
-export type AppRoute = `/${RoutesTypes<typeof AppPaths>}/`;
+export type AppRoute = `/${RoutesTypes<Omit<typeof AppPaths, 'main'>>}/`;
 export type RiderRoutesKey = RoutesTypes<typeof AppPaths.riders.children>;
 
 export const p = (path: AppRoute): AppRoute => path;
