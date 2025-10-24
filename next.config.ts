@@ -1,13 +1,8 @@
 import type { NextConfig } from 'next';
 import nextPWA from '@ducanh2912/next-pwa';
-import nextRoutes from "nextjs-routes/config";
-
-const withRoutes = nextRoutes({
-  outDir: "types",
-});
 
 const withPWA = nextPWA({
-  dest: "public",
+  dest: 'public',
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
@@ -94,8 +89,8 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-    ]
+    ];
   },
 };
 
-export default withRoutes(withPWA(nextConfig));
+export default withPWA(nextConfig);

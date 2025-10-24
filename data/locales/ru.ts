@@ -16,13 +16,15 @@ export const ruTranslations: TranslationStructure = {
   },
 
   // RIDER TITLES
+  home: 'Главная',
   techRiderHead: 'Технический райдер и план сцены',
   allNeeds: 'Все, что нужно',
-  paSystem: 'Аудио система и пульт',
   monitorLines: 'Мониторные линии',
   microphones: 'Микрофоны',
   backline: 'Оборудование сцены',
   drumKit: 'Ударная установка',
+  paSystem: 'Аудио система и пульт',
+  paSystemFoh: 'Аудио система / Пульт',
   foh: 'Микшерная консоль в зале',
   extras: 'Дополнительно',
   contacts: 'Контакты',

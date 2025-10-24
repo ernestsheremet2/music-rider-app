@@ -1,4 +1,3 @@
-import { type Route } from 'nextjs-routes';
 import { Paths, RoutesTypes } from '@/types/route-types';
 
 // export const ROUTE_METADATA = {
@@ -29,8 +28,6 @@ import { Paths, RoutesTypes } from '@/types/route-types';
 //   },
 // } as const;
 
-export type FileSystemRoutes = Route['pathname'];
-
 export const AppPaths = {
   main: {},
   riders: {
@@ -53,7 +50,7 @@ export const AppPaths = {
       },
     },
   },
-  productDetail: (id: string) => `/product/${id}`,
+  products: (id: string) => `/product/${id}`,
 } as const satisfies Paths;
 
 export type AppRoute = `/${RoutesTypes<Omit<typeof AppPaths, 'main'>>}/`;

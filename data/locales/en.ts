@@ -14,13 +14,15 @@ export const enTranslations = {
   },
 
   // RIDER TITLES
+  home: 'Home',
   techRiderHead: 'Technical rider & stageplan',
   allNeeds: 'All needs',
-  paSystem: 'P.A.System',
   monitorLines: 'Monitor lines',
   microphones: 'Microphones',
   backline: 'Back Line',
   drumKit: 'Drumkit',
+  paSystem: 'P.A.System',
+  paSystemFoh: 'P.A.System / FOH',
   foh: 'FOH',
   extras: 'Extras',
   contacts: 'Contacts',
