@@ -94,7 +94,7 @@ export const adaptersBuilder = ({
         return {
           id: chain.id,
           title: locale(chain.instrument.name) as string,
-          descr: chain.musicians?.map(m => m.fullName).join(', '),
+          descr: chain.musicians?.map((m: GroupMember) => m.fullName).join(', '),
           trumbUrl: chain.instrument.picture || icons.emptyPhoto,
           // rightText: chain.musicians?.map(m => m.fullName).join(', '),
           is_hidden: !chain.isActive,
@@ -114,7 +114,7 @@ export const adaptersBuilder = ({
             return;
 
           return !!chain.nested?.length
-            ? chain.nested.map(n => getInputListItemsData(n)).flat()
+            ? chain.nested.map((n: EnhancedRiderChain) => getInputListItemsData(n)).flat()
             : getInputListItemsData(chain);
         })
         .flat(),

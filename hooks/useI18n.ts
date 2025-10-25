@@ -36,43 +36,16 @@ export const useI18n = () => {
 };
 
 /**
- * Hook for common translations
- */
-export const useCommonTranslations = () => {
-  const { t } = useI18n();
-
-  return {
-    loading: t('common.loading'),
-    error: t('common.error'),
-    success: t('common.success'),
-    cancel: t('common.cancel'),
-    save: t('common.save'),
-    edit: t('common.edit'),
-    delete: t('common.delete'),
-    add: t('common.add'),
-    search: t('common.search'),
-    filter: t('common.filter'),
-    clear: t('common.clear'),
-    submit: t('common.submit'),
-    close: t('common.close'),
-    back: t('common.back'),
-    next: t('common.next'),
-    previous: t('common.previous'),
-    home: t('common.home'),
-  };
-};
-
-/**
  * Hook for navigation translations
  */
 export const useNavigationTranslations = () => {
   const { t } = useI18n();
 
   return {
-    group: t('navigation.group'),
-    instruments: t('navigation.instruments'),
-    monitors: t('navigation.monitors'),
-    stagePlan: t('navigation.stagePlan'),
-    paSystemFoh: t('navigation.paSystemFoh'),
+    group: t('group'),
+    instruments: t('instruments'),
+    monitors: t('monitors'),
+    stagePlan: t('stagePlan'),
+    paSystemFoh: t('paSystemFoh'),
   };
 };

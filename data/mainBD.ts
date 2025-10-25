@@ -1,4 +1,9 @@
-import { EquipmentItem, type EquipmentItemInRider, EquipmentSetup, IdType } from '@/types/old_types';
+import {
+  EquipmentItem,
+  type EquipmentItemInRider,
+  EquipmentSetup,
+  IdType,
+} from '@/types/old_types';
 import { slugs } from '@/data/slugs';
 import { tags } from '@/data/tags';
 import { generateID } from '@/helpers/BD_helpers';
@@ -7,7 +12,7 @@ import { icons } from '@/data/icons';
 export const bassAmpCategory = {
   // TODO чтобы марка комбика показывалась в коментах, а в title просто басовый комбик, а также вывод коментов здесь
   // интерйес как у обычного оборудования
-}
+};
 
 export const mainBD: EquipmentItem[] = [
   // Equipments
@@ -53,9 +58,10 @@ export const mainBD: EquipmentItem[] = [
     tags: [tags.backline, tags.bass_amp],
     name: ['Bass amp', 'Басовый комбик'],
     descr: 'Gallien-Krueger, Ampeq, Hartke',
-    picture: 'https://sheremetrecords.com/musicrider-ionic/img/iid98a5a2ad5885ea4916aedd57f44923a8-4828420-images-thumbsn13',
+    picture:
+      'https://sheremetrecords.com/musicrider-ionic/img/iid98a5a2ad5885ea4916aedd57f44923a8-4828420-images-thumbsn13',
     inputs: ['jack'],
-    outputs: ['acoustic', 'XLR']
+    outputs: ['acoustic', 'XLR'],
   },
   {
     id: generateID(),
@@ -63,7 +69,8 @@ export const mainBD: EquipmentItem[] = [
     tags: [tags.backline, tags.bass_amp],
     name: ['Walkabout 1x12 Bass Combo'],
     descr: 'Mesa Boogie',
-    picture: 'https://sheremetrecords.com/musicrider-ionic/img/iide1c5aac2b5f83dba8492f2ec5cc1e28b-5232029-images-thumbsn13',
+    picture:
+      'https://sheremetrecords.com/musicrider-ionic/img/iide1c5aac2b5f83dba8492f2ec5cc1e28b-5232029-images-thumbsn13',
   },
   {
     id: 'sel-bass-combo',
@@ -71,7 +78,8 @@ export const mainBD: EquipmentItem[] = [
     tags: [tags.backline, tags.bass_amp],
     name: ['Mark V 112 Custom 3'],
     descr: 'Mesa Boogie',
-    picture: 'https://sheremetrecords.com/musicrider-ionic/img/iid315097506c5dbc726bf524159954dd69-5865609-images-thumbsn13',
+    picture:
+      'https://sheremetrecords.com/musicrider-ionic/img/iid315097506c5dbc726bf524159954dd69-5865609-images-thumbsn13',
   },
   {
     id: generateID(),
@@ -79,7 +87,8 @@ export const mainBD: EquipmentItem[] = [
     tags: [tags.backline, tags.bass_amp],
     name: ['P410D Powerhouse'],
     descr: 'Mesa Boogie',
-    picture: 'https://sheremetrecords.com/musicrider-ionic/img/iid91c3c9d8c574604ceecf62467dd2013d-4442360-images-thumbsn13',
+    picture:
+      'https://sheremetrecords.com/musicrider-ionic/img/iid91c3c9d8c574604ceecf62467dd2013d-4442360-images-thumbsn13',
   },
   {
     id: generateID(),
@@ -87,7 +96,8 @@ export const mainBD: EquipmentItem[] = [
     tags: [tags.backline, tags.bass_amp],
     name: ['Express Plus 5:25'],
     descr: 'Mesa Boogie',
-    picture: 'https://sheremetrecords.com/musicrider-ionic/img/iid98a5a2ad5885ea4916aedd57f44923a8-4828420-images-thumbsn13'
+    picture:
+      'https://sheremetrecords.com/musicrider-ionic/img/iid98a5a2ad5885ea4916aedd57f44923a8-4828420-images-thumbsn13',
   },
   {
     id: generateID(),
@@ -95,7 +105,8 @@ export const mainBD: EquipmentItem[] = [
     tags: [tags.backline, tags.bass_amp],
     name: ['RB-112'],
     descr: 'Ampeg',
-    picture: 'https://sheremetrecords.com/musicrider-ionic/img/iid3c058b89b5ae16452a4469f9bfc77849-5235093-images-thumbsn13'
+    picture:
+      'https://sheremetrecords.com/musicrider-ionic/img/iid3c058b89b5ae16452a4469f9bfc77849-5235093-images-thumbsn13',
   },
   {
     id: 'sel-gtr-amp',
@@ -127,7 +138,7 @@ export const mainBD: EquipmentItem[] = [
     id: 'mixer-console',
     slugs: [slugs.equipment],
     tags: [tags.mixer, tags.foh],
-    name: ['Digital mixing console','Цифровой пульт'],
+    name: ['Digital mixing console', 'Цифровой пульт'],
     descr: 'Beringer, Yamaha, Allen&Heath iLive',
     picture: 'https://m.media-amazon.com/images/I/81Ep6CKhvOL.jpg',
   },
@@ -139,7 +150,8 @@ export const mainBD: EquipmentItem[] = [
     slugs: [slugs.microphones],
     tags: [tags.di_box],
     name: ['D.I.Box mono'],
-    picture: 'https://topmuz.ru/wa-data/public/shop/products/44/50/45044/images/57487/57487.970.jpg',
+    picture:
+      'https://topmuz.ru/wa-data/public/shop/products/44/50/45044/images/57487/57487.970.jpg',
     inputs: ['jack'],
     outputs: ['XLR', 'jack'],
   },
@@ -148,7 +160,8 @@ export const mainBD: EquipmentItem[] = [
     slugs: [slugs.microphones],
     tags: [tags.di_box],
     name: ['D.I.Box stereo'],
-    picture: 'https://topmuz.ru/wa-data/public/shop/products/44/50/45044/images/57487/57487.970.jpg',
+    picture:
+      'https://topmuz.ru/wa-data/public/shop/products/44/50/45044/images/57487/57487.970.jpg',
     inputs: ['jack'],
     outputs: ['XLR', 'jack'],
   },
@@ -285,7 +298,6 @@ export const mainBD: EquipmentItem[] = [
     name: ['Radio', 'Беспроводной'],
   },
 
-
   // EXTRA
 
   {
@@ -364,7 +376,7 @@ export const mainBD: EquipmentItem[] = [
     id: 'mixer-tablet',
     slugs: [slugs.extensions],
     tags: [tags.mixer, tags.extra],
-    name: ['Tablet with software for remote control of the mixer','Планшет с софтом от пульта'],
+    name: ['Tablet with software for remote control of the mixer', 'Планшет с софтом от пульта'],
     picture: 'https://cdn-icons-png.flaticon.com/128/1530/1530273.png',
   },
   {
@@ -411,10 +423,14 @@ export const mainBD: EquipmentItem[] = [
 export const initialEquipmentSetup: EquipmentSetup = {
   count: 1,
   acceptSimilar: true, // from setting in future
-}
+};
 
-export const getEqInBDById = (id: IdType): EquipmentItemInRider | undefined => {
+export const getEqInBDById = (id: IdType): EquipmentItemInRider => {
   const eq = mainBD.find(e => e.id === id);
 
-  return eq ? { ...eq, ...initialEquipmentSetup } : undefined;
+  if (!eq) {
+    throw new Error(`Equipment with id=${id} not found`);
+  }
+
+  return { ...eq, ...initialEquipmentSetup }; // temporary last
 };
