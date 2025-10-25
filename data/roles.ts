@@ -1,4 +1,4 @@
-import { RoleItem } from 'src/data/types';
+import { RoleItem } from '@/types/old_types';
 
 export const rolesData: RoleItem[] = [
   {

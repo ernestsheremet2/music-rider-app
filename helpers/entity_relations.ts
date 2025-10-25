@@ -1,6 +1,5 @@
-import { SlugKey } from 'src/data/slugs';
-import { tags, TagsKey } from 'src/data/tags';
-import { txts } from 'src/data/txts';
+import { SlugKey } from '@/data/slugs';
+import { tags, TagsKey } from '@/data/tags';
 import {
   EnhancedRiderChain,
   EquipmentItemInRider,
@@ -8,10 +7,11 @@ import {
   IdType,
   MonitorLine,
   RiderChain,
-} from 'src/data/types';
-import { enhanceRiderState } from 'src/helpers/enhancers';
-import { locale } from 'src/helpers/locale';
-import store from 'src/redux/store/store';
+} from '@/types/old_types';
+import { enhanceRiderState } from '@/helpers/enhancers';
+import { locale } from '@/helpers/locale';
+import store from '@/redux/store/store';
+import { t } from 'i18next';
 
 export const entityRelationsBuilder = ({
   riderState,
@@ -186,7 +186,7 @@ export const entityRelationsBuilder = ({
   //
 
   const generateMonitorTitle = (m: MonitorLine) =>
-    m?.customName || getInstrumentLabelsByMonitorId(m.id) || `(${locale(txts.EMPTY_LINE)})`;
+    m?.customName || getInstrumentLabelsByMonitorId(m.id) || `(${t('emptyLine')})`;
 
   const generateMonitorDescription = (m: MonitorLine) =>
     m?.customName && getInstrumentLabelsByMonitorId(m.id);

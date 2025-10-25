@@ -1,4 +1,4 @@
-import { SlugKey } from 'src/data/slugs';
+import { SlugKey } from '@/data/slugs';
 
 // NO STORE!
 // or set all array equipment inRider empty to []

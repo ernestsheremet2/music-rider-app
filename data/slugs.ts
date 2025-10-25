@@ -1,4 +1,4 @@
-import { RiderChain } from 'src/data/types';
+import { RiderChain } from '@/types/old_types';
 
 export const slugs = {
   musicianIds: 'musicianIds',

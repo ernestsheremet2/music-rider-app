@@ -1,6 +1,6 @@
-import { getEqInBDById } from 'src/data/mainBD';
-import { EnhancedRiderChain, type MonitorLine, RiderChain } from 'src/data/types';
-import { getMonitorsByIds, getMusiciansByIds } from 'src/helpers/getters';
+import { getEqInBDById } from '@/data/mainBD';
+import { EnhancedRiderChain, type MonitorLine, RiderChain } from '@/types/old_types';
+import { getMonitorsByIds, getMusiciansByIds } from '@/helpers/getters';
 
 /**
  * temporary BE part is here
@@ -18,10 +18,14 @@ export const enhanceRiderState = (rider: RiderChain[]): EnhancedRiderChain[] =>
 
 //
 
-export const enhanceMonitorLine = (line: MonitorLine) => ({
+export const enhanceMonitorLine = (line: MonitorLine): MonitorLine => ({
   ...line,
-  equipment: getEqInBDById(line.equipmentId),
-})
+  ...(line.equipmentId
+    ? {
+        equipment: getEqInBDById(line.equipmentId),
+      }
+    : {}),
+});
 
 export const enhanceMonitors = (monitors: MonitorLine[]) =>
   monitors.map(m => enhanceMonitorLine(m));

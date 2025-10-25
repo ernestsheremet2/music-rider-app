@@ -1,6 +1,6 @@
-import { IdType } from 'src/data/types';
+import { IdType } from '@/types/old_types';
 
-export const getRandomArbitrary = (min, max): number => {
+export const getRandomArbitrary = (min: number, max: number): number => {
   return Math.random() * (max - min) + min;
 }
 

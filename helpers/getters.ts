@@ -1,7 +1,7 @@
-import { rolesData } from 'src/data/roles';
-import { IdType, type MemberRole } from 'src/data/types';
-import { enhanceMonitorLine } from 'src/helpers/enhancers';
-import store from 'src/redux/store/store';
+import { rolesData } from '@/data/roles';
+import { IdType, type MemberRole } from '@/types/old_types';
+import { enhanceMonitorLine } from '@/helpers/enhancers';
+import store from '@/redux/store/store';
 
 export const getMusicianById = (id: IdType) => {
   const musicians = store.getState().musicians;
