@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { monitorsInitial } from '@/data/monitorsInitial';
+import { monitorsInitial } from '@/data/old-structure/monitorsInitial';
 import { IdType } from '@/types/old_types';
 
 const monitorsSlice = createSlice({

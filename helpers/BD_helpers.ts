@@ -6,6 +6,9 @@ export const getRandomArbitrary = (min: number, max: number): number => {
 
 export const generateID = (): IdType => getRandomArbitrary(0, 100).toString();
 
+// if field count is not filled
+export const eCount = (count: number | undefined): number => count ?? 1;
+
 // export const getEquipmentById = (id: IdType) => ({
 //   id: 'sel-bass-combo',
 //   slugs: [slugs.equipment],

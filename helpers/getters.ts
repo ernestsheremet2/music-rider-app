@@ -1,12 +1,16 @@
 import { rolesData } from '@/data/roles';
-import { IdType, type MemberRole } from '@/types/old_types';
+import { GroupMember, IdType, type MemberRole } from '@/types/old_types';
 import { enhanceMonitorLine } from '@/helpers/enhancers';
 import store from '@/redux/store/store';
 
-export const getMusicianById = (id: IdType) => {
-  const musicians = store.getState().musicians;
+export const getMusicianById = (id: IdType): GroupMember => {
+  const musician = store.getState().musicians.find(m => m.id === id);
 
-  return id !== undefined && musicians?.find(m => m.id === id);
+  if (!musician) {
+    throw new Error(`Musician with id=${id} not found`);
+  }
+
+  return musician;
 };
 
 export const getMusiciansByIds = (ids: IdType[] | undefined) => ids?.map(id => getMusicianById(id));
@@ -15,11 +19,18 @@ export const getMusiciansByIds = (ids: IdType[] | undefined) => ids?.map(id => g
 export const getMonitorLineById = (id: IdType) => {
   const monitor = store.getState().monitors.find(m => m.id === id);
 
-  return !!monitor ? enhanceMonitorLine(monitor) : undefined;
-}
+  if (!monitor) {
+    throw new Error(`Monitor with id=${id} not found`);
+  }
 
-export const getMonitorsByIds = (ids: IdType[] | undefined) => ids?.map(id => getMonitorLineById(id));
+  return enhanceMonitorLine(monitor);
+};
 
-export const getRoleBySlug = (slug: MemberRole | undefined) => slug && rolesData.find(r => r.slug === slug)?.label;
+export const getMonitorsByIds = (ids: IdType[] | undefined) =>
+  ids?.map(id => getMonitorLineById(id));
 
-export const getRoleBySlugs = (slugs: MemberRole[] | undefined) => slugs?.map(slug => getRoleBySlug(slug));
+export const getRoleBySlug = (slug: MemberRole | undefined) =>
+  slug && rolesData.find(r => r.slug === slug)?.label;
+
+export const getRoleBySlugs = (slugs: MemberRole[] | undefined) =>
+  slugs?.map(slug => getRoleBySlug(slug));

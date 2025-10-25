@@ -1,3 +1,5 @@
+import { TagsKey } from '@/data/old-structure/tags';
+
 export type IdType = string; // & { _brand: 'id' };
 
 type InputsType = 'jack' | 'XLR' | 'RCA' | 'mini-Jack' | 'acoustic';
@@ -6,7 +8,7 @@ type OutputType = 'jack' | 'XLR' | 'RCA' | 'mini-Jack' | 'acoustic';
 export interface EquipmentItem {
   id: IdType; // required!
   slugs: string[]; // rename to categories
-  tags?: string[]; // TagsKey
+  tags?: TagsKey[]; // TagsKey
   name: LocaleText;
   descr?: string;
   connect?: string;

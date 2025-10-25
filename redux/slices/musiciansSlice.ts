@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { emptyMusician, musiciansInitial } from '@/data/musiciansInitial';
+import { emptyMusician, musiciansInitial } from '@/data/old-structure/musiciansInitial';
 import type { IdType, MemberRole } from '@/types/old_types';
 
 const musiciansSlice = createSlice({
