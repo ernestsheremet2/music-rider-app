@@ -1,5 +1,5 @@
-import { SlugKey } from '@/data/slugs';
-import { tags, TagsKey } from '@/data/tags';
+import { SlugKey } from '@/data/old-structure/slugs';
+import { tags, TagsKey } from '@/data/old-structure/tags';
 import {
   EnhancedRiderChain,
   EquipmentItemInRider,
@@ -12,6 +12,7 @@ import { enhanceRiderState } from '@/helpers/enhancers';
 import { locale } from '@/helpers/locale';
 import store from '@/redux/store/store';
 import { t } from 'i18next';
+import { eCount } from '@/helpers/BD_helpers';
 
 export const entityRelationsBuilder = ({
   riderState,
@@ -39,7 +40,7 @@ export const entityRelationsBuilder = ({
         if (fe.id === e.id) {
           isFound = true;
 
-          return { ...fe, count: fe.count + e.count };
+          return { ...fe, count: eCount(fe.count) + eCount(e.count) }; // undefined = 1
         } else {
           return fe;
         }
@@ -70,11 +71,11 @@ export const entityRelationsBuilder = ({
           'stands',
           'connect',
           'extensions',
-          'monitors',
+          // 'monitors', // have no tags
         ] satisfies (keyof RiderChain)[]
       ).map(key =>
         Array.isArray(chain[key])
-          ? (chain[key] as EquipmentItemInRider[] | MonitorLine[])?.map(e => checkEquipments(e))
+          ? (chain[key] as EquipmentItemInRider[])?.map(e => checkEquipments(e))
           : checkEquipments(chain[key] as EquipmentItemInRider),
       );
     };
@@ -91,22 +92,16 @@ export const entityRelationsBuilder = ({
   };
 
   const findChainsInRider = (key: SlugKey, id: IdType): EnhancedRiderChain[] => {
-    return actualRiderState
-      .map(chain => {
-        const isInclude =
-          !!chain?.[key] && Array.isArray(chain[key])
-            ? (chain[key] as EquipmentItemInRider[] | MonitorLine[] | IdType[])
-                ?.map(v => v?.id || v)
-                .includes(id)
-            : (chain[key] as EquipmentItemInRider)?.id === id;
+    return actualRiderState.flatMap(chain => {
+      const isInclude =
+        !!chain?.[key] && Array.isArray(chain[key])
+          ? chain[key] // as EquipmentItemInRider[] | MonitorLine[] | IdType[]
+              ?.map(v => (v as EquipmentItemInRider | MonitorLine)?.id || v)
+              .includes(id)
+          : (chain[key] as EquipmentItemInRider)?.id === id;
 
-        return (
-          isInclude &&
-          !chain.instrument?.tags.includes(tags.mixer) && // remove in future
-          chain
-        );
-      })
-      .filter(Boolean);
+      return isInclude && !chain.instrument?.tags?.includes(tags.mixer) ? chain : [];
+    });
   };
 
   const getChainsByIds = (ids: IdType[]) => {
@@ -151,14 +146,18 @@ export const entityRelationsBuilder = ({
 
   //
 
-  const getChainByInstrumentId = (id: IdType): EnhancedRiderChain =>
-    findChainsInRider('instrument', id).at(0);
+  const getChainByInstrumentId = (id: IdType): EnhancedRiderChain => {
+    const chain = findChainsInRider('instrument', id).at(0);
+
+    if (!chain) {
+      throw new Error(`Chain with id=${id} not found`);
+    }
+
+    return chain;
+  };
 
   const getMusiciansByInstrumentId = (id: IdType): GroupMember[] =>
-    findChainsInRider('instrument', id)
-      .map(ch => ch?.musicians)
-      .flat()
-      .filter(Boolean);
+    findChainsInRider('instrument', id).flatMap(ch => ch?.musicians ?? []);
 
   const getMusiciansLabelByInstrumentId = (id: IdType): string =>
     getMusiciansByInstrumentId(id)

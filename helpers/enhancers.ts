@@ -1,4 +1,4 @@
-import { getEqInBDById } from '@/data/mainBD';
+import { getEqInBDById } from '@/data/old-structure/mainBD';
 import { EnhancedRiderChain, type MonitorLine, RiderChain } from '@/types/old_types';
 import { getMonitorsByIds, getMusiciansByIds } from '@/helpers/getters';
 

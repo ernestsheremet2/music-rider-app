@@ -1,5 +1,5 @@
-import { icons } from '@/data/icons';
-import { tags } from '@/data/tags';
+import { icons } from '@/data/old-structure/icons';
+import { tags } from '@/data/old-structure/tags';
 import {
   type EnhancedRiderChain,
   EquipmentItemInRider,

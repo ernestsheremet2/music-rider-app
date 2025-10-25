@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { LanguageType } from '@/types/old_types';
 import { patchObject } from '@/helpers/helpers';
 import { PathProps } from '@/types/route-types';
 import { AppPaths } from '@/global/routes';

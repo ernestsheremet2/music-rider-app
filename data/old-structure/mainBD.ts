@@ -4,10 +4,10 @@ import {
   EquipmentSetup,
   IdType,
 } from '@/types/old_types';
-import { slugs } from '@/data/slugs';
-import { tags } from '@/data/tags';
+import { slugs } from '@/data/old-structure/slugs';
+import { tags } from '@/data/old-structure/tags';
 import { generateID } from '@/helpers/BD_helpers';
-import { icons } from '@/data/icons';
+import { icons } from '@/data/old-structure/icons';
 
 export const bassAmpCategory = {
   // TODO чтобы марка комбика показывалась в коментах, а в title просто басовый комбик, а также вывод коментов здесь

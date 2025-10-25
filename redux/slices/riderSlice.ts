@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { riderInitialState } from '@/data/riderInitialState';
-import { slugs } from '@/data/slugs';
+import { slugs } from '@/data/old-structure/slugs';
 import { EquipmentItem, type EquipmentItemInRider, IdType, type RiderChain } from '@/types/old_types';
 import { getIsChainKeyObject } from '@/helpers/helpers';
 

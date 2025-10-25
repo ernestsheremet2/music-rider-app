@@ -1,7 +1,7 @@
-import { icons } from '@/data/icons';
-import { getEqInBDById } from '@/data/mainBD';
-import { slugs } from '@/data/slugs';
-import { tags } from '@/data/tags';
+import { icons } from '@/data/old-structure/icons';
+import { getEqInBDById } from '@/data/old-structure/mainBD';
+import { slugs } from '@/data/old-structure/slugs';
+import { tags } from '@/data/old-structure/tags';
 import { RiderChain } from '@/types/old_types';
 import { generateID } from '@/helpers/BD_helpers';
 
