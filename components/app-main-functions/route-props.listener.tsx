@@ -5,9 +5,12 @@ import { usePathname } from 'next/navigation';
 import { PathProps, PathPropsWithChildren } from '@/types/route-types';
 import { AppPaths } from '@/global/routes';
 import { omit } from 'es-toolkit';
+import { useDispatch } from 'react-redux';
+import { updatePageProps } from '@/redux/slices/appStateSlice';
 
 const RoutePropsListener: FC = (): JSX.Element => {
   const pathname = usePathname();
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const keys = pathname.split('/').filter(Boolean);
@@ -28,7 +31,8 @@ const RoutePropsListener: FC = (): JSX.Element => {
     }
 
     if (routeProps) {
-      console.log(omit(routeProps, ['children']));
+      dispatch(updatePageProps(omit(routeProps, ['children'])));
+      // console.log(omit(routeProps, ['children']));
     }
   }, [pathname]);
 

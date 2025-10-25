@@ -1,0 +1,25 @@
+import {createSlice} from '@reduxjs/toolkit';
+import { RootState } from '@/redux/store/store';
+
+const initialState = {
+  email: 'err',
+}
+
+const userSlice = createSlice({
+  name: 'user',
+  initialState,
+  reducers: {
+    setUser(state, action) {
+      return {...action.payload};
+    },
+    logOut() {
+      return {...initialState};
+    },
+    resetUserState: () => initialState,
+  }
+})
+
+export const { setUser, logOut, resetUserState } = userSlice.actions;
+export const getUser = (state: RootState) => state.user;
+
+export default userSlice;

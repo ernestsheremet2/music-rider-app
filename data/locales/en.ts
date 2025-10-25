@@ -9,6 +9,7 @@ export const enTranslations = {
     error: 'Error',
 
     noElements: 'No elements',
+    noTitle: 'No title',
     items: 'pcs.',
     comingSoon: 'Coming soon',
   },

@@ -1,0 +1,16 @@
+import { IdType } from 'src/data/types';
+
+export const getRandomArbitrary = (min, max): number => {
+  return Math.random() * (max - min) + min;
+}
+
+export const generateID = (): IdType => getRandomArbitrary(0, 100).toString();
+
+// export const getEquipmentById = (id: IdType) => ({
+//   id: 'sel-bass-combo',
+//   slugs: [slugs.equipment],
+//   tags: [tags.backline, tags.bass_amp],
+//   name: ['Mark V 112 Custom 3'],
+//   descr: 'Mesa Boogie',
+//   picture: 'https://sheremetrecords.com/musicrider-ionic/img/iid315097506c5dbc726bf524159954dd69-5865609-images-thumbsn13',
+// });

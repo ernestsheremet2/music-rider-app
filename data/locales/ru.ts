@@ -11,6 +11,7 @@ export const ruTranslations: TranslationStructure = {
     error: 'Ошибка',
 
     noElements: 'Нет элементов',
+    noTitle: 'Нет названия',
     items: 'шт.',
     comingSoon: 'Скоро-скоро...',
   },
@@ -23,7 +24,7 @@ export const ruTranslations: TranslationStructure = {
   microphones: 'Микрофоны',
   backline: 'Оборудование сцены',
   drumKit: 'Ударная установка',
-  paSystem: 'Аудио система и пульт',
+  paSystem: 'Аудио система',
   paSystemFoh: 'Аудио система / Пульт',
   foh: 'Микшерная консоль в зале',
   extras: 'Дополнительно',

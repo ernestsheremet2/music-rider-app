@@ -10,7 +10,7 @@ const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
 
   return (
-    <EmptyPage pageNameTransKey={'group'}>
+    <EmptyPage>
       <div className="grid w-full max-w-sm items-center gap-3">
         <Label htmlFor="groupName">{t('groupName')}</Label>
         <Input id="groupName" type="file" />

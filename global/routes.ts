@@ -29,7 +29,9 @@ import { Paths, RoutesTypes } from '@/types/route-types';
 // } as const;
 
 export const AppPaths = {
-  main: {},
+  main: {
+    titleTransKey: 'home',
+  },
   riders: {
     titleTransKey: 'techRiderHead',
     children: {
@@ -46,7 +48,7 @@ export const AppPaths = {
         titleTransKey: 'stagePlan',
       },
       ['pa-system-foh']: {
-        titleTransKey: 'paSystem',
+        titleTransKey: 'paSystemFoh',
       },
     },
   },
