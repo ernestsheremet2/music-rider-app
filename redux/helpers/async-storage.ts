@@ -8,6 +8,10 @@ export const getSecureStorageItem = <TValue extends StorageValue>(
   initialValue?: TValue,
 ) => {
   try {
+    if (typeof window === 'undefined') {
+      return initialValue; // ?? undefined
+    }
+
     const storageData = localStorage.getItem(key);
 
     if (!storageData) {
@@ -20,6 +24,7 @@ export const getSecureStorageItem = <TValue extends StorageValue>(
     return storageData;
   } catch (err) {
     console.log(err);
+    // return initialValue; // ?? need this?
   }
 };
 
@@ -28,15 +33,28 @@ export const updateSecureStorageItem = <TValue extends StorageValue>(
   value: TValue,
 ) => {
   try {
+    if (typeof window === 'undefined') {
+      return value; // ?? undefined
+    }
+
     const storageData = typeof value === 'string' ? value : JSON.stringify(value);
 
     localStorage.setItem(key, storageData);
     return value;
   } catch (err) {
     console.log(err);
+    // return value; // ?? need this?
   }
 };
 
 export const clearSecureStorageItem = (key: StorageKey) => {
-  localStorage.removeItem(key)
+  try {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    localStorage.removeItem(key);
+  } catch (err) {
+    console.log(err);
+  }
 };
