@@ -2,14 +2,13 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
-import { Camera, Trash2, Music } from 'lucide-react';
+import { Camera, Trash2, Music, Pencil } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 
 interface GroupLogoProps {
   logoUrl?: string;
-  groupName?: string;
   onLogoChange?: (file: File | null) => void;
   onLogoRemove?: () => void;
   className?: string;
@@ -18,7 +17,6 @@ interface GroupLogoProps {
 
 export function GroupLogo({
   logoUrl,
-  groupName,
   onLogoChange,
   onLogoRemove,
   className,
@@ -96,7 +94,8 @@ export function GroupLogo({
     <div className={className}>
       <div
         className={cn(
-          'relative overflow-hidden transition-all duration-200 flex items-center justify-center w-full aspect-video min-h-32',
+          'relative transition-all duration-200 flex items-center justify-center w-full',
+          logoUrl ? 'h-auto' : 'h-32 min-h-32',
           editable && 'cursor-pointer',
           dragOver && 'ring-2 ring-primary border-primary bg-primary/5',
         )}
@@ -110,11 +109,13 @@ export function GroupLogo({
           : {})}
       >
         {logoUrl ? (
-          <div className="relative w-full h-full flex items-center justify-center p-2">
+          <div className="relative w-full">
             <Image
               src={logoUrl}
-              alt={`${groupName || 'Group'} logo`}
-              fill
+              alt={`Logo`}
+              // fill
+              width={800}
+              height={600}
               className="object-contain rounded"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               onError={e => {
@@ -125,7 +126,7 @@ export function GroupLogo({
           </div>
         ) : (
           // Empty State
-          <div className="w-full h-full flex flex-col items-center justify-center border-2 border-dashed border-muted-foreground/25 rounded-lg bg-muted/10 transition-colors">
+          <div className="w-full h-full flex flex-col items-center justify-center border-2 border-dashed border-primary/25 rounded-lg transition-colors">
             {isUploading ? (
               <div className="flex flex-col items-center space-y-2">
                 <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent" />
@@ -134,17 +135,15 @@ export function GroupLogo({
             ) : (
               <div className="flex flex-col items-center space-y-2 text-center">
                 <div className="relative">
-                  <Music className="h-8 w-8 text-muted-foreground/50" />
                   {editable && (
-                    <Camera className="h-4 w-4 text-primary absolute -bottom-1 -right-1 bg-background rounded-full p-0.5" />
+                    <Camera className="h-8 w-8 text-primary bg-background rounded-full p-0.5" />
                   )}
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    {editable ? 'Add Logo' : 'No Logo'}
-                  </p>
-                  {editable && (
-                    <p className="text-xs text-muted-foreground/70">Drop image or click</p>
+                  {editable ? (
+                    <p className="text-xs text-muted-foreground/70">Drop logo or click</p>
+                  ) : (
+                    <p className="text-xs font-medium text-muted-foreground">No Logo</p>
                   )}
                 </div>
               </div>
@@ -154,24 +153,24 @@ export function GroupLogo({
 
         {/* Hover Overlay for existing logo */}
         {logoUrl && editable && (
-          <div className="absolute inset-0 bg-black/0 hover:bg-black/40 transition-colors duration-200 flex items-center justify-center opacity-0 hover:opacity-100 rounded-3xl">
+          <div className="absolute -inset-2 bg-black/0 hover:bg-black/30 transition-colors duration-200 flex items-center justify-center opacity-0 hover:opacity-100 rounded-md">
             <div className="flex items-center gap-3">
               <button
-                onClick={(e) => {
+                onClick={e => {
                   e.stopPropagation();
                   handleUploadClick();
                 }}
-                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-gray-700 hover:text-gray-900"
+                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-primary"
                 title="Change logo"
               >
-                <Camera className="h-5 w-5" />
+                <Pencil className="h-5 w-5" />
               </button>
               <button
-                onClick={(e) => {
+                onClick={e => {
                   e.stopPropagation();
                   handleRemove();
                 }}
-                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-red-600 hover:text-red-700"
+                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-destructive"
                 title="Delete logo"
               >
                 <Trash2 className="h-5 w-5" />
