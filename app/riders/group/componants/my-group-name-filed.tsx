@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/hooks/useI18n';
 import { TypographyH3 } from '@/components/ui/typography';
+import { useClickOutSide } from '@/hooks/use-click-outside';
 
 interface GroupNameFieldProps {
   value?: string;
@@ -29,11 +30,20 @@ export function GroupNameField({
 }: GroupNameFieldProps) {
   const { t } = useI18n();
   const [showPlaceholder, setShowPlaceholder] = useState(!value);
-
   const [error, setError] = useState<string | null>(null);
+  const groupNameDom = useRef<HTMLHeadingElement>(null);
 
-  const handleSave = (value: string) => {
-    const trimmedValue = value.trim();
+  const onFocus = () => {
+    setError(null);
+    setShowPlaceholder(false);
+  };
+
+  const handleSave = () => {
+    if (!groupNameDom.current) return;
+
+    const trimmedValue = groupNameDom.current.innerText.trim();
+    onValueChange(trimmedValue);
+    setShowPlaceholder(!trimmedValue);
 
     // Validation
     if (required && !trimmedValue) {
@@ -47,9 +57,9 @@ export function GroupNameField({
     }
 
     setError(null);
-    onValueChange(trimmedValue);
-    setShowPlaceholder(!trimmedValue);
   };
+
+  // useClickOutSide(groupNameDom, handleSave);
 
   return (
     <>
@@ -74,16 +84,17 @@ export function GroupNameField({
             )}
 
             <h3
+              ref={groupNameDom}
               contentEditable
               suppressContentEditableWarning
               className="w-full scroll-m-20 text-2xl font-semibold tracking-tight"
-              onFocus={() => setShowPlaceholder(false)}
-              onBlur={e => handleSave((e.target as HTMLHeadingElement).innerText)}
+              onFocus={onFocus}
+              onBlur={handleSave}
               dangerouslySetInnerHTML={{ __html: value }}
               onKeyDown={e => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleSave((e.target as HTMLHeadingElement).innerText);
+                  handleSave();
                   (e.target as HTMLHeadingElement).blur();
                 }
               }}
