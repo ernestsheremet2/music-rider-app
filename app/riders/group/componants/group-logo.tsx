@@ -2,8 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
-import { Camera, Upload, Trash2, Music } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Camera, Trash2, Music } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
@@ -32,7 +31,7 @@ export function GroupLogo({
 
   const handleFileSelect = (file: File | null) => {
     setUploadError(null);
-    
+
     if (!file) return;
 
     // Validate file type
@@ -48,7 +47,7 @@ export function GroupLogo({
     }
 
     setIsUploading(true);
-    
+
     // Simulate upload delay
     setTimeout(() => {
       onLogoChange?.(file);
@@ -59,7 +58,7 @@ export function GroupLogo({
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setDragOver(false);
-    
+
     const files = Array.from(e.dataTransfer.files);
     if (files.length > 0) {
       handleFileSelect(files[0]);
@@ -94,18 +93,21 @@ export function GroupLogo({
   };
 
   return (
-    <div className={cn('space-y-4', className)}>
-      {/* Logo Display */}
-      <Card
+    <div className={className}>
+      <div
         className={cn(
           'relative overflow-hidden transition-all duration-200 flex items-center justify-center w-full aspect-video min-h-32',
-          editable && 'cursor-pointer hover:ring-2 hover:ring-primary/20',
-          dragOver && 'ring-2 ring-primary border-primary bg-primary/5'
+          editable && 'cursor-pointer',
+          dragOver && 'ring-2 ring-primary border-primary bg-primary/5',
         )}
-        onDrop={editable ? handleDrop : undefined}
-        onDragOver={editable ? handleDragOver : undefined}
-        onDragLeave={editable ? handleDragLeave : undefined}
-        onClick={editable ? handleUploadClick : undefined}
+        {...(editable
+          ? {
+              onDrop: handleDrop,
+              onDragOver: handleDragOver,
+              onDragLeave: handleDragLeave,
+              onClick: handleUploadClick,
+            }
+          : {})}
       >
         {logoUrl ? (
           <div className="relative w-full h-full flex items-center justify-center p-2">
@@ -115,7 +117,7 @@ export function GroupLogo({
               fill
               className="object-contain rounded"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              onError={(e) => {
+              onError={e => {
                 // Handle broken image
                 e.currentTarget.style.display = 'none';
               }}
@@ -142,9 +144,7 @@ export function GroupLogo({
                     {editable ? 'Add Logo' : 'No Logo'}
                   </p>
                   {editable && (
-                    <p className="text-xs text-muted-foreground/70">
-                      Drop image or click
-                    </p>
+                    <p className="text-xs text-muted-foreground/70">Drop image or click</p>
                   )}
                 </div>
               </div>
@@ -152,41 +152,34 @@ export function GroupLogo({
           </div>
         )}
 
-        {/* Upload Overlay for existing logo */}
+        {/* Hover Overlay for existing logo */}
         {logoUrl && editable && (
-          <div className="absolute inset-0 bg-black/0 hover:bg-black/20 transition-colors duration-200 flex items-center justify-center opacity-0 hover:opacity-100">
-            <Camera className="h-6 w-6 text-white drop-shadow-lg" />
+          <div className="absolute inset-0 bg-black/0 hover:bg-black/40 transition-colors duration-200 flex items-center justify-center opacity-0 hover:opacity-100 rounded-3xl">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleUploadClick();
+                }}
+                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-gray-700 hover:text-gray-900"
+                title="Change logo"
+              >
+                <Camera className="h-5 w-5" />
+              </button>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRemove();
+                }}
+                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-red-600 hover:text-red-700"
+                title="Delete logo"
+              >
+                <Trash2 className="h-5 w-5" />
+              </button>
+            </div>
           </div>
         )}
-      </Card>
-
-      {/* Action Buttons */}
-      {editable && (
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleUploadClick}
-            disabled={isUploading}
-            className="flex-1"
-          >
-            <Upload className="h-4 w-4" />
-            {logoUrl ? 'Change' : 'Upload'} Logo
-          </Button>
-
-          {logoUrl && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleRemove}
-              disabled={isUploading}
-              className="text-destructive hover:text-destructive"
-            >
-              <Trash2 className="h-4 w-4" />
-            </Button>
-          )}
-        </div>
-      )}
+      </div>
 
       {/* Error Message */}
       {uploadError && (
