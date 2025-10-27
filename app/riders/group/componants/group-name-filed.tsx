@@ -7,7 +7,6 @@ import { useI18n } from '@/hooks/useI18n';
 interface GroupNameFieldProps {
   value?: string;
   onValueChange: (value: string) => void;
-  placeholder?: string;
   className?: string;
   maxLength?: number;
   disabled?: boolean;
@@ -17,7 +16,6 @@ interface GroupNameFieldProps {
 export function GroupNameField({
   value = '',
   onValueChange,
-  placeholder,
   className,
   maxLength = 100,
   disabled = false,
@@ -27,6 +25,8 @@ export function GroupNameField({
   const [showPlaceholder, setShowPlaceholder] = useState(!value);
   const [error, setError] = useState<string | null>(null);
   const groupNameDom = useRef<HTMLHeadingElement>(null);
+
+  const placeholder = t('form.bandNamePlaceholder');
 
   const onFocus = () => {
     setError(null);
@@ -42,12 +42,12 @@ export function GroupNameField({
 
     // Validation
     if (required && !trimmedValue) {
-      setError(t('common.error'));
+      setError(t('form.required'));
       return;
     }
 
     if (trimmedValue.length > maxLength) {
-      setError(`Maximum ${maxLength} characters allowed`);
+      setError(t('form.maxCharacters', { count: maxLength }));
       return;
     }
 
@@ -65,7 +65,6 @@ export function GroupNameField({
               'flex-1 py-2 px-3 -ml-3 rounded-md cursor-pointer transition-colors min-h-11 flex flex-col gap-2',
               !disabled && 'hover:bg-muted/50',
               showPlaceholder && 'text-muted-foreground italic',
-              !value && !placeholder && 'text-muted-foreground',
             )}
           >
             {showPlaceholder && (

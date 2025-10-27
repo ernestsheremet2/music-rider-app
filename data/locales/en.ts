@@ -15,6 +15,13 @@ export const enTranslations = {
     comingSoon: 'Coming soon',
   },
 
+  // FORM VALIDATION
+  form: {
+    required: 'This field is required',
+    maxCharacters: 'Maximum {{count}} characters allowed',
+    bandNamePlaceholder: 'Enter your band name...',
+  },
+
   // IMAGE/LOGO
   image: {
     uploading: 'Uploading...',

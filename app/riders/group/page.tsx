@@ -44,7 +44,6 @@ const Page: FC = (): JSX.Element => {
         <GroupNameFiled
           value={groupName}
           onValueChange={setGroupName}
-          placeholder="Enter your band name..."
           required
           maxLength={50}
         />

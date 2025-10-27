@@ -17,6 +17,13 @@ export const ruTranslations: TranslationStructure = {
     comingSoon: 'Скоро-скоро...',
   },
 
+  // FORM VALIDATION
+  form: {
+    required: 'Это поле обязательно',
+    maxCharacters: 'Максимум {{count}} символов',
+    bandNamePlaceholder: 'Введите название группы...',
+  },
+
   // IMAGE/LOGO
   image: {
     uploading: 'Загрузка...',
