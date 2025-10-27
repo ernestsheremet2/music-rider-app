@@ -12,16 +12,15 @@ export const enTranslations = {
     noTitle: 'No title',
     items: 'pcs.',
     comingSoon: 'Coming soon',
-
-    uploading: 'Uploading...',
   },
 
   // IMAGE/LOGO
   image: {
+    uploading: 'Uploading...',
     noLogo: 'No Logo',
     dropLogoOrClick: 'Drop logo or click',
-    changeLogo: 'Change logo',
-    deleteLogo: 'Delete logo',
+    update: 'Update',
+    delete: 'Delete',
     pleaseSelectImageFile: 'Please select an image file',
     fileSizeTooLarge: 'File size must be less than 5MB',
   },

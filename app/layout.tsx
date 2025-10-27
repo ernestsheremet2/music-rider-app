@@ -5,6 +5,7 @@ import { ReactNode } from 'react';
 import { HeaderWithLocale } from '@/components/header/header-with-locale';
 import Providers from '@/components/providers/providers';
 import AppMainFunctions from '@/components/app-main-functions/app-main-functions';
+import { Toaster } from '@/components/ui/sonner';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -47,6 +48,7 @@ export default function RootLayout({
             {children}
           </div>
         </Providers>
+        <Toaster position={'top-center'} richColors />
       </body>
     </html>
   );

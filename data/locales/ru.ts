@@ -14,16 +14,15 @@ export const ruTranslations: TranslationStructure = {
     noTitle: 'Нет названия',
     items: 'шт.',
     comingSoon: 'Скоро-скоро...',
-
-    uploading: 'Загрузка...',
   },
 
   // IMAGE/LOGO
   image: {
+    uploading: 'Загрузка...',
     noLogo: 'Нет логотипа',
     dropLogoOrClick: 'Перетащите логотип или нажмите',
-    changeLogo: 'Изменить логотип',
-    deleteLogo: 'Удалить логотип',
+    update: 'Обновить',
+    delete: 'Удалить',
     pleaseSelectImageFile: 'Пожалуйста, выберите файл изображения',
     fileSizeTooLarge: 'Размер файла должен быть меньше 5MB',
   },
