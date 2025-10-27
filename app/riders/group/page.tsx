@@ -3,7 +3,7 @@
 import React, { FC, JSX, useState } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import GroupLogo from '@/app/riders/group/componants/group-logo';
-import GroupNameField from './componants/group-name-filed';
+import MyGroupNameFiled from '@/app/riders/group/componants/my-group-name-filed';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
@@ -26,7 +26,7 @@ const Page: FC = (): JSX.Element => {
 
   //
 
-  const [groupName, setGroupName] = useState('');
+  const [groupName, setGroupName] = useState('Group Nmae');
 
   return (
     <div className={'container flex flex-col gap-y-4'}>
@@ -37,10 +37,11 @@ const Page: FC = (): JSX.Element => {
         editable={true}
       />
 
-      <GroupNameField
+      <MyGroupNameFiled
         value={groupName}
         onValueChange={setGroupName}
         placeholder="Enter your band name..."
+        // required
         maxLength={50}
       />
     </div>
