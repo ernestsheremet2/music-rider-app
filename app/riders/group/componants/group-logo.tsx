@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
-import { Camera, Pencil, Trash2 } from 'lucide-react';
+import { Camera, ImagePlus, Pencil, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -182,12 +182,12 @@ export function GroupLogo({
               >
                 <div className="relative">
                   {editable && (
-                    <Camera className="h-8 w-8 text-primary bg-background rounded-full p-0.5" />
+                    <ImagePlus className="h-8 w-8 text-primary bg-background rounded-full p-0.5" />
                   )}
                 </div>
                 <div className="space-y-1">
                   {editable ? (
-                    <p className="text-xs text-muted-foreground/70">{t('image.dropLogoOrClick')}</p>
+                    <p className="text-xs text-muted-foreground/70">{t('image.addLogo')}</p>
                   ) : (
                     <p className="text-xs font-medium text-muted-foreground">{t('image.noLogo')}</p>
                   )}

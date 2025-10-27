@@ -18,7 +18,7 @@ export const enTranslations = {
   image: {
     uploading: 'Uploading...',
     noLogo: 'No Logo',
-    dropLogoOrClick: 'Drop logo or click',
+    addLogo: 'Add Logo',
     update: 'Update',
     delete: 'Delete',
     pleaseSelectImageFile: 'Please select an image file',

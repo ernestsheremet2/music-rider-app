@@ -20,7 +20,7 @@ export const ruTranslations: TranslationStructure = {
   image: {
     uploading: 'Загрузка...',
     noLogo: 'Нет логотипа',
-    dropLogoOrClick: 'Перетащите логотип или нажмите',
+    addLogo: 'Добавьте логотип',
     update: 'Обновить',
     delete: 'Удалить',
     pleaseSelectImageFile: 'Пожалуйста, выберите файл изображения',
