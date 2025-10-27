@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
-import { Camera, Trash2, Music, Pencil } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { Camera, Pencil, Trash2 } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
+import { useI18n } from '@/hooks/useI18n';
 
 interface GroupLogoProps {
   logoUrl?: string;
@@ -22,6 +22,7 @@ export function GroupLogo({
   className,
   editable = true,
 }: GroupLogoProps) {
+  const { t } = useI18n();
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
@@ -34,13 +35,13 @@ export function GroupLogo({
 
     // Validate file type
     if (!file.type.startsWith('image/')) {
-      setUploadError('Please select an image file');
+      setUploadError(t('image.pleaseSelectImageFile'));
       return;
     }
 
     // Validate file size (max 5MB)
     if (file.size > 5 * 1024 * 1024) {
-      setUploadError('File size must be less than 5MB');
+      setUploadError(t('image.fileSizeTooLarge'));
       return;
     }
 
@@ -130,7 +131,7 @@ export function GroupLogo({
             {isUploading ? (
               <div className="flex flex-col items-center space-y-2">
                 <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent" />
-                <span className="text-xs text-muted-foreground">Uploading...</span>
+                <span className="text-xs text-muted-foreground">{t('common.uploading')}</span>
               </div>
             ) : (
               <div className="flex flex-col items-center space-y-2 text-center">
@@ -141,9 +142,9 @@ export function GroupLogo({
                 </div>
                 <div className="space-y-1">
                   {editable ? (
-                    <p className="text-xs text-muted-foreground/70">Drop logo or click</p>
+                    <p className="text-xs text-muted-foreground/70">{t('image.dropLogoOrClick')}</p>
                   ) : (
-                    <p className="text-xs font-medium text-muted-foreground">No Logo</p>
+                    <p className="text-xs font-medium text-muted-foreground">{t('image.noLogo')}</p>
                   )}
                 </div>
               </div>
@@ -160,8 +161,8 @@ export function GroupLogo({
                   e.stopPropagation();
                   handleUploadClick();
                 }}
-                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-primary"
-                title="Change logo"
+                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-primary cursor-pointer"
+                title={t('image.changeLogo')}
               >
                 <Pencil className="h-5 w-5" />
               </button>
@@ -170,8 +171,8 @@ export function GroupLogo({
                   e.stopPropagation();
                   handleRemove();
                 }}
-                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-destructive"
-                title="Delete logo"
+                className="p-2 bg-white/90 hover:bg-white rounded-full transition-colors duration-200 text-destructive cursor-pointer"
+                title={t('image.deleteLogo')}
               >
                 <Trash2 className="h-5 w-5" />
               </button>

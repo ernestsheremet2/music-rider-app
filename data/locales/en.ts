@@ -12,6 +12,18 @@ export const enTranslations = {
     noTitle: 'No title',
     items: 'pcs.',
     comingSoon: 'Coming soon',
+
+    uploading: 'Uploading...',
+  },
+
+  // IMAGE/LOGO
+  image: {
+    noLogo: 'No Logo',
+    dropLogoOrClick: 'Drop logo or click',
+    changeLogo: 'Change logo',
+    deleteLogo: 'Delete logo',
+    pleaseSelectImageFile: 'Please select an image file',
+    fileSizeTooLarge: 'File size must be less than 5MB',
   },
 
   // RIDER TITLES
