@@ -116,7 +116,7 @@ export function GroupLogo({
               // fill
               width={800}
               height={600}
-              className="object-contain rounded"
+              className="object-contain mx-auto"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               onError={e => {
                 // Handle broken image
