@@ -1,13 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { Check, Edit2, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import React, { useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/hooks/useI18n';
-import { TypographyH3 } from '@/components/ui/typography';
-import { useClickOutSide } from '@/hooks/use-click-outside';
 
 interface GroupNameFieldProps {
   value?: string;
