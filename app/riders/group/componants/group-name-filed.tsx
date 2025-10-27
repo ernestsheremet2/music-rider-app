@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
-import { Edit2, Check, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, Edit2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/hooks/useI18n';
-import { TypographyH1, TypographyH3 } from '@/components/ui/typography';
+import { TypographyH3 } from '@/components/ui/typography';
 
 interface GroupNameFieldProps {
   value?: string;
@@ -87,7 +87,6 @@ export function GroupNameField({
     }
   };
 
-  const displayValue = value || placeholder || t('common.noTitle');
   const showPlaceholder = !value && placeholder;
 
   return (
@@ -97,7 +96,7 @@ export function GroupNameField({
         <div className="flex items-center gap-2">
           <div
             className={cn(
-              'flex-1 py-2 px-3 rounded-md cursor-pointer transition-colors min-h-[2.5rem] flex items-center',
+              'flex-1 py-2 px-3 -mx-3 rounded-md cursor-pointer transition-colors min-h-[2.5rem] flex items-center',
               !disabled && 'hover:bg-muted/50',
               showPlaceholder && 'text-muted-foreground italic',
               !value && !placeholder && 'text-muted-foreground',
@@ -124,7 +123,7 @@ export function GroupNameField({
               variant="ghost"
               size="sm"
               onClick={handleStartEdit}
-              className="opacity-0 group-hover:opacity-100 transition-opacity"
+              className="opacity-0 group-hover:opacity-50 hover:opacity-100 transition-opacity"
               title={t('common.edit')}
             >
               <Edit2 className="h-4 w-4" />
