@@ -6,6 +6,7 @@ export const enTranslations = {
     create: 'Create',
     cancel: 'Cancel',
     delete: 'Delete',
+    edit: 'Edit',
     error: 'Error',
 
     noElements: 'No elements',

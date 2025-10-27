@@ -8,6 +8,7 @@ export const ruTranslations: TranslationStructure = {
     create: 'Создать',
     cancel: 'Отменить',
     delete: 'Удалить',
+    edit: 'Редактировать',
     error: 'Ошибка',
 
     noElements: 'Нет элементов',
