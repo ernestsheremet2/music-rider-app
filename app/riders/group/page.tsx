@@ -3,7 +3,7 @@
 import React, { FC, JSX, useState } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import GroupLogo from '@/app/riders/group/componants/group-logo';
-import MyGroupNameFiled from '@/app/riders/group/componants/my-group-name-filed';
+import GroupNameFiled from '@/app/riders/group/componants/group-name-filed';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';
 
 const Page: FC = (): JSX.Element => {
@@ -41,7 +41,7 @@ const Page: FC = (): JSX.Element => {
       </FlexSizeWrapper>
 
       <FlexSizeWrapper>
-        <MyGroupNameFiled
+        <GroupNameFiled
           value={groupName}
           onValueChange={setGroupName}
           placeholder="Enter your band name..."
