@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { ConstObjectToType } from '@/types/ts-utils';
 
 const groupInfoInitialState = {
-  name: '',
+  name: 'Group Name',
   logoUrl: '',
 } as const;
 

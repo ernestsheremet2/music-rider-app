@@ -16,7 +16,7 @@ export type Paths = {
 
 export type RoutesTypes<T> = {
   [K in keyof T]: T[K] extends PathPropsWithChildren
-    ? `${K & string}/${RoutesTypes<T[K]['children']>}`
+    ? K & string | `${K & string}/${RoutesTypes<T[K]['children']>}`
     : T[K] extends DynamicRoute
       ? never
       : K & string;

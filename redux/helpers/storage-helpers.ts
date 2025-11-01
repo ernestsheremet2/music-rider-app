@@ -52,3 +52,15 @@ export const clearLocalStorageItem = (key: string) => {
     console.log(err);
   }
 };
+
+export const getAllStorageKeys = (): string[] | undefined => {
+  try {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    return Object.keys(localStorage);
+  } catch (err) {
+    console.log(err);
+  }
+};
