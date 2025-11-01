@@ -1,7 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { riderInitialState } from '@/data/riderInitialState';
 import { slugs } from '@/data/old-structure/slugs';
-import { EquipmentItem, type EquipmentItemInRider, IdType, type RiderChain } from '@/types/old_types';
+import {
+  EquipmentItem,
+  type EquipmentItemInRider,
+  GroupMember,
+  IdType,
+  type RiderChain,
+} from '@/types/old_types';
 import { getIsChainKeyObject } from '@/helpers/helpers';
 
 const riderSlice = createSlice({
@@ -116,6 +122,9 @@ const riderSlice = createSlice({
         return { ...ch, isActive };
       });
     },
+    setRiderState: (state, action: { payload: RiderChain[] }) => {
+      return action.payload;
+    },
     resetRiderState: () => riderInitialState,
   },
 });
@@ -128,6 +137,7 @@ export const {
   changeEquipment,
   changeInstrumentName,
   changeIsActive,
+  setRiderState,
   resetRiderState,
 } = riderSlice.actions;
 

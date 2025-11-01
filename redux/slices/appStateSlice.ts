@@ -7,8 +7,8 @@ const initialState = {
   currentPageProps: {
     ...AppPaths.main,
   } as PathProps,
-  currentGroupId: undefined as string | undefined,
-  currentRiderId: undefined as string | undefined,
+  // currentGroupId: undefined as string | undefined,
+  currentRiderId: '[id]' as string | undefined,
   //---------------
   setting: {
     screens: {

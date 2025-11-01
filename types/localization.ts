@@ -1,4 +1,5 @@
 import { enTranslations } from '@/data/locales/en';
+import { ConstObjectToType } from '@/types/ts-utils';
 
 export enum Locale {
   English = 'en',
@@ -12,14 +13,6 @@ export const LocaleLabels: LocalizedString = {
   [Locale.Russian]: 'Русский',
 };
 
-type AllValuesAsString<T> = {
-  [K in keyof T]: T[K] extends string
-    ? string
-    : T[K] extends string[]
-      ? string[]
-      : T[K] extends Record<string, string | object>
-        ? AllValuesAsString<T[K]>
-        : never;
-};
 
-export type TranslationStructure = AllValuesAsString<typeof enTranslations>;
+
+export type TranslationStructure = ConstObjectToType<typeof enTranslations>;

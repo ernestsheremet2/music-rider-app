@@ -41,8 +41,8 @@ export interface RiderChain {
   equipment?: EquipmentItemInRider; // необходимое оборудование от площадки
   // TODO microphones -> sources
   microphones?: EquipmentItemInRider[]; // takeBy, тип и количество микрофонов,
-  stands?: EquipmentItemInRider[]; // тип и количество стоек
   connect?: EquipmentItemInRider[]; // другой интерфейс!! тип подключения
+  stands?: EquipmentItemInRider[]; // тип и количество стоек
   extensions?: EquipmentItemInRider[]; // дополнительное оборудование
   monitors?: MonitorLine[]; // calculate value
   isActive: boolean;

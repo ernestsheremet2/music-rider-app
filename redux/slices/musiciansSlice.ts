@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { emptyMusician, musiciansInitial } from '@/data/old-structure/musiciansInitial';
-import type { IdType, MemberRole } from '@/types/old_types';
+import { GroupMember, IdType, MemberRole, MonitorLine } from '@/types/old_types';
 
 const musiciansSlice = createSlice({
   name: 'musicians',
@@ -64,6 +64,9 @@ const musiciansSlice = createSlice({
 
       return state.map(m => (m.id === memberId ? { ...m, roleSlugs } : m));
     },
+    setMusiciansState: (state, action: { payload: GroupMember[] }) => {
+      return action.payload;
+    },
     resetMusiciansState: () => musiciansInitial,
   },
 });
@@ -75,6 +78,7 @@ export const {
   changeMemberPhone,
   changeMemberEmail,
   changeMemberRoles,
+  setMusiciansState,
   resetMusiciansState,
 } = musiciansSlice.actions;
 

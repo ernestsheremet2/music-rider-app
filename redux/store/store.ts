@@ -5,7 +5,7 @@ import monitorsSlice from '@/redux/slices/monitorsSlice';
 import musiciansSlice from '@/redux/slices/musiciansSlice';
 import riderSlice from '@/redux/slices/riderSlice';
 import userSlice from '@/redux/slices/userSlice';
-import { getStoredState } from '@/redux/store/get-stored-state';
+import { getStoredState } from '@/feature/storage/get-stored-state';
 import { API } from '../api/api';
 
 const rootReducer = combineReducers({
@@ -19,23 +19,21 @@ const rootReducer = combineReducers({
   rider: riderSlice.reducer,
 });
 
-export const storedStateKeys = [
-  'groupInfo',
-  'musicians',
-  'monitors',
-  'rider',
-] as const satisfies (keyof RootState)[];
-
 const setupStore = () =>
   configureStore({
     reducer: rootReducer,
-    preloadedState: getStoredState(storedStateKeys),
+    preloadedState: getStoredState(),
     middleware: getDefaultMiddleware => getDefaultMiddleware().concat(API.middleware),
   });
 
+//
+
 export type RootState = ReturnType<typeof rootReducer>;
+export type RootStateField = keyof RootState;
 export type AppStore = ReturnType<typeof setupStore>;
 export type AppDispatch = AppStore['dispatch'];
+
+//
 
 const store = setupStore();
 

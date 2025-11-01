@@ -1,10 +1,7 @@
-import { storedStateKeys } from '@/redux/store/store';
-
-export type StorageKey = (typeof storedStateKeys)[number];
 export type StorageValue = string | object | [];
 
 export const getLocalStorageItem = <TValue extends StorageValue>(
-  key: StorageKey,
+  key: string,
   initialValue?: TValue,
 ) => {
   try {
@@ -28,10 +25,7 @@ export const getLocalStorageItem = <TValue extends StorageValue>(
   }
 };
 
-export const updateLocalStorageItem = <TValue extends StorageValue>(
-  key: StorageKey,
-  value: TValue,
-) => {
+export const updateLocalStorageItem = <TValue extends StorageValue>(key: string, value: TValue) => {
   try {
     if (typeof window === 'undefined') {
       return value; // ?? undefined
@@ -47,7 +41,7 @@ export const updateLocalStorageItem = <TValue extends StorageValue>(
   }
 };
 
-export const clearLocalStorageItem = (key: StorageKey) => {
+export const clearLocalStorageItem = (key: string) => {
   try {
     if (typeof window === 'undefined') {
       return;

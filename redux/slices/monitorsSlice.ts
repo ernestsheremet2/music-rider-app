@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { monitorsInitial } from '@/data/old-structure/monitorsInitial';
-import { IdType } from '@/types/old_types';
+import { IdType, MonitorLine } from '@/types/old_types';
 
 const monitorsSlice = createSlice({
   name: 'monitors',
@@ -56,11 +56,20 @@ const monitorsSlice = createSlice({
 
       return state.filter(m => m.id !== id);
     },
-    resetMonitorState: () => monitorsInitial,
+    setMonitorsState: (state, action: { payload: MonitorLine[] }) => {
+      return action.payload;
+    },
+    resetMonitorsState: () => monitorsInitial,
   },
 });
 
-export const { setMonitorNameById, setMonitorEquipment, addMonitorLine, deleteMonitorLine, resetMonitorState } =
-  monitorsSlice.actions;
+export const {
+  setMonitorNameById,
+  setMonitorEquipment,
+  addMonitorLine,
+  deleteMonitorLine,
+  setMonitorsState,
+  resetMonitorsState,
+} = monitorsSlice.actions;
 
 export default monitorsSlice;
