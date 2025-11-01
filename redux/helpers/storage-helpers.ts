@@ -3,7 +3,7 @@ import { storedStateKeys } from '@/redux/store/store';
 export type StorageKey = (typeof storedStateKeys)[number];
 export type StorageValue = string | object | [];
 
-export const getSecureStorageItem = <TValue extends StorageValue>(
+export const getLocalStorageItem = <TValue extends StorageValue>(
   key: StorageKey,
   initialValue?: TValue,
 ) => {
@@ -28,7 +28,7 @@ export const getSecureStorageItem = <TValue extends StorageValue>(
   }
 };
 
-export const updateSecureStorageItem = <TValue extends StorageValue>(
+export const updateLocalStorageItem = <TValue extends StorageValue>(
   key: StorageKey,
   value: TValue,
 ) => {
@@ -47,7 +47,7 @@ export const updateSecureStorageItem = <TValue extends StorageValue>(
   }
 };
 
-export const clearSecureStorageItem = (key: StorageKey) => {
+export const clearLocalStorageItem = (key: StorageKey) => {
   try {
     if (typeof window === 'undefined') {
       return;

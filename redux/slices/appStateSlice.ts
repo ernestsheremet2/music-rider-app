@@ -7,6 +7,9 @@ const initialState = {
   currentPageProps: {
     ...AppPaths.main,
   } as PathProps,
+  currentGroupId: undefined as string | undefined,
+  currentRiderId: undefined as string | undefined,
+  //---------------
   setting: {
     screens: {
       // [InfoRoutes.INSTRUMENTS]: {

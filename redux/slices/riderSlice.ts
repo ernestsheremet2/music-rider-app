@@ -5,7 +5,7 @@ import { EquipmentItem, type EquipmentItemInRider, IdType, type RiderChain } fro
 import { getIsChainKeyObject } from '@/helpers/helpers';
 
 const riderSlice = createSlice({
-  name: 'stateBS',
+  name: 'rider',
   initialState: riderInitialState,
   reducers: {
     addChain(

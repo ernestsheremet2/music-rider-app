@@ -12,13 +12,19 @@ const rootReducer = combineReducers({
   [API.reducerPath]: API.reducer,
   user: userSlice.reducer,
   appState: appStateSlice.reducer,
-  rider: riderSlice.reducer,
+  // -------------------
   groupInfo: groupInfoSlice.reducer,
   musicians: musiciansSlice.reducer,
   monitors: monitorsSlice.reducer,
+  rider: riderSlice.reducer,
 });
 
-export const storedStateKeys = ['rider', 'musicians', 'monitors', 'groupInfo'] as const satisfies (keyof RootState)[];
+export const storedStateKeys = [
+  'groupInfo',
+  'musicians',
+  'monitors',
+  'rider',
+] as const satisfies (keyof RootState)[];
 
 const setupStore = () =>
   configureStore({
