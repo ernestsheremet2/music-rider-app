@@ -4,14 +4,12 @@ import BottomTab, { type TabItem } from '@/components/bottom-tab/bottom-tab';
 import { Map, Mic, Music, Users, Volume2 } from 'lucide-react';
 import React, { FC, JSX, useEffect, useState } from 'react';
 import { getRiderPath } from '@/global/routes';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { getCurrentRiderId } from '@/redux/selectors/appStateSelectors';
 import { getRiderStorageKey, StoredRiderData } from '@/feature/storage/const';
 import { getLocalStorageItem } from '@/redux/helpers/storage-helpers';
-import { setMonitorsState } from '@/redux/slices/monitorsSlice';
-import { setMusiciansState } from '@/redux/slices/musiciansSlice';
-import { setRiderState } from '@/redux/slices/riderSlice';
-import { setGroupInfoState } from '@/redux/slices/groupInfoSlice';
+import { useRiderStoreInit } from '@/hooks/use-rider-store-init';
+import { getGroupInfoState } from '@/redux/selectors/groupInfoSelectors';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -19,24 +17,28 @@ interface LayoutProps {
 
 const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
   const [isRiderLoaded, setIsRiderLoaded] = useState(false);
+
   const currentRiderId = useSelector(getCurrentRiderId);
-  const dispatch = useDispatch();
-
-  if (!currentRiderId) {
-    throw new Error('Rider not defined');
-  }
-
-  const savedRiderData: StoredRiderData = getLocalStorageItem(getRiderStorageKey(currentRiderId));
-
-  if (!savedRiderData) {
-    throw new Error('Saved rider data not found');
-  }
+  const { id: storeRiderId } = useSelector(getGroupInfoState);
+  const { initRider } = useRiderStoreInit();
 
   useEffect(() => {
-    dispatch(setGroupInfoState(savedRiderData.groupInfo));
-    dispatch(setMusiciansState(savedRiderData.musicians));
-    dispatch(setMonitorsState(savedRiderData.monitors));
-    dispatch(setRiderState(savedRiderData.rider));
+    if (!currentRiderId) {
+      throw new Error('Rider not defined');
+    }
+
+    if (currentRiderId === storeRiderId) {
+      setIsRiderLoaded(true);
+      return;
+    }
+
+    const savedRiderData: StoredRiderData = getLocalStorageItem(getRiderStorageKey(currentRiderId));
+
+    if (!savedRiderData) {
+      throw new Error('Saved rider data not found');
+    }
+
+    initRider(savedRiderData);
     setIsRiderLoaded(true);
   }, []);
 

@@ -8,7 +8,7 @@ export const getIsChainKeyObject = (key: SlugKey) =>
 export const toggleElementInArray = <T>(arr: T[], val: T): T[] =>
   arr.includes(val) ? arr.filter(el => el !== val) : [...arr, val];
 
-export const patchObject = (targetObject: any, obj: any) => {
+export const patchObject = <T extends Record<string, unknown>>(targetObject: T, obj: Partial<T>): T => {
   Object.keys(obj).forEach(function (key) {
     // delete property if set to undefined or null
     if (undefined === obj[key] || null === obj[key]) {

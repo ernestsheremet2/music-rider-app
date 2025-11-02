@@ -8,15 +8,14 @@ import { p } from '@/global/routes';
 import Link from 'next/link';
 import { getAllStorageKeys, getLocalStorageItem } from '@/redux/helpers/storage-helpers';
 import { LocalStorageKeys, StoredRiderData } from '@/feature/storage/const';
+import { useRiderStoreInit } from '@/hooks/use-rider-store-init';
+import { isNil } from 'es-toolkit';
 
 const Page: FC = (): JSX.Element => {
   const router = useRouter();
+  const { initRider } = useRiderStoreInit();
 
   const riderListOptions: StoredRiderData[] = [];
-
-  const handlerClick = (index?: number) => {
-    router.push(p('/riders/group/'));
-  };
 
   const storageAllRiderKeys =
     getAllStorageKeys()?.filter(k => k.startsWith(LocalStorageKeys.RIDER_PREFIX)) ?? [];
@@ -24,6 +23,12 @@ const Page: FC = (): JSX.Element => {
   storageAllRiderKeys.map(key => {
     riderListOptions.push(getLocalStorageItem(key));
   });
+
+  const handlerClick = (index?: number) => {
+    initRider(isNil(index) ? undefined : riderListOptions[index]);
+
+    router.push(p('/riders/group/'));
+  };
 
   return (
     <EmptyPage>
@@ -33,7 +38,7 @@ const Page: FC = (): JSX.Element => {
             <TypographyH3>{data.groupInfo.name}</TypographyH3>
           </div>
         ))}
-        <div onClick={handlerClick} className={'cursor-pointer'}>
+        <div onClick={() => handlerClick()} className={'cursor-pointer'}>
           <TypographyH3>+ Create New Rider</TypographyH3>
         </div>
       </>

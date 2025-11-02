@@ -1,13 +1,17 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { ConstObjectToType } from '@/types/ts-utils';
 
 const groupInfoInitialState = {
-  name: 'Group Name',
-  logoUrl: '',
+  id: undefined as string | undefined, // as rider_id
+  created_at: null as string | null,
+  updated_at: null as string | null,
+  name: undefined as string | undefined,
+  logoUrl: undefined as string | undefined,
 } as const;
 
-export type GroupInfo = ConstObjectToType<typeof groupInfoInitialState>;
+// export type GroupInfo = ConstObjectToType<typeof groupInfoInitialState>;
+export type GroupInfo = typeof groupInfoInitialState;
 
+// TODO: group info or rider info???
 const groupInfoSlice = createSlice({
   name: 'group_info',
   initialState: groupInfoInitialState as GroupInfo,
@@ -21,7 +25,12 @@ const groupInfoSlice = createSlice({
     setGroupInfoState: (state, action: { payload: GroupInfo }) => {
       return action.payload;
     },
-    resetGroupInfoState: () => groupInfoInitialState,
+    resetGroupInfoState: (state, action: { payload: string }) => ({
+      ...groupInfoInitialState,
+      id: action.payload,
+      created_at: new Date().toISOString(),
+      name: 'New Rider',
+    }),
   },
 });
 

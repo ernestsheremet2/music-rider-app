@@ -8,7 +8,7 @@ const initialState = {
     ...AppPaths.main,
   } as PathProps,
   // currentGroupId: undefined as string | undefined,
-  currentRiderId: '[id]' as string | undefined,
+  currentRiderId: undefined as string | undefined,
   //---------------
   setting: {
     screens: {
@@ -38,6 +38,16 @@ const appStateSlice = createSlice({
     ) {
       return patchObject(state, {
         currentPageProps: action.payload,
+      });
+    },
+    updateCurrentRiderId(
+      state,
+      action: {
+        payload: string;
+      },
+    ) {
+      return patchObject(state, {
+        currentRiderId: action.payload,
       });
     },
     // updateSettings(state, action) {
@@ -81,6 +91,7 @@ const appStateSlice = createSlice({
 
 export const {
   updatePageProps,
+  updateCurrentRiderId,
   updateInstrumentsPageSetting,
   updateModalsSetting,
   resetAppStateState,
