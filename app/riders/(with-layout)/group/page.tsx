@@ -13,7 +13,6 @@ import { Card } from '@/components/ui/card';
 
 const Page: FC = (): JSX.Element => {
   const dispatch = useDispatch();
-  const { t } = useI18n();
 
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
 
@@ -57,7 +56,6 @@ const Page: FC = (): JSX.Element => {
 
       <GroupMember />
     </div>
-    // <GroupLogoExample />
   );
 };
 

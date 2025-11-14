@@ -37,11 +37,12 @@ export const ListSection = ({
   const ActionIcon = actionIconMap[actionType];
 
   return (
-    <div className="mb-9">
+    <>
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         {title && <h3 className="text-lg font-semibold">{title}</h3>}
         <div className="flex-1" />
+
         {handlerPressAction && (
           <Button
             variant="ghost"
@@ -55,24 +56,22 @@ export const ListSection = ({
       </div>
 
       {/* Content */}
-      <div className="bg-background">
+      <div className="flex flex-col gap-y-4 bg-background">
         {listData.length > 0 ? (
-          <div>
-            {listData.map((item, index) => (
-              <ListItem
-                key={item.id || index}
-                item={item}
-                isSelected={selectedIndexes.includes(index)}
-                onPress={() => handlerPressItem && handlerPressItem(index)}
-                onDelete={() => handleDelete(index)}
-                onMore={() => handleMore(index)}
-              />
-            ))}
-          </div>
+          listData.map((item, index) => (
+            <ListItem
+              key={item.id || index}
+              item={item}
+              isSelected={selectedIndexes.includes(index)}
+              onPress={() => handlerPressItem && handlerPressItem(index)}
+              onDelete={() => handleDelete(index)}
+              onMore={() => handleMore(index)}
+            />
+          ))
         ) : (
           <div className="text-center py-8 text-muted-foreground">{t('common.noElements')}</div>
         )}
       </div>
-    </div>
+    </>
   );
 };

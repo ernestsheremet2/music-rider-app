@@ -35,7 +35,7 @@ const ListItem: FC<ListItemProps> = ({
     // border-0 border-b border-border/50 rounded-none last:border-b-0
     <div
       className={cn(
-        'flex items-center justify-between p-4 cursor-pointer hover:bg-muted/50 transition-colors rounded-xl overflow-hidden',
+        'flex items-center justify-between cursor-pointer hover:bg-muted/50 transition-colors rounded-xl overflow-hidden',
         item.is_hidden && 'opacity-40',
       )}
       onClick={onPress}

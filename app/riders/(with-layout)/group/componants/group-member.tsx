@@ -37,9 +37,8 @@ const GroupMember: FC = (): JSX.Element => {
 
   return (
     <Card>
-      <CardHeader>{t('groupParticipants')}</CardHeader>
-
       <ListSection
+        title={t('groupParticipants')}
         data={musiciansListData}
         handlerPressAction={handlerAddMember}
         handlerPressItem={handlerPressItem}
