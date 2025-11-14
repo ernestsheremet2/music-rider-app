@@ -8,6 +8,8 @@ import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getGroupInfoState } from '@/redux/selectors/groupInfoSelectors';
 import { changeGroupName } from '@/redux/slices/groupInfoSlice';
+import GroupMember from '@/app/riders/(with-layout)/group/componants/group-member';
+import { Card } from '@/components/ui/card';
 
 const Page: FC = (): JSX.Element => {
   const dispatch = useDispatch();
@@ -38,18 +40,22 @@ const Page: FC = (): JSX.Element => {
 
   return (
     <div className={'container flex flex-col gap-y-4'}>
-      <FlexSizeWrapper>
-        <GroupLogo
-          logoUrl={logoUrl || undefined}
-          onLogoChange={handleLogoChange}
-          onLogoRemove={handleLogoRemove}
-          editable={true}
-        />
-      </FlexSizeWrapper>
+      <Card>
+        <FlexSizeWrapper>
+          <GroupLogo
+            logoUrl={logoUrl || undefined}
+            onLogoChange={handleLogoChange}
+            onLogoRemove={handleLogoRemove}
+            editable={true}
+          />
+        </FlexSizeWrapper>
 
-      <FlexSizeWrapper>
-        <GroupNameFiled value={groupName} onValueChange={setGroupName} required maxLength={50} />
-      </FlexSizeWrapper>
+        <FlexSizeWrapper>
+          <GroupNameFiled value={groupName} onValueChange={setGroupName} required maxLength={50} />
+        </FlexSizeWrapper>
+      </Card>
+
+      <GroupMember />
     </div>
     // <GroupLogoExample />
   );

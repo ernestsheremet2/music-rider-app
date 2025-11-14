@@ -10,7 +10,7 @@ export const useRiderStoreInit = () => {
   const dispatch = useDispatch();
 
   const initRider = (savedRiderData?: StoredRiderData) => {
-    if (savedRiderData) {
+    if (savedRiderData?.groupInfo.id) {
       dispatch(updateCurrentRiderId(savedRiderData.groupInfo.id));
 
       dispatch(setGroupInfoState(savedRiderData.groupInfo));

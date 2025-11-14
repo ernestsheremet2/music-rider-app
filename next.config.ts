@@ -40,8 +40,9 @@ const withPWA = nextPWA({
 
 const nextConfig: NextConfig = {
   output: 'export', // for SPA build
-  trailingSlash: true, // for SEO and reload PWA
+  images: { unoptimized: true }, // cuz output: 'export'
 
+  trailingSlash: true, // for SEO and reload PWA
   reactStrictMode: true, // for typed NextRoutes
 
   eslint: {

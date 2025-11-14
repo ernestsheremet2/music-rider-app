@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import '../global/styles/index.scss';
 import { ReactNode } from 'react';
-import { HeaderWithLocale } from '@/components/header/header-with-locale';
+import { HeaderWithLocale } from '@/components/elements/header/header-with-locale';
 import Providers from '@/components/providers/providers';
 import AppMainFunctions from '@/components/app-main-functions/app-main-functions';
 import { Toaster } from '@/components/ui/sonner';
@@ -42,7 +42,8 @@ export default function RootLayout({
       >
         <Providers>
           <AppMainFunctions />
-          <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll">
+          {/*header - 69px temporary */}
+          <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll pt-[69px]">
             {/*<Header />*/}
             <HeaderWithLocale />
             {children}

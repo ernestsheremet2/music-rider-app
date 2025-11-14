@@ -1,6 +1,6 @@
 'use client';
 
-import BottomTab, { type TabItem } from '@/components/bottom-tab/bottom-tab';
+import BottomTab, { type TabItem } from '@/components/elements/bottom-tab/bottom-tab';
 import { Map, Mic, Music, Users, Volume2 } from 'lucide-react';
 import React, { FC, JSX, useEffect, useState } from 'react';
 import { getRiderPath } from '@/global/routes';
@@ -71,10 +71,10 @@ const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
   ];
 
   return isRiderLoaded ? (
-    <>
+    <div className={'pb-15'}>
       <BottomTab tabs={tabs} />
       {children}
-    </>
+    </div>
   ) : (
     <></>
   );
