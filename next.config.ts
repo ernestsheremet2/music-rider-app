@@ -14,14 +14,54 @@ const withPWA = nextPWA({
   // Cache & update
   cacheStartUrl: true,
   workboxOptions: {
+    // Enable immediate updates
+    clientsClaim: true,
+    
+    // Custom service worker for update handling
+    additionalManifestEntries: [
+      {
+        url: '/manifest.json',
+        revision: Date.now().toString(), // Force cache bust
+      },
+    ],
+
     runtimeCaching: [
       {
+        // Cache pages with network-first strategy for better updates
         urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/'),
-        handler: 'StaleWhileRevalidate',
+        handler: 'NetworkFirst',
         options: {
-          cacheName: 'html-cache-v2', // Version your cache
+          cacheName: 'pages-cache-v3', // Increment version for cache updates
           expiration: {
             maxEntries: 50,
+            maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
+          },
+          networkTimeoutSeconds: 3,
+        },
+      },
+      {
+        // Cache static assets
+        urlPattern: ({ request }) => 
+          request.destination === 'style' ||
+          request.destination === 'script' ||
+          request.destination === 'worker',
+        handler: 'StaleWhileRevalidate',
+        options: {
+          cacheName: 'static-assets-v3',
+          expiration: {
+            maxEntries: 100,
+            maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
+          },
+        },
+      },
+      {
+        // Cache images
+        urlPattern: ({ request }) => request.destination === 'image',
+        handler: 'CacheFirst',
+        options: {
+          cacheName: 'images-v3',
+          expiration: {
+            maxEntries: 100,
             maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
           },
         },

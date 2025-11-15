@@ -5,6 +5,7 @@ import { ReactNode } from 'react';
 import { HeaderWithLocale } from '@/components/elements/header/header-with-locale';
 import Providers from '@/components/providers/providers';
 import AppMainFunctions from '@/components/app-main-functions/app-main-functions';
+import { PWAUpdateProvider } from '@/components/providers/pwa-update-provider';
 import { Toaster } from '@/components/ui/sonner';
 
 const geistSans = Geist({
@@ -41,13 +42,15 @@ export default function RootLayout({
         style={{ flex: 1 }}
       >
         <Providers>
-          <AppMainFunctions />
-          {/*header - 69px temporary */}
-          <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll pt-[69px]">
-            {/*<Header />*/}
-            <HeaderWithLocale />
-            {children}
-          </div>
+          <PWAUpdateProvider>
+            <AppMainFunctions />
+            {/*header - 69px temporary */}
+            <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll pt-[69px]">
+              {/*<Header />*/}
+              <HeaderWithLocale />
+              {children}
+            </div>
+          </PWAUpdateProvider>
         </Providers>
         <Toaster position={'top-center'} richColors />
       </body>

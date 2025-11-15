@@ -16,7 +16,16 @@ export const enTranslations = {
     comingSoon: 'Coming soon',
   },
 
-  newVersionAvailable: 'New app version available!!',
+  // APP UPDATE
+  update: {
+    newVersionAvailable: 'New app version available!',
+    updateNow: 'Update Now',
+    updateLater: 'Later',
+    updating: 'Updating...',
+    updateComplete: 'Update completed successfully!',
+    updateFailed: 'Update failed. Please refresh the page.',
+    offlineNotice: 'You are currently offline. The app will update when you reconnect.',
+  },
 
   // FORM VALIDATION
   form: {

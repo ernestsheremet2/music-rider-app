@@ -18,7 +18,16 @@ export const ruTranslations: TranslationStructure = {
     comingSoon: 'Скоро-скоро...',
   },
 
-  newVersionAvailable: 'Доступна новая версия приложения!',
+  // APP UPDATE
+  update: {
+    newVersionAvailable: 'Доступна новая версия приложения!',
+    updateNow: 'Обновить сейчас',
+    updateLater: 'Позже',
+    updating: 'Обновление...',
+    updateComplete: 'Обновление завершено успешно!',
+    updateFailed: 'Ошибка обновления. Пожалуйста, обновите страницу.',
+    offlineNotice: 'Вы сейчас не в сети. Приложение обновится при подключении к интернету.',
+  },
 
   // FORM VALIDATION
   form: {
