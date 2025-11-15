@@ -59,7 +59,7 @@ self.addEventListener('install', (event) => {
       try {
         await cache.addAll([
           '/',
-          '/manifest.json'
+          '/manifest.webmanifest'
         ]);
         console.log('Service Worker: Critical resources cached');
       } catch (error) {

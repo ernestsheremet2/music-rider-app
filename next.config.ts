@@ -16,11 +16,11 @@ const withPWA = nextPWA({
   workboxOptions: {
     // Enable immediate updates
     clientsClaim: true,
-    
+
     // Custom service worker for update handling
     additionalManifestEntries: [
       {
-        url: '/manifest.json',
+        url: '/manifest.webmanifest', // manifest.webmanifest // manifest.json
         revision: Date.now().toString(), // Force cache bust
       },
     ],
@@ -28,7 +28,8 @@ const withPWA = nextPWA({
     runtimeCaching: [
       {
         // Cache pages with network-first strategy for better updates
-        urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/'),
+        urlPattern: ({ url }) =>
+          url.origin === self.location.origin && url.pathname.startsWith('/'),
         handler: 'NetworkFirst',
         options: {
           cacheName: 'pages-cache-v3', // Increment version for cache updates
@@ -41,7 +42,7 @@ const withPWA = nextPWA({
       },
       {
         // Cache static assets
-        urlPattern: ({ request }) => 
+        urlPattern: ({ request }) =>
           request.destination === 'style' ||
           request.destination === 'script' ||
           request.destination === 'worker',
@@ -68,31 +69,6 @@ const withPWA = nextPWA({
       },
     ],
   },
-  // runtimeCaching: [
-  //   {
-  //     urlPattern: /^https:\/\/api\.example\.com\/data.*/i,
-  //     handler: 'NetworkFirst',
-  //     options: {
-  //       cacheName: 'example-api-cache',
-  //       expiration: {
-  //         maxEntries: 100,
-  //         maxAgeSeconds: 60 * 60 * 24 * 7, // Cache for 1 week
-  //       },
-  //       cacheableResponse: {
-  //         statuses: [0, 200],
-  //       },
-  //     },
-  //   },
-  //   {
-  //     urlPattern: /.*/i,
-  //     handler: 'NetworkOnly',
-  //     options: {
-  //       cacheableResponse: {
-  //         statuses: [0, 200],
-  //       },
-  //     },
-  //   },
-  // ],
 });
 
 const nextConfig: NextConfig = {
