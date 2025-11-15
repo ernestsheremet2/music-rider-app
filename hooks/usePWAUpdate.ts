@@ -71,6 +71,7 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
       waitingWorker.postMessage({ type: 'SKIP_WAITING' });
 
       if (navigator.serviceWorker.controller) {
+        console.log('Waiting for controller changing...');
         navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
       }
 
