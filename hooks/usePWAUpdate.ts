@@ -35,9 +35,7 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
     if ('caches' in window) {
       try {
         const cacheNames = await caches.keys();
-        await Promise.all(
-          cacheNames.map(cacheName => caches.delete(cacheName))
-        );
+        await Promise.all(cacheNames.map(cacheName => caches.delete(cacheName)));
         console.log('All caches cleared');
       } catch (error) {
         // send to BE report
@@ -68,31 +66,30 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
     try {
       // Clear old caches before updating
       await clearCache();
-      
+
       // Tell the waiting service worker to skip waiting
       waitingWorker.postMessage({ type: 'SKIP_WAITING' });
-      
-      // Listen for the controlling service worker change
-      const handleControllerChange = () => {
-        setState(prev => ({ 
-          ...prev, 
-          isUpdating: false, 
-          updateAvailable: false 
-        }));
-        
-        // Show success message and reload
-        toast.success(t('update.updateComplete'));
-        
-        // Reload the page to use the new service worker
-        setTimeout(() => {
-          window.location.reload();
-        }, 1000);
-      };
 
       if (navigator.serviceWorker.controller) {
         navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
       }
 
+      // Listen for the controlling service worker change
+      function handleControllerChange() {
+        setState(prev => ({
+          ...prev,
+          isUpdating: false,
+          updateAvailable: false,
+        }));
+
+        // Show success message and reload
+        toast.success(t('update.updateComplete'));
+
+        // Reload the page to use the new service worker
+        setTimeout(() => {
+          window.location.reload();
+        }, 1000);
+      }
     } catch (error) {
       console.error('Update installation failed:', error);
       setState(prev => ({ ...prev, isUpdating: false }));
@@ -113,7 +110,7 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
       setState(prev => ({ ...prev, isOnline: true }));
       void checkForUpdate();
     };
-    
+
     const handleOffline = () => {
       setState(prev => ({ ...prev, isOnline: false }));
     };
@@ -121,7 +118,7 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
     if (typeof window !== 'undefined') {
       window.addEventListener('online', handleOnline);
       window.addEventListener('offline', handleOffline);
-      
+
       return () => {
         window.removeEventListener('online', handleOnline);
         window.removeEventListener('offline', handleOffline);
@@ -132,9 +129,9 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
   // Service Worker registration and update detection
   useEffect(() => {
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.ready.then((reg) => {
+      navigator.serviceWorker.ready.then(reg => {
         setRegistration(reg);
-        
+
         // Check for waiting service worker
         if (reg.waiting) {
           setWaitingWorker(reg.waiting);
@@ -150,7 +147,7 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
               if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
                 setWaitingWorker(newWorker);
                 setState(prev => ({ ...prev, updateAvailable: true }));
-                
+
                 // Show update notification
                 toast.info(t('update.newVersionAvailable'), {
                   duration: 10000,
@@ -166,7 +163,7 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
       });
 
       // Listen for service worker updates
-      navigator.serviceWorker.addEventListener('message', (event) => {
+      navigator.serviceWorker.addEventListener('message', event => {
         if (event.data && event.data.type === 'CACHE_UPDATED') {
           setState(prev => ({ ...prev, lastUpdateCheck: new Date() }));
         }
@@ -178,9 +175,12 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
   useEffect(() => {
     if (!state.isOnline) return;
 
-    const interval = setInterval(() => {
-      void checkForUpdate();
-    }, 30 * 60 * 1000); // Check every 30 minutes
+    const interval = setInterval(
+      () => {
+        void checkForUpdate();
+      },
+      30 * 60 * 1000,
+    ); // Check every 30 minutes
 
     return () => clearInterval(interval);
   }, [checkForUpdate, state.isOnline]);
