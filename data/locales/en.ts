@@ -7,6 +7,7 @@ export const enTranslations = {
     cancel: 'Cancel',
     delete: 'Delete',
     edit: 'Edit',
+    update: 'Update',
     error: 'Error',
 
     noElements: 'No elements',
@@ -14,6 +15,8 @@ export const enTranslations = {
     items: 'pcs.',
     comingSoon: 'Coming soon',
   },
+
+  newVersionAvailable: 'New app version available!!',
 
   // FORM VALIDATION
   form: {

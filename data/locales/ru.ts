@@ -9,6 +9,7 @@ export const ruTranslations: TranslationStructure = {
     cancel: 'Отменить',
     delete: 'Удалить',
     edit: 'Редактировать',
+    update: 'Обновить',
     error: 'Ошибка',
 
     noElements: 'Нет элементов',
@@ -16,6 +17,8 @@ export const ruTranslations: TranslationStructure = {
     items: 'шт.',
     comingSoon: 'Скоро-скоро...',
   },
+
+  newVersionAvailable: 'Доступна новая версия приложения!',
 
   // FORM VALIDATION
   form: {

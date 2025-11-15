@@ -11,6 +11,23 @@ const withPWA = nextPWA({
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
 
+  // Cache & update
+  cacheStartUrl: true,
+  workboxOptions: {
+    runtimeCaching: [
+      {
+        urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/'),
+        handler: 'StaleWhileRevalidate',
+        options: {
+          cacheName: 'html-cache-v2', // Version your cache
+          expiration: {
+            maxEntries: 50,
+            maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
+          },
+        },
+      },
+    ],
+  },
   // runtimeCaching: [
   //   {
   //     urlPattern: /^https:\/\/api\.example\.com\/data.*/i,
