@@ -154,7 +154,6 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
                 // Show update notification
                 toast.info(t('update.newVersionAvailable'), {
                   duration: 60 * 1000,
-
                   action: {
                     label: t('update.updateNow'),
                     // onClick: () => installUpdate(),

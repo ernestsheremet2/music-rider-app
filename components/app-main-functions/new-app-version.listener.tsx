@@ -18,6 +18,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
           newWorker?.addEventListener('statechange', () => {
             if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
               toast.error(t('update.newVersionAvailable'), {
+                duration: 60 * 1000,
                 action: {
                   label: t('common.update'),
                   onClick: () => location.reload(true),
