@@ -3,7 +3,6 @@ import nextPWA from '@ducanh2912/next-pwa';
 
 const withPWA = nextPWA({
   dest: 'public',
-  customWorkerSrc: 'sw-custom.js',
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
@@ -17,6 +16,9 @@ const withPWA = nextPWA({
   workboxOptions: {
     // Enable immediate updates
     clientsClaim: true,
+
+    // Import custom service worker code
+    importScripts: ['/sw-custom.js'],
 
     // Custom service worker for update handling
     additionalManifestEntries: [
