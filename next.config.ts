@@ -3,6 +3,7 @@ import nextPWA from '@ducanh2912/next-pwa';
 
 const withPWA = nextPWA({
   dest: 'public',
+  customWorkerSrc: '/sw-custom.js',
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
