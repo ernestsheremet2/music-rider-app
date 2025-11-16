@@ -3,24 +3,24 @@
 import React, { FC, JSX, useEffect } from 'react';
 import { toast } from 'sonner';
 import { useI18n } from '@/hooks/useI18n';
-import { useRouter } from 'next/navigation';
 
 const NewAppVersionListener: FC = (): JSX.Element => {
-  const router = useRouter();
   const { t } = useI18n();
 
+  // usePWAUpdate();
+
   useEffect(() => {
-    if ('serviceWorker' in navigator) {
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
       navigator.serviceWorker.ready.then(registration => {
         registration.addEventListener('updatefound', () => {
           const newWorker = registration.installing;
 
           newWorker?.addEventListener('statechange', () => {
-            if (newWorker.state === 'installed') {
-              toast.error(t('newVersionAvailable'), {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              toast.error(t('update.newVersionAvailable'), {
                 action: {
                   label: t('common.update'),
-                  onClick: () => router.refresh(),
+                  onClick: () => location.reload(true),
                 },
               });
             }

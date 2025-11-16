@@ -8,7 +8,7 @@ const AppMainFunctions: FC = (): JSX.Element => {
     <>
       <StorageKeysListener />
       <RoutePropsListener />
-      {/*<NewAppVersionListener />*/}
+      <NewAppVersionListener />
     </>
   );
 };

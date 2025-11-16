@@ -21,7 +21,6 @@ interface PWAUpdateActions {
 
 export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
   const { t } = useI18n();
-  const router = useRouter();
 
   const [state, setState] = useState<PWAUpdateState>({
     updateAvailable: false,
@@ -159,7 +158,7 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
                   action: {
                     label: t('update.updateNow'),
                     // onClick: () => installUpdate(),
-                    onClick: () => router.refresh(),
+                    onClick: () => location.reload(true),
                   },
                 });
               }
@@ -206,6 +205,31 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
       return () => window.removeEventListener('focus', handleFocus);
     }
   }, [checkForUpdate, state.isOnline]);
+
+
+  // Check for updates when app becomes visible (tab focus)
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (!document.hidden && state.isOnline) {
+        void checkForUpdate();
+      }
+    };
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+      return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+    }
+  }, [checkForUpdate, state.isOnline]);
+
+  // Version check on app start
+  useEffect(() => {
+    if (state.isOnline && !state.lastUpdateCheck) {
+      // Small delay to ensure app is fully loaded
+      setTimeout(() => {
+        void checkForUpdate();
+      }, 2000);
+    }
+  }, [checkForUpdate, state.isOnline, state.lastUpdateCheck]);
 
   return {
     ...state,

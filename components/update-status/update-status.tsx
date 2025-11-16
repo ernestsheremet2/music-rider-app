@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { usePWAUpdateContext } from '@/components/providers/pwa-update-provider';
 import { useI18n } from '@/hooks/useI18n';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,7 +20,7 @@ interface UpdateStatusProps {
   className?: string;
   showClearCache?: boolean;
 }
-
+// TODO rework with redux state
 export const UpdateStatus: React.FC<UpdateStatusProps> = ({ 
   className, 
   showClearCache = true 
