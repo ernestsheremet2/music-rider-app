@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
 
 interface PWAUpdateState {
   updateAvailable: boolean;
@@ -20,6 +21,8 @@ interface PWAUpdateActions {
 
 export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
   const { t } = useI18n();
+  const router = useRouter();
+
   const [state, setState] = useState<PWAUpdateState>({
     updateAvailable: false,
     isUpdating: false,
@@ -151,10 +154,12 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
 
                 // Show update notification
                 toast.info(t('update.newVersionAvailable'), {
-                  duration: 10000,
+                  duration: 60 * 1000,
+
                   action: {
                     label: t('update.updateNow'),
-                    onClick: () => installUpdate(),
+                    // onClick: () => installUpdate(),
+                    onClick: () => router.refresh(),
                   },
                 });
               }
@@ -166,6 +171,8 @@ export const usePWAUpdate = (): PWAUpdateState & PWAUpdateActions => {
       // Listen for service worker updates
       navigator.serviceWorker.addEventListener('message', event => {
         if (event.data && event.data.type === 'CACHE_UPDATED') {
+          console.log('Client: message CACHE_UPDATED');
+
           setState(prev => ({ ...prev, lastUpdateCheck: new Date() }));
         }
       });

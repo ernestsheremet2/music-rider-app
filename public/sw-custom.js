@@ -41,6 +41,7 @@ self.addEventListener('activate', (event) => {
           timestamp: Date.now()
         });
       });
+      console.log('Service Worker: cache updated');
       
       return self.clients.claim();
     })()
