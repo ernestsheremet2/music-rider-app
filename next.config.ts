@@ -4,10 +4,10 @@ import nextPWA from '@ducanh2912/next-pwa';
 const withPWA = nextPWA({
   dest: 'public',
   register: true,
-  skipWaiting: true,
+  // skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
 
-  // reloadOnOnline: true, // Reloads the app when back online.
+    // reloadOnOnline: true, // Reloads the app when back online.
   swcMinify: true,
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
@@ -21,7 +21,7 @@ const withPWA = nextPWA({
   workboxOptions: {
     // disableDevLogs: true,
     clientsClaim: true, // Enable immediate updates
-    // importScripts: ['/sw-custom.js'], // Import custom service worker code
+    skipWaiting: true, // Force immediate activation
     additionalManifestEntries: [ // Custom service worker for update handling
       {
         url: '/manifest.webmanifest', // manifest.webmanifest // manifest.json
@@ -35,10 +35,10 @@ const withPWA = nextPWA({
           url.origin === self.location.origin && url.pathname.startsWith('/'),
         handler: 'NetworkFirst',
         options: {
-          cacheName: 'pages-cache-v3', // Increment version for cache updates
+          cacheName: 'pages-cache-v3',
           expiration: {
             maxEntries: 50,
-            maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
+            maxAgeSeconds: 7 * 24 * 60 * 60,
           },
           networkTimeoutSeconds: 3,
         },
