@@ -144,7 +144,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
       navigator.serviceWorker.ready.then(reg => {
         setRegistration(reg);
 
-        console.log(reg);
+        console.log({ waiting: reg.waiting });
 
         // Check for waiting service worker
         if (reg.waiting) {
