@@ -61,6 +61,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     }
 
     return () => {
+      console.log('Remove controllerchange listener...');
       navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
     };
   }, [t]);
