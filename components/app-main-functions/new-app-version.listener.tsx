@@ -248,7 +248,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     return () => {
       navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
     };
-  }, [navigator.serviceWorker]);
+  }, []);
 
   return <></>;
 };
