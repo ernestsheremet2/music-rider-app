@@ -7,27 +7,27 @@ const withPWA = nextPWA({
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
 
-  // reloadOnOnline: true,
+  // reloadOnOnline: true, // Reloads the app when back online.
+  swcMinify: true,
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
 
   // Cache & update
   cacheStartUrl: true,
+
+  // fallbacks: {
+  //   document: "/offline",
+  // },
   workboxOptions: {
-    // Enable immediate updates
-    clientsClaim: true,
-
-    // Import custom service worker code
-    importScripts: ['/sw-custom.js'],
-
-    // Custom service worker for update handling
-    additionalManifestEntries: [
+    // disableDevLogs: true,
+    clientsClaim: true, // Enable immediate updates
+    importScripts: ['/sw-custom.js'], // Import custom service worker code
+    additionalManifestEntries: [ // Custom service worker for update handling
       {
         url: '/manifest.webmanifest', // manifest.webmanifest // manifest.json
         revision: Date.now().toString(), // Force cache bust
       },
     ],
-
     runtimeCaching: [
       {
         // Cache pages with network-first strategy for better updates
@@ -88,6 +88,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   transpilePackages: [],
+  // compress: true,
 
   // Securing application
   async headers() {
