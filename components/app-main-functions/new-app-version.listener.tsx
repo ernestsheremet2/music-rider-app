@@ -48,6 +48,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
   // Check for updates manually
   const checkForUpdate = useCallback(async (): Promise<void> => {
     if (!registration || !state.isOnline) return;
+    console.log('Client: check for update');
 
     try {
       await registration.update();
