@@ -240,13 +240,23 @@ const NewAppVersionListener: FC = (): JSX.Element => {
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
 
+    const showUpdateNotification = () => {
+      toast.info(t('update.newVersionAvailable'), {
+        duration: 60 * 1000,
+        action: {
+          label: t('update.updateNow'),
+          onClick: () => window.location.reload(),
+        },
+      });
+    }
+
     if (navigator.serviceWorker.controller) {
       console.log('Adding controllerchange listener...');
-      navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
+      navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
     }
 
     return () => {
-      navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
+      navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
     };
   }, []);
 
