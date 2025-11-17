@@ -72,6 +72,7 @@ self.addEventListener('install', (event) => {
 // Fetch event - enhanced caching strategy
 self.addEventListener('fetch', (event) => {
   console.log('Service Worker: Fetch event');
+
   // Skip non-GET requests
   // if (event.request.method !== 'GET') return;
   //
