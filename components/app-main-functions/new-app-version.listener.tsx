@@ -33,6 +33,16 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     }
   }, [registration, state.isOnline]);
 
+  const showUpdateNotification = () => {
+    toast.info(t('update.newVersionAvailable'), {
+      duration: 60 * 1000,
+      action: {
+        label: t('update.updateNow'),
+        onClick: () => window.location.reload(),
+      },
+    });
+  };
+
   //
 
   // Cleanup controller change listener on unmount
@@ -44,16 +54,6 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     });
 
     //
-
-    const showUpdateNotification = () => {
-      toast.info(t('update.newVersionAvailable'), {
-        duration: 60 * 1000,
-        action: {
-          label: t('update.updateNow'),
-          onClick: () => window.location.reload(),
-        },
-      });
-    };
 
     if (navigator.serviceWorker.controller) {
       console.log('Adding controllerchange listener...');
