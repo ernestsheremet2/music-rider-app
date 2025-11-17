@@ -19,11 +19,6 @@ export const enTranslations = {
   // APP UPDATE
   update: {
     newVersionAvailable: 'New app version available!',
-    updateNow: 'Update Now',
-    updateLater: 'Later',
-    updating: 'Updating...',
-    updateComplete: 'Update completed successfully!',
-    updateFailed: 'Update failed. Please refresh the page.',
     offlineNotice: 'You are currently offline. The app will update when you reconnect.',
   },
 
@@ -39,7 +34,6 @@ export const enTranslations = {
     uploading: 'Uploading...',
     noLogo: 'No Logo',
     addLogo: 'Add Logo',
-    update: 'Update',
     delete: 'Delete',
     pleaseSelectImageFile: 'Please select an image file',
     fileSizeTooLarge: 'File size must be less than 5MB',

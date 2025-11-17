@@ -21,11 +21,6 @@ export const ruTranslations: TranslationStructure = {
   // APP UPDATE
   update: {
     newVersionAvailable: 'Доступна новая версия приложения!',
-    updateNow: 'Обновить сейчас',
-    updateLater: 'Позже',
-    updating: 'Обновление...',
-    updateComplete: 'Обновление завершено успешно!',
-    updateFailed: 'Ошибка обновления. Пожалуйста, обновите страницу.',
     offlineNotice: 'Вы сейчас не в сети. Приложение обновится при подключении к интернету.',
   },
 
@@ -41,7 +36,6 @@ export const ruTranslations: TranslationStructure = {
     uploading: 'Загрузка...',
     noLogo: 'Нет логотипа',
     addLogo: 'Добавьте логотип',
-    update: 'Обновить',
     delete: 'Удалить',
     pleaseSelectImageFile: 'Пожалуйста, выберите файл изображения',
     fileSizeTooLarge: 'Размер файла должен быть меньше 5MB',

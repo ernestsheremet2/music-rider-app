@@ -37,7 +37,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     toast.info(t('update.newVersionAvailable'), {
       duration: 60 * 1000,
       action: {
-        label: t('update.updateNow'),
+        label: t('common.update'),
         onClick: () => window.location.reload(),
       },
     });
