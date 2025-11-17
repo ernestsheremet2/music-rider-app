@@ -21,7 +21,7 @@ const withPWA = nextPWA({
   workboxOptions: {
     // disableDevLogs: true,
     clientsClaim: true, // Enable immediate updates
-    importScripts: ['/sw-custom.js'], // Import custom service worker code
+    // importScripts: ['/sw-custom.js'], // Import custom service worker code
     additionalManifestEntries: [ // Custom service worker for update handling
       {
         url: '/manifest.webmanifest', // manifest.webmanifest // manifest.json
