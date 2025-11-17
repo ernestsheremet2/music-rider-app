@@ -62,6 +62,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
   // Handle controller change
   const handleControllerChange = useCallback(() => {
     console.log('Controller changed - update completed');
+
     setState(prev => ({
       ...prev,
       isUpdating: false,
@@ -238,34 +239,20 @@ const NewAppVersionListener: FC = (): JSX.Element => {
 
   // Cleanup controller change listener on unmount
   useEffect(() => {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+
+
+    if (navigator.serviceWorker.controller) {
+      console.log('Adding controllerchange listener...');
+      navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
+    }
+
     return () => {
       if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
         navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
       }
     };
   }, [handleControllerChange]);
-
-  // useEffect(() => {
-  //   if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-  //     navigator.serviceWorker.ready.then(registration => {
-  //       registration.addEventListener('updatefound', () => {
-  //         const newWorker = registration.installing;
-  //
-  //         newWorker?.addEventListener('statechange', () => {
-  //           if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-  //             toast.error(t('update.newVersionAvailable'), {
-  //               duration: 60 * 1000,
-  //               action: {
-  //                 label: t('common.update'),
-  //                 onClick: () => location.reload(true),
-  //               },
-  //             });
-  //           }
-  //         });
-  //       });
-  //     });
-  //   }
-  // }, []);
 
   return <></>;
 };
