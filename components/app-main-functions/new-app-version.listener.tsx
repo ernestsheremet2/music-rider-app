@@ -143,6 +143,8 @@ const NewAppVersionListener: FC = (): JSX.Element => {
       navigator.serviceWorker.ready.then(reg => {
         setRegistration(reg);
 
+        console.log(reg);
+
         // Check for waiting service worker
         if (reg.waiting) {
           setWaitingWorker(reg.waiting);
@@ -164,8 +166,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
                   duration: 60 * 1000,
                   action: {
                     label: t('update.updateNow'),
-                    onClick: () => installUpdate(),
-                    // onClick: () => location.reload(true),
+                    onClick: installUpdate,
                   },
                 });
               }

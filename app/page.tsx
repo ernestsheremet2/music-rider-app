@@ -4,9 +4,7 @@ import EmptyPage from '@/components/empty-page';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import React, { FC, JSX } from 'react';
-import { getRiderPath, p } from '@/global/routes';
-import { UpdateStatus } from '@/components/update-status/update-status';
-import { useRouter } from 'next/navigation';
+import { p } from '@/global/routes';
 
 const Page: FC = (): JSX.Element => {
   return (

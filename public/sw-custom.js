@@ -28,8 +28,6 @@ self.addEventListener('activate', (event) => {
         await Promise.all(oldCaches.map(name => caches.delete(name)));
       }
 
-      console.log(self);
-
       if (self.registration.navigationPreload) {
         await self.registration.navigationPreload.enable();
       }
