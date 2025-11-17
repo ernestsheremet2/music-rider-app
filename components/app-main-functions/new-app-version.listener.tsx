@@ -58,6 +58,27 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     }
   }, [registration, state.isOnline]);
 
+  // Handle controller change
+  const handleControllerChange = useCallback(() => {
+    console.log('Controller changed - update completed');
+    setState(prev => ({
+      ...prev,
+      isUpdating: false,
+      updateAvailable: false,
+    }));
+
+    // Show success message and reload
+    toast.success(t('update.updateComplete'));
+
+    // Remove the event listener to prevent multiple calls
+    navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
+
+    // Reload the page to use the new service worker
+    setTimeout(() => {
+      window.location.reload();
+    }, 1000);
+  }, [t]);
+
   // Install the waiting update
   const installUpdate = useCallback(async (): Promise<void> => {
     if (!waitingWorker) return;
@@ -68,36 +89,24 @@ const NewAppVersionListener: FC = (): JSX.Element => {
       // Clear old caches before updating
       await clearCache();
 
-      // Tell the waiting service worker to skip waiting
-      waitingWorker.postMessage({ type: 'SKIP_WAITING' });
-
+      // Add controller change listener before sending skip waiting message
       if (navigator.serviceWorker.controller) {
-        console.log('Waiting for controller changing...');
+        console.log('Adding controllerchange listener...');
         navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
       }
 
-      // Listen for the controlling service worker change
-      function handleControllerChange() {
-        setState(prev => ({
-          ...prev,
-          isUpdating: false,
-          updateAvailable: false,
-        }));
+      // Tell the waiting service worker to skip waiting
+      console.log('Sending SKIP_WAITING message...');
+      waitingWorker.postMessage({ type: 'SKIP_WAITING' });
 
-        // Show success message and reload
-        toast.success(t('update.updateComplete'));
-
-        // Reload the page to use the new service worker
-        setTimeout(() => {
-          window.location.reload();
-        }, 1000);
-      }
     } catch (error) {
       console.error('Update installation failed:', error);
       setState(prev => ({ ...prev, isUpdating: false }));
       toast.error(t('update.updateFailed'));
+      // Remove listener on error
+      navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
     }
-  }, [waitingWorker, clearCache, t]);
+  }, [waitingWorker, clearCache, t, handleControllerChange]);
 
   // Skip the current update
   const skipUpdate = useCallback((): void => {
@@ -224,6 +233,15 @@ const NewAppVersionListener: FC = (): JSX.Element => {
       }, 2000);
     }
   }, [checkForUpdate, state.isOnline, state.lastUpdateCheck]);
+
+  // Cleanup controller change listener on unmount
+  useEffect(() => {
+    return () => {
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
+      }
+    };
+  }, [handleControllerChange]);
 
   // useEffect(() => {
   //   if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
