@@ -100,7 +100,6 @@ const NewAppVersionListener: FC = (): JSX.Element => {
       // Tell the waiting service worker to skip waiting
       console.log('Sending SKIP_WAITING message...');
       waitingWorker.postMessage({ type: 'SKIP_WAITING' });
-
     } catch (error) {
       console.error('Update installation failed:', error);
       setState(prev => ({ ...prev, isUpdating: false }));
@@ -241,18 +240,15 @@ const NewAppVersionListener: FC = (): JSX.Element => {
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
 
-
     if (navigator.serviceWorker.controller) {
       console.log('Adding controllerchange listener...');
       navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
     }
 
     return () => {
-      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
-        navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
-      }
+      navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
     };
-  }, [handleControllerChange]);
+  }, [navigator.serviceWorker]);
 
   return <></>;
 };
