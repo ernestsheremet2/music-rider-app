@@ -9,6 +9,9 @@ const initialState = {
   } as PathProps,
   // currentGroupId: undefined as string | undefined,
   currentRiderId: undefined as string | undefined,
+
+  isOnline: true as boolean,
+  lastUpdateCheck: null as Date | null,
   //---------------
   setting: {
     screens: {
@@ -30,6 +33,14 @@ const appStateSlice = createSlice({
   name: 'appState',
   initialState,
   reducers: {
+    updateAppState(
+      state,
+      action: {
+        payload: Partial<typeof initialState>;
+      },
+    ) {
+      return patchObject(state, action.payload);
+    },
     updatePageProps(
       state,
       action: {
@@ -61,40 +72,35 @@ const appStateSlice = createSlice({
     //     }
     //   })
     // },
-    updateInstrumentsPageSetting(
-      state,
-      action: {
-        payload: Partial<typeof initialState.setting.screens>;
-      },
-    ) {
-      return patchObject(state, {
-        setting: {
-          screens: action.payload,
-        },
-      });
-    },
-    updateModalsSetting(
-      state,
-      action: {
-        payload: Partial<typeof initialState.setting.modals>;
-      },
-    ) {
-      return patchObject(state, {
-        setting: {
-          modals: action.payload,
-        },
-      });
-    },
+    // updateInstrumentsPageSetting(
+    //   state,
+    //   action: {
+    //     payload: Partial<typeof initialState.setting.screens>;
+    //   },
+    // ) {
+    //   return patchObject(state, {
+    //     setting: {
+    //       screens: action.payload,
+    //     },
+    //   });
+    // },
+    // updateModalsSetting(
+    //   state,
+    //   action: {
+    //     payload: Partial<typeof initialState.setting.modals>;
+    //   },
+    // ) {
+    //   return patchObject(state, {
+    //     setting: {
+    //       modals: action.payload,
+    //     },
+    //   });
+    // },
     resetAppStateState: () => initialState,
   },
 });
 
-export const {
-  updatePageProps,
-  updateCurrentRiderId,
-  updateInstrumentsPageSetting,
-  updateModalsSetting,
-  resetAppStateState,
-} = appStateSlice.actions;
+export const { updateAppState, updatePageProps, updateCurrentRiderId, resetAppStateState } =
+  appStateSlice.actions;
 
 export default appStateSlice;

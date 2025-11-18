@@ -3,35 +3,59 @@
 import React, { FC, JSX, useCallback, useEffect, useState } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { toast } from 'sonner';
+import { useDispatch, useSelector } from 'react-redux';
+import { getIsOnline } from '@/redux/selectors/appStateSelectors';
+import { updateAppState } from '@/redux/slices/appStateSlice';
 
-interface PWAUpdateState {
-  isOnline: boolean;
-  lastUpdateCheck: Date | null;
+interface NewUpdateListenerProps {
+  registration: ServiceWorkerRegistration;
 }
 
-const NewAppVersionListener: FC = (): JSX.Element => {
-  const { t } = useI18n();
+const NewUpdateListener: FC<NewUpdateListenerProps> = ({ registration }): JSX.Element => {
+  const dispatch = useDispatch();
 
-  const [state, setState] = useState<PWAUpdateState>({
-    isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
-    lastUpdateCheck: null,
-  });
-
-  const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
-
-  // Check for updates manually
-  const checkForUpdate = useCallback(async (): Promise<void> => {
-    if (!registration || !state.isOnline) return;
+  const checkForUpdate = async (): Promise<void> => {
     console.log('Client: check for update');
 
     try {
       await registration.update();
 
-      setState(prev => ({ ...prev, lastUpdateCheck: new Date() }));
+      dispatch(updateAppState({ lastUpdateCheck: new Date() }));
     } catch (error) {
       console.error('Update check failed:', error);
     }
-  }, [registration, state.isOnline]);
+  };
+
+  //
+
+  useEffect(() => {
+    const interval = setInterval(() => checkForUpdate, 60 * 1000); // Check every 1 minute
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const handleFocus = () => {
+      if (!document.hidden) {
+        void checkForUpdate();
+      }
+    };
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('focus', handleFocus);
+      document.addEventListener('visibilitychange', handleFocus);
+      return () => {
+        window.removeEventListener('focus', handleFocus);
+        document.removeEventListener('visibilitychange', handleFocus);
+      };
+    }
+  }, []);
+
+  return <></>;
+};
+
+const NewUpdateNotification: FC = (): JSX.Element => {
+  const { t } = useI18n();
 
   const showUpdateNotification = useCallback(() => {
     toast.info(t('update.newVersionAvailable'), {
@@ -43,18 +67,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     });
   }, [t]);
 
-  //
-
-  // Cleanup controller change listener on unmount
   useEffect(() => {
-    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
-
-    navigator.serviceWorker.ready.then(reg => {
-      setRegistration(reg);
-    });
-
-    //
-
     if (navigator.serviceWorker.controller) {
       console.log('Adding controllerchange listener...');
       navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
@@ -66,42 +79,45 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     };
   }, [showUpdateNotification]);
 
-  // useEffect(() => {
-  //   if (!state.isOnline) return;
-  //
-  //   const interval = setInterval(() => checkForUpdate, 60 * 1000); // Check every 1 minute
-  //
-  //   return () => clearInterval(interval);
-  // }, [checkForUpdate, state.isOnline]);
-
-  // useEffect(() => {
-  //   if (typeof window !== 'undefined') {
-  //     window.addEventListener('online', checkForUpdate);
-  //
-  //     return () => {
-  //       window.removeEventListener('online', checkForUpdate);
-  //     };
-  //   }
-  // }, [checkForUpdate]);
-
-  // useEffect(() => {
-  //   const handleFocus = () => {
-  //     if (!document.hidden && state.isOnline) {
-  //       void checkForUpdate();
-  //     }
-  //   };
-  //
-  //   if (typeof window !== 'undefined') {
-  //     window.addEventListener('focus', handleFocus);
-  //     document.addEventListener('visibilitychange', handleFocus);
-  //     return () => {
-  //       window.removeEventListener('focus', handleFocus);
-  //       document.removeEventListener('visibilitychange', handleFocus);
-  //     };
-  //   }
-  // }, [checkForUpdate, state.isOnline]);
-
   return <></>;
+};
+
+const NewAppVersionListener: FC = (): JSX.Element => {
+  const dispatch = useDispatch();
+  const isOnline = useSelector(getIsOnline);
+  const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
+
+  const setOnline = () => dispatch(updateAppState({ isOnline: true }));
+  const setOffline = () => dispatch(updateAppState({ isOnline: false }));
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+
+    navigator.serviceWorker.ready.then(reg => {
+      setRegistration(reg);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', setOnline);
+      window.addEventListener('offline', setOffline);
+
+      return () => {
+        window.removeEventListener('online', setOnline);
+        window.removeEventListener('offline', setOffline);
+      };
+    }
+  }, []);
+
+  return registration && isOnline ? (
+    <>
+      <NewUpdateListener registration={registration} />
+      <NewUpdateNotification />
+    </>
+  ) : (
+    <></>
+  );
 };
 
 export default NewAppVersionListener;
