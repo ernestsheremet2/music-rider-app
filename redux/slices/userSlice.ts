@@ -1,5 +1,6 @@
 import {createSlice} from '@reduxjs/toolkit';
-import { RootState } from '@/redux/store/store';
+
+import { RootState } from '@/redux/store/type';
 
 const initialState = {
   email: 'err',

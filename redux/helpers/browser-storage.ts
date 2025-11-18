@@ -1,4 +1,4 @@
-import { RootState } from "@/redux/store/store";
+import {RootState} from "@/redux/store/type";
 
 export const NAME_STATE_LOCAL = 'bsState';
 export function loadState() {

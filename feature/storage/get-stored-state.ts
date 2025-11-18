@@ -1,21 +1,23 @@
 import { clearLocalStorageItem, getLocalStorageItem } from '@/redux/helpers/storage-helpers';
-import { RootState } from '@/redux/store/store';
 import {
   getRiderStorageKey,
-  localStorageAppFields,
-  LocalStorageRiderFields,
-  StoredRiderData,
+
+
+
 } from '@/feature/storage/const';
+import { appSliceInitialStates } from '@/redux/slices/initial-states';
+import { RiderFields, RootState, StoredRiderData } from '@/redux/store/type';
+import { appFields } from '@/redux/store/consts';
 
 export const getStoredState = (): Partial<RootState> => {
   const result: Partial<RootState> = {};
 
-  localStorageAppFields.map(fieldName => {
+  appFields.map(fieldName => {
     const fieldData = getLocalStorageItem(fieldName);
 
     if (!fieldData) return;
 
-    result[fieldName] = fieldData;
+    result[fieldName] = { ...appSliceInitialStates[fieldName], ...fieldData };
   });
 
   const savedRiderId = result.appState?.currentRiderId;
@@ -34,6 +36,6 @@ export const getStoredState = (): Partial<RootState> => {
   };
 };
 
-export const clearStoredState = (keys: LocalStorageRiderFields[]): void => {
+export const clearStoredState = (keys: RiderFields[]): void => {
   keys.map(key => clearLocalStorageItem(key));
 };

@@ -8,7 +8,7 @@ import userSlice from '@/redux/slices/userSlice';
 import { getStoredState } from '@/feature/storage/get-stored-state';
 import { API } from '../api/api';
 
-const rootReducer = combineReducers({
+export const rootReducer = combineReducers({
   [API.reducerPath]: API.reducer,
   user: userSlice.reducer,
   appState: appStateSlice.reducer,
@@ -19,19 +19,12 @@ const rootReducer = combineReducers({
   rider: riderSlice.reducer,
 });
 
-const setupStore = () =>
+export const setupStore = () =>
   configureStore({
     reducer: rootReducer,
     preloadedState: getStoredState(),
     middleware: getDefaultMiddleware => getDefaultMiddleware().concat(API.middleware),
   });
-
-//
-
-export type RootState = ReturnType<typeof rootReducer>;
-export type RootStateField = keyof RootState;
-export type AppStore = ReturnType<typeof setupStore>;
-export type AppDispatch = AppStore['dispatch'];
 
 //
 

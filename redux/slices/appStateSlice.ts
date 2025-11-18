@@ -1,42 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { patchObject } from '@/helpers/helpers';
 import { PathProps } from '@/types/route-types';
-import { AppPaths } from '@/global/routes';
-
-const initialState = {
-  currentPageProps: {
-    ...AppPaths.main,
-  } as PathProps,
-  // currentGroupId: undefined as string | undefined,
-  currentRiderId: undefined as string | undefined,
-
-  isOnline: true as boolean,
-  lastUpdateCheck: null as Date | null,
-  //---------------
-  setting: {
-    screens: {
-      // [InfoRoutes.INSTRUMENTS]: {
-      //   hideNotActive: true as boolean,
-      //   hideWithoutMusicians: false as boolean,
-      // },
-    },
-    modals: {
-      openedModalName: '',
-      // [InstrumentChainTabsRoutes.EDIT_INSTR_CHAIN]: {
-      //   isOptimizedView: false,
-      // },
-    },
-  },
-} as const;
+import { appSliceInitialStates } from '@/redux/slices/initial-states';
 
 const appStateSlice = createSlice({
   name: 'appState',
-  initialState,
+  initialState: appSliceInitialStates['appState'],
   reducers: {
     updateAppState(
       state,
       action: {
-        payload: Partial<typeof initialState>;
+        payload: Partial<typeof appSliceInitialStates['appState']>;
       },
     ) {
       return patchObject(state, action.payload);
@@ -96,7 +70,7 @@ const appStateSlice = createSlice({
     //     },
     //   });
     // },
-    resetAppStateState: () => initialState,
+    resetAppStateState: () => appSliceInitialStates['appState'],
   },
 });
 

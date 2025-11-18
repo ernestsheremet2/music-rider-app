@@ -1,4 +1,4 @@
-import { RootState } from '@/redux/store/store';
+import { RootState } from '@/redux/store/type';
 
 export const getAppState = (state: RootState) => state.appState;
 
