@@ -1,7 +1,7 @@
 import { enhanceRiderChain, enhanceRiderState } from '@/helpers/enhancers';
-import { RootState } from '@/redux/store/store';
 import { type EnhancedRiderChain, IdType, type RiderChain } from '@/types/old_types';
 import { useSelector } from 'react-redux';
+import {RootState} from "@/redux/store/type";
 
 export const getRiderState = (state: RootState) => state.rider;
 

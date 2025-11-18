@@ -3,8 +3,8 @@ import { resetMusiciansState, setMusiciansState } from '@/redux/slices/musicians
 import { resetMonitorsState, setMonitorsState } from '@/redux/slices/monitorsSlice';
 import { resetRiderState, setRiderState } from '@/redux/slices/riderSlice';
 import { useDispatch } from 'react-redux';
-import { StoredRiderData } from '@/feature/storage/const';
 import { updateCurrentRiderId } from '@/redux/slices/appStateSlice';
+import {StoredRiderData} from "@/redux/store/type";
 
 export const useRiderStoreInit = () => {
   const dispatch = useDispatch();

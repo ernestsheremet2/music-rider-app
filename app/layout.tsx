@@ -43,7 +43,7 @@ export default function RootLayout({
         <Providers>
           <AppMainFunctions />
           {/*header - 69px temporary */}
-          <div className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll pt-[69px]">
+          <div className="h-screen w-screen bg-muted flex flex-col overflow-hidden overflow-y-scroll pt-[69px]">
             {/*<Header />*/}
             <HeaderWithLocale />
             {children}

@@ -1,46 +1,49 @@
+import { cn } from '@/lib/utils';
+
 interface TypographyProps {
   children: React.ReactNode;
+  className?: string;
 }
 
-export function TypographyH1({ children }: TypographyProps) {
+export function TypographyH1({ children, className }: TypographyProps) {
   return (
-    <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">
+    <h1 className={cn("scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance", className)}>
       {children}
     </h1>
   );
 }
 
-export function TypographyH2({ children }: TypographyProps) {
+export function TypographyH2({ children, className }: TypographyProps) {
   return (
-    <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0">
+    <h2 className={cn("scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0", className)}>
       {children}
     </h2>
   );
 }
 
-export function TypographyH3({ children }: TypographyProps) {
-  return <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight">{children}</h3>;
+export function TypographyH3({ children, className }: TypographyProps) {
+  return <h3 className={cn("scroll-m-20 text-2xl font-semibold tracking-tight", className)}>{children}</h3>;
 }
 
-export function TypographyH4({ children }: TypographyProps) {
+export function TypographyH4({ children, className }: TypographyProps) {
   return (
-    <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
+    <h4 className={cn("scroll-m-20 text-xl font-semibold tracking-tight", className)}>
       {children}
     </h4>
   );
 }
 
-export function TypographyP({ children }: TypographyProps) {
+export function TypographyP({ children, className }: TypographyProps) {
   return (
-    <p className="leading-7 [&:not(:first-child)]:mt-6">
+    <p className={cn("leading-7 [&:not(:first-child)]:mt-6", className)}>
       {children}
     </p>
   );
 }
 
-export function TypographyBlockquote({ children }: TypographyProps) {
+export function TypographyBlockquote({ children, className }: TypographyProps) {
   return (
-    <blockquote className="mt-6 border-l-2 pl-6 italic">
+    <blockquote className={cn("mt-6 border-l-2 pl-6 italic", className)}>
       {children}
     </blockquote>
   );
@@ -100,30 +103,42 @@ export function TypographyList({ items, ordered = false }: TypographyListProps) 
   );
 }
 
-export function TypographyInlineCode({ children }: TypographyProps) {
+export function TypographyInlineCode({ children, className }: TypographyProps) {
   return (
-    <code className="bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">
+    <code className={cn("relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold", className)}>
       {children}
     </code>
   );
 }
 
-export function TypographyLead({ children }: TypographyProps) {
+export function TypographyLead({ children, className }: TypographyProps) {
   return (
-    <p className="text-muted-foreground text-xl">
+    <p className={cn("text-xl text-muted-foreground", className)}>
       {children}
     </p>
   );
 }
 
-export function TypographyLarge({ children }: TypographyProps) {
-  return <div className="text-lg font-semibold">{children}</div>;
+export function TypographyLarge({ children, className }: TypographyProps) {
+  return (
+    <div className={cn("text-lg font-semibold", className)}>
+      {children}
+    </div>
+  );
 }
 
-export function TypographySmall({ children }: TypographyProps) {
-  return <small className="text-sm leading-none font-medium">{children}</small>;
+export function TypographySmall({ children, className }: TypographyProps) {
+  return (
+    <small className={cn("text-sm font-medium leading-none", className)}>
+      {children}
+    </small>
+  );
 }
 
-export function TypographyMuted({ children }: TypographyProps) {
-  return <p className="text-muted-foreground text-sm">{children}</p>;
+export function TypographyMuted({ children, className }: TypographyProps) {
+  return (
+    <p className={cn("text-sm text-muted-foreground", className)}>
+      {children}
+    </p>
+  );
 }

@@ -3,37 +3,64 @@
 import React, { FC, JSX, useCallback, useEffect, useState } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { toast } from 'sonner';
+import { useDispatch, useSelector } from 'react-redux';
+import { getIsOnline } from '@/redux/selectors/appStateSelectors';
+import { updateAppState } from '@/redux/slices/appStateSlice';
 
-interface PWAUpdateState {
-  isOnline: boolean;
-  lastUpdateCheck: Date | null;
+interface NewUpdateListenerProps {
+  registration: ServiceWorkerRegistration;
 }
 
-const NewAppVersionListener: FC = (): JSX.Element => {
-  const { t } = useI18n();
+const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Element => {
+  const dispatch = useDispatch();
+  let interval: NodeJS.Timeout;
 
-  const [state, setState] = useState<PWAUpdateState>({
-    isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
-    lastUpdateCheck: null,
-  });
-
-  const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
-
-  // Check for updates manually
-  const checkForUpdate = useCallback(async (): Promise<void> => {
-    if (!registration || !state.isOnline) return;
-    console.log('Client: check for update');
-
+  const checkForUpdate = async () => {
     try {
-      await registration.update();
+      console.log('Client: check for update');
 
-      setState(prev => ({ ...prev, lastUpdateCheck: new Date() }));
+      await registration.update();
+      dispatch(updateAppState({ lastUpdateCheck: new Date().toISOString() }));
     } catch (error) {
       console.error('Update check failed:', error);
     }
-  }, [registration, state.isOnline]);
+  };
 
-  const showUpdateNotification = () => {
+  const setIntervalChecker = async (): Promise<void> => {
+    clearInterval(interval);
+    await checkForUpdate();
+
+    interval = setInterval(checkForUpdate, 60 * 1000);
+  };
+
+  //
+
+  useEffect(() => {
+    void setIntervalChecker();
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleFocus = () => {
+      if (!document.hidden) void setIntervalChecker();
+    };
+
+    document.addEventListener('visibilitychange', handleFocus);
+    return () => document.removeEventListener('visibilitychange', handleFocus);
+  }, []);
+
+  return <></>;
+};
+
+//
+
+const UpdateNotification: FC = (): JSX.Element => {
+  const { t } = useI18n();
+
+  const showUpdateNotification = useCallback(() => {
     toast.info(t('update.newVersionAvailable'), {
       duration: 60 * 1000,
       action: {
@@ -41,67 +68,61 @@ const NewAppVersionListener: FC = (): JSX.Element => {
         onClick: () => window.location.reload(),
       },
     });
-  };
+  }, [t]);
 
-  //
+  useEffect(() => {
+    if (navigator.serviceWorker.controller) {
+      // console.log('Adding controllerchange listener...');
+      navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
+    }
 
-  // Cleanup controller change listener on unmount
+    return () => {
+      // console.log('Remove controllerchange listener...');
+      navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
+    };
+  }, [showUpdateNotification]);
+
+  return <></>;
+};
+
+//
+
+const NewAppVersionListener: FC = (): JSX.Element => {
+  const dispatch = useDispatch();
+  const isOnline = useSelector(getIsOnline);
+  const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
+
+  const setOnline = () => dispatch(updateAppState({ isOnline: true }));
+  const setOffline = () => dispatch(updateAppState({ isOnline: false }));
+
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
 
     navigator.serviceWorker.ready.then(reg => {
       setRegistration(reg);
     });
-
-    //
-
-    if (navigator.serviceWorker.controller) {
-      console.log('Adding controllerchange listener...');
-      navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
-    }
-
-    return () => {
-      console.log('Remove controllerchange listener...');
-      navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
-    };
-  }, [t]);
-
-  useEffect(() => {
-    if (!state.isOnline) return;
-
-    const interval = setInterval(() => checkForUpdate, 60 * 1000); // Check every 1 minute
-
-    return () => clearInterval(interval);
-  }, [checkForUpdate, state.isOnline]);
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      window.addEventListener('online', checkForUpdate);
+      window.addEventListener('online', setOnline);
+      window.addEventListener('offline', setOffline);
 
       return () => {
-        window.removeEventListener('online', checkForUpdate);
+        window.removeEventListener('online', setOnline);
+        window.removeEventListener('offline', setOffline);
       };
     }
-  }, [checkForUpdate]);
+  }, []);
 
-  useEffect(() => {
-    const handleFocus = () => {
-      if (!document.hidden && state.isOnline) {
-        void checkForUpdate();
-      }
-    };
-
-    if (typeof window !== 'undefined') {
-      window.addEventListener('focus', handleFocus);
-      document.addEventListener('visibilitychange', handleFocus);
-      return () => {
-        window.removeEventListener('focus', handleFocus);
-        document.removeEventListener('visibilitychange', handleFocus);
-      };
-    }
-  }, [checkForUpdate, state.isOnline]);
-
-  return <></>;
+  return registration && isOnline ? (
+    <>
+      <UpdateChecker registration={registration} />
+      <UpdateNotification />
+    </>
+  ) : (
+    <></>
+  );
 };
 
 export default NewAppVersionListener;

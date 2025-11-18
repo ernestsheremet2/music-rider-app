@@ -4,23 +4,24 @@ import React, { FC, JSX } from 'react';
 import { useSelector } from 'react-redux';
 import { useEffectNotFirstRender } from '@/hooks/use-effect-not-first-render';
 import { getLocalStorageItem, updateLocalStorageItem } from '@/redux/helpers/storage-helpers';
-import { type RootState } from '@/redux/store/store';
 import { getCurrentRiderId } from '@/redux/selectors/appStateSelectors';
 import {
   getRiderStorageKey,
-  localStorageAppFields,
-  LocalStorageAppFields,
   LocalStorageKeys,
-  LocalStorageRiderFields,
-  localStorageRiderFields,
-  StoredRiderData,
+
+
 } from '@/feature/storage/const';
+import {
+  AppFields,
+  RiderFields,
+  RootState,
+  StoredRiderData,
+} from '@/redux/store/type';
+import { appFields, riderFields } from '@/redux/store/consts';
 
 //
 
-const StorageAppKeyListener: FC<{ storageKey: LocalStorageAppFields }> = ({
-  storageKey,
-}): JSX.Element => {
+const StorageAppKeyListener: FC<{ storageKey: AppFields }> = ({ storageKey }): JSX.Element => {
   const data = useSelector((state: RootState) => state[storageKey]);
 
   useEffectNotFirstRender(() => {
@@ -32,7 +33,7 @@ const StorageAppKeyListener: FC<{ storageKey: LocalStorageAppFields }> = ({
 
 //
 
-const StorageRiderKeyListener: FC<{ riderFieldName: LocalStorageRiderFields }> = ({
+const StorageRiderKeyListener: FC<{ riderFieldName: RiderFields }> = ({
   riderFieldName,
 }): JSX.Element => {
   const data = useSelector((state: RootState) => state[riderFieldName]);
@@ -59,10 +60,10 @@ const StorageRiderKeyListener: FC<{ riderFieldName: LocalStorageRiderFields }> =
 const StorageKeysListener: FC = (): JSX.Element => {
   return (
     <>
-      {localStorageAppFields?.map(key => (
+      {appFields?.map(key => (
         <StorageAppKeyListener key={key} storageKey={key} />
       ))}
-      {localStorageRiderFields?.map(fieldsName => (
+      {riderFields?.map(fieldsName => (
         <StorageRiderKeyListener key={fieldsName} riderFieldName={fieldsName} />
       ))}
     </>

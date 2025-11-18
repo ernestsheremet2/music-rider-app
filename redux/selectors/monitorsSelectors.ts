@@ -1,7 +1,8 @@
 import { useSelector } from 'react-redux';
 import type { IdType, MonitorLine } from '@/types/old_types';
 import { enhanceMonitorLine, enhanceMonitors } from '@/helpers/enhancers';
-import { RootState } from '@/redux/store/store';
+
+import {RootState} from "@/redux/store/type";
 
 export const getMonitorState = (state: RootState) => state.monitors;
 
