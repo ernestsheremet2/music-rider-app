@@ -12,6 +12,7 @@ interface NewUpdateListenerProps {
 }
 
 const NewUpdateListener: FC<NewUpdateListenerProps> = ({ registration }): JSX.Element => {
+  console.log('NewUpdateListener mounted');
   const dispatch = useDispatch();
 
   const checkForUpdate = async (): Promise<void> => {
@@ -55,6 +56,7 @@ const NewUpdateListener: FC<NewUpdateListenerProps> = ({ registration }): JSX.El
 };
 
 const NewUpdateNotification: FC = (): JSX.Element => {
+  console.log('NewUpdateNotification mounted');
   const { t } = useI18n();
 
   const showUpdateNotification = useCallback(() => {
@@ -83,6 +85,8 @@ const NewUpdateNotification: FC = (): JSX.Element => {
 };
 
 const NewAppVersionListener: FC = (): JSX.Element => {
+  console.log('NewAppVersionListener mounted');
+
   const dispatch = useDispatch();
   const isOnline = useSelector(getIsOnline);
   const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
