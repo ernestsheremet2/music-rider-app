@@ -27,11 +27,9 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
   };
 
   const setIntervalChecker = async (): Promise<void> => {
-    console.log('clear interval');
     clearInterval(interval);
     await checkForUpdate();
 
-    console.log('set interval');
     interval = setInterval(checkForUpdate, 60 * 1000);
   };
 
@@ -40,10 +38,7 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
   useEffect(() => {
     void setIntervalChecker();
 
-    return () => {
-      console.log('clear interval');
-      clearInterval(interval);
-    }
+    return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
