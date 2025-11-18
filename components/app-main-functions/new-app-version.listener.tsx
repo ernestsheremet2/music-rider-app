@@ -33,7 +33,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
     }
   }, [registration, state.isOnline]);
 
-  const showUpdateNotification = () => {
+  const showUpdateNotification = useCallback(() => {
     toast.info(t('update.newVersionAvailable'), {
       duration: 60 * 1000,
       action: {
@@ -41,7 +41,7 @@ const NewAppVersionListener: FC = (): JSX.Element => {
         onClick: () => window.location.reload(),
       },
     });
-  };
+  }, [t]);
 
   //
 
@@ -64,42 +64,42 @@ const NewAppVersionListener: FC = (): JSX.Element => {
       console.log('Remove controllerchange listener...');
       navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
     };
-  }, [t]);
+  }, [showUpdateNotification]);
 
-  useEffect(() => {
-    if (!state.isOnline) return;
+  // useEffect(() => {
+  //   if (!state.isOnline) return;
+  //
+  //   const interval = setInterval(() => checkForUpdate, 60 * 1000); // Check every 1 minute
+  //
+  //   return () => clearInterval(interval);
+  // }, [checkForUpdate, state.isOnline]);
 
-    const interval = setInterval(() => checkForUpdate, 60 * 1000); // Check every 1 minute
+  // useEffect(() => {
+  //   if (typeof window !== 'undefined') {
+  //     window.addEventListener('online', checkForUpdate);
+  //
+  //     return () => {
+  //       window.removeEventListener('online', checkForUpdate);
+  //     };
+  //   }
+  // }, [checkForUpdate]);
 
-    return () => clearInterval(interval);
-  }, [checkForUpdate, state.isOnline]);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.addEventListener('online', checkForUpdate);
-
-      return () => {
-        window.removeEventListener('online', checkForUpdate);
-      };
-    }
-  }, [checkForUpdate]);
-
-  useEffect(() => {
-    const handleFocus = () => {
-      if (!document.hidden && state.isOnline) {
-        void checkForUpdate();
-      }
-    };
-
-    if (typeof window !== 'undefined') {
-      window.addEventListener('focus', handleFocus);
-      document.addEventListener('visibilitychange', handleFocus);
-      return () => {
-        window.removeEventListener('focus', handleFocus);
-        document.removeEventListener('visibilitychange', handleFocus);
-      };
-    }
-  }, [checkForUpdate, state.isOnline]);
+  // useEffect(() => {
+  //   const handleFocus = () => {
+  //     if (!document.hidden && state.isOnline) {
+  //       void checkForUpdate();
+  //     }
+  //   };
+  //
+  //   if (typeof window !== 'undefined') {
+  //     window.addEventListener('focus', handleFocus);
+  //     document.addEventListener('visibilitychange', handleFocus);
+  //     return () => {
+  //       window.removeEventListener('focus', handleFocus);
+  //       document.removeEventListener('visibilitychange', handleFocus);
+  //     };
+  //   }
+  // }, [checkForUpdate, state.isOnline]);
 
   return <></>;
 };

@@ -8,7 +8,6 @@ const withPWA = nextPWA({
   disable: process.env.NODE_ENV === 'development',
 
     // reloadOnOnline: true, // Reloads the app when back online.
-  swcMinify: true,
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
 
@@ -20,57 +19,60 @@ const withPWA = nextPWA({
   // },
   workboxOptions: {
     // disableDevLogs: true,
+    skipWaiting: true, // Force immediate activation service worker
     clientsClaim: true, // Enable immediate updates
-    skipWaiting: true, // Force immediate activation
+    cleanupOutdatedCaches: true,
+    // ignoreURLParametersMatching: ignore same query params
+
     additionalManifestEntries: [ // Custom service worker for update handling
       {
         url: '/manifest.webmanifest', // manifest.webmanifest // manifest.json
         revision: Date.now().toString(), // Force cache bust
       },
     ],
-    runtimeCaching: [
-      {
-        // Cache pages with network-first strategy for better updates
-        urlPattern: ({ url }) =>
-          url.origin === self.location.origin && url.pathname.startsWith('/'),
-        handler: 'NetworkFirst',
-        options: {
-          cacheName: 'pages-cache-v3',
-          expiration: {
-            maxEntries: 50,
-            maxAgeSeconds: 7 * 24 * 60 * 60,
-          },
-          networkTimeoutSeconds: 3,
-        },
-      },
-      {
-        // Cache static assets
-        urlPattern: ({ request }) =>
-          request.destination === 'style' ||
-          request.destination === 'script' ||
-          request.destination === 'worker',
-        handler: 'StaleWhileRevalidate',
-        options: {
-          cacheName: 'static-assets-v3',
-          expiration: {
-            maxEntries: 100,
-            maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
-          },
-        },
-      },
-      {
-        // Cache images
-        urlPattern: ({ request }) => request.destination === 'image',
-        handler: 'CacheFirst',
-        options: {
-          cacheName: 'images-v3',
-          expiration: {
-            maxEntries: 100,
-            maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
-          },
-        },
-      },
-    ],
+    // runtimeCaching: [
+    //   {
+    //     // Cache pages with network-first strategy for better updates
+    //     urlPattern: ({ url }) =>
+    //       url.origin === self.location.origin && url.pathname.startsWith('/'),
+    //     handler: 'NetworkFirst',
+    //     options: {
+    //       cacheName: 'pages-cache-v3',
+    //       expiration: {
+    //         maxEntries: 50,
+    //         maxAgeSeconds: 7 * 24 * 60 * 60,
+    //       },
+    //       networkTimeoutSeconds: 3,
+    //     },
+    //   },
+    //   {
+    //     // Cache static assets
+    //     urlPattern: ({ request }) =>
+    //       request.destination === 'style' ||
+    //       request.destination === 'script' ||
+    //       request.destination === 'worker',
+    //     handler: 'StaleWhileRevalidate',
+    //     options: {
+    //       cacheName: 'static-assets-v3',
+    //       expiration: {
+    //         maxEntries: 100,
+    //         maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
+    //       },
+    //     },
+    //   },
+    //   {
+    //     // Cache images
+    //     urlPattern: ({ request }) => request.destination === 'image',
+    //     handler: 'CacheFirst',
+    //     options: {
+    //       cacheName: 'images-v3',
+    //       expiration: {
+    //         maxEntries: 100,
+    //         maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
+    //       },
+    //     },
+    //   },
+    // ],
   },
 });
 
