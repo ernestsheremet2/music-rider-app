@@ -10,7 +10,7 @@ export const appSliceInitialStates = {
     currentRiderId: undefined as string | undefined,
 
     isOnline: true as boolean,
-    lastUpdateCheck: null as Date | null,
+    lastUpdateCheck: null as string | null, // Date
     //---------------
     setting: {
       screens: {

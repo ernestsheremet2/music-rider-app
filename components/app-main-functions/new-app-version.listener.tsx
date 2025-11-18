@@ -20,15 +20,18 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
       console.log('Client: check for update');
 
       await registration.update();
-      dispatch(updateAppState({ lastUpdateCheck: new Date() }));
+      dispatch(updateAppState({ lastUpdateCheck: new Date().toISOString() }));
     } catch (error) {
       console.error('Update check failed:', error);
     }
   };
 
   const setIntervalChecker = async (): Promise<void> => {
+    console.log('clear interval');
     clearInterval(interval);
     await checkForUpdate();
+
+    console.log('set interval');
     interval = setInterval(async () => checkForUpdate, 60 * 1000);
   };
 
@@ -36,7 +39,11 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
 
   useEffect(() => {
     void setIntervalChecker();
-    return () => clearInterval(interval);
+
+    return () => {
+      console.log('clear interval');
+      clearInterval(interval);
+    }
   }, []);
 
   useEffect(() => {
