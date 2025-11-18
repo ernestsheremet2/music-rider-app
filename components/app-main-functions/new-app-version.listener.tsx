@@ -32,7 +32,7 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
     await checkForUpdate();
 
     console.log('set interval');
-    interval = setInterval(async () => checkForUpdate, 60 * 1000);
+    interval = setInterval(checkForUpdate, 60 * 1000);
   };
 
   //
