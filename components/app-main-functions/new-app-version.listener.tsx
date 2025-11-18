@@ -12,11 +12,10 @@ interface NewUpdateListenerProps {
 }
 
 const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Element => {
-  console.log('NewUpdateListener mounted');
   const dispatch = useDispatch();
 
   const checkForUpdate = async (): Promise<void> => {
-    console.log('Client: check for update');
+    // console.log('Client: check for update');
 
     try {
       await registration.update();
@@ -55,8 +54,9 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
   return <></>;
 };
 
+//
+
 const UpdateNotification: FC = (): JSX.Element => {
-  console.log('NewUpdateNotification mounted');
   const { t } = useI18n();
 
   const showUpdateNotification = useCallback(() => {
@@ -71,12 +71,12 @@ const UpdateNotification: FC = (): JSX.Element => {
 
   useEffect(() => {
     if (navigator.serviceWorker.controller) {
-      console.log('Adding controllerchange listener...');
+      // console.log('Adding controllerchange listener...');
       navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
     }
 
     return () => {
-      console.log('Remove controllerchange listener...');
+      // console.log('Remove controllerchange listener...');
       navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
     };
   }, [showUpdateNotification]);
@@ -84,14 +84,12 @@ const UpdateNotification: FC = (): JSX.Element => {
   return <></>;
 };
 
-const NewAppVersionListener: FC = (): JSX.Element => {
-  console.log('NewAppVersionListener mounted');
+//
 
+const NewAppVersionListener: FC = (): JSX.Element => {
   const dispatch = useDispatch();
   const isOnline = useSelector(getIsOnline);
   const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
-
-  console.log({ isOnline, registration });
 
   const setOnline = () => dispatch(updateAppState({ isOnline: true }));
   const setOffline = () => dispatch(updateAppState({ isOnline: false }));
