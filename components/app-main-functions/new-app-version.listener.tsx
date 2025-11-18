@@ -11,7 +11,7 @@ interface NewUpdateListenerProps {
   registration: ServiceWorkerRegistration;
 }
 
-const NewUpdateListener: FC<NewUpdateListenerProps> = ({ registration }): JSX.Element => {
+const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Element => {
   console.log('NewUpdateListener mounted');
   const dispatch = useDispatch();
 
@@ -55,7 +55,7 @@ const NewUpdateListener: FC<NewUpdateListenerProps> = ({ registration }): JSX.El
   return <></>;
 };
 
-const NewUpdateNotification: FC = (): JSX.Element => {
+const UpdateNotification: FC = (): JSX.Element => {
   console.log('NewUpdateNotification mounted');
   const { t } = useI18n();
 
@@ -118,8 +118,8 @@ const NewAppVersionListener: FC = (): JSX.Element => {
 
   return registration && isOnline ? (
     <>
-      <NewUpdateListener registration={registration} />
-      <NewUpdateNotification />
+      <UpdateChecker registration={registration} />
+      <UpdateNotification />
     </>
   ) : (
     <></>
