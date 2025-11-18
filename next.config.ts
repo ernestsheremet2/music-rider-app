@@ -93,6 +93,9 @@ const nextConfig: NextConfig = {
   // compress: true,
 
   // Securing application
+  env: {
+    APP_VERSION: process.env.npm_package_version,
+  },
   async headers() {
     return [
       {

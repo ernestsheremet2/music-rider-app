@@ -3,7 +3,6 @@
 import { TypographyH1 } from '@/components/ui/typography';
 import React, { FC, JSX } from 'react';
 import { useI18n } from '@/hooks/useI18n';
-import { TranslationKey } from '@/types/translation-keys';
 import { useSelector } from 'react-redux';
 import { getCurrentPageProps } from '@/redux/selectors/appStateSelectors';
 

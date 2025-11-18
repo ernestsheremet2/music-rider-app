@@ -5,6 +5,7 @@ import { LanguageSelector } from '@/components/elements/language-selector/langua
 import { useI18n } from '@/hooks/useI18n';
 import { useSelector } from 'react-redux';
 import { getCurrentPageProps } from '@/redux/selectors/appStateSelectors';
+import { TypographyH4, TypographySmall } from '@/components/ui/typography';
 
 interface HeaderProps {
   showLanguageSelector?: boolean;
@@ -19,11 +20,10 @@ export const HeaderWithLocale: React.FC<HeaderProps> = ({
   const { titleTransKey } = useSelector(getCurrentPageProps);
 
   return (
-    <header
-      className={`fixed top-0 w-full z-2 p-4 bg-muted ${className}`}
-    >
-      <div className={'container flex items-center justify-between'}>
-        <h1 className="text-xl font-semibold text-gray-900">{titleTransKey && t(titleTransKey)}</h1>
+    <header className={`fixed top-0 w-full z-2 p-4 bg-muted ${className}`}>
+      <div className={'container flex items-center justify-between '}>
+        <TypographyH4 className={'text-gray-900'}>{titleTransKey && t(titleTransKey)}</TypographyH4>
+        <TypographySmall className={'text-muted-foreground'}>version: {process.env.APP_VERSION}</TypographySmall>
 
         {showLanguageSelector && <LanguageSelector />}
       </div>
