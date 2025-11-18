@@ -91,6 +91,8 @@ const NewAppVersionListener: FC = (): JSX.Element => {
   const isOnline = useSelector(getIsOnline);
   const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
 
+  console.log({isOnline, registration});
+
   const setOnline = () => dispatch(updateAppState({ isOnline: true }));
   const setOffline = () => dispatch(updateAppState({ isOnline: false }));
 
