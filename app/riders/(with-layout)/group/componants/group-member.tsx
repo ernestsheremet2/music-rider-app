@@ -5,8 +5,10 @@ import { getMusicians } from '@/redux/selectors/musiciansSelectors';
 import { ListSection } from '@/components/elements/list-section/list-section';
 import { generateID } from '@/helpers/BD_helpers';
 import { addMusician } from '@/redux/slices/musiciansSlice';
-import { Card, CardHeader } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { useI18n } from '@/hooks/useI18n';
+import { updateModalsSetting } from '@/redux/slices/appStateSlice';
+import { ModalNames } from '@/data/modal-names';
 
 const GroupMember: FC = (): JSX.Element => {
   const { t } = useI18n();
@@ -28,6 +30,8 @@ const GroupMember: FC = (): JSX.Element => {
 
   const handlerPressItem = (index?: number) => {
     const id = index && musiciansListData.at(index)?.id;
+
+    dispatch(updateModalsSetting({ openedModalName: ModalNames.EditMember }));
 
     // // @ts-ignore
     // navigation.navigate(ModalRoutes.EDIT_PARTICIPANT, {

@@ -3,6 +3,8 @@ import { patchObject } from '@/helpers/helpers';
 import { PathProps } from '@/types/route-types';
 import { appSliceInitialStates } from '@/redux/slices/initial-states';
 
+type InitialState = (typeof appSliceInitialStates)['appState'];
+
 const appStateSlice = createSlice({
   name: 'appState',
   initialState: appSliceInitialStates['appState'],
@@ -10,7 +12,7 @@ const appStateSlice = createSlice({
     updateAppState(
       state,
       action: {
-        payload: Partial<typeof appSliceInitialStates['appState']>;
+        payload: Partial<InitialState>;
       },
     ) {
       return patchObject(state, action.payload);
@@ -58,23 +60,28 @@ const appStateSlice = createSlice({
     //     },
     //   });
     // },
-    // updateModalsSetting(
-    //   state,
-    //   action: {
-    //     payload: Partial<typeof initialState.setting.modals>;
-    //   },
-    // ) {
-    //   return patchObject(state, {
-    //     setting: {
-    //       modals: action.payload,
-    //     },
-    //   });
-    // },
+    updateModalsSetting(
+      state,
+      action: {
+        payload: Partial<InitialState['setting']['modals']>;
+      },
+    ) {
+      return patchObject(state, {
+        setting: {
+          modals: action.payload,
+        },
+      });
+    },
     resetAppStateState: () => appSliceInitialStates['appState'],
   },
 });
 
-export const { updateAppState, updatePageProps, updateCurrentRiderId, resetAppStateState } =
-  appStateSlice.actions;
+export const {
+  updateAppState,
+  updatePageProps,
+  updateCurrentRiderId,
+  updateModalsSetting,
+  resetAppStateState,
+} = appStateSlice.actions;
 
 export default appStateSlice;

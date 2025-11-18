@@ -1,5 +1,6 @@
 import { AppPaths } from '@/global/routes';
 import { PathProps } from '@/types/route-types';
+import { ModalNames } from '@/data/modal-names';
 
 export const appSliceInitialStates = {
   appState: {
@@ -19,8 +20,9 @@ export const appSliceInitialStates = {
         //   hideWithoutMusicians: false as boolean,
         // },
       },
-      modals: {
-        openedModalName: '',
+      modals: { // move to separate controller
+        openedModalName: undefined as ModalNames | undefined,
+        params: undefined as object | undefined,
         // [InstrumentChainTabsRoutes.EDIT_INSTR_CHAIN]: {
         //   isOptimizedView: false,
         // },
