@@ -30,7 +30,6 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
 
   useEffect(() => {
     void checkForUpdate();
-
     const interval = setInterval(() => checkForUpdate, 60 * 1000); // Check every 1 minute
 
     return () => clearInterval(interval);
