@@ -15,7 +15,7 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
   const dispatch = useDispatch();
 
   const checkForUpdate = async (): Promise<void> => {
-    // console.log('Client: check for update');
+    console.log('Client: check for update');
 
     try {
       await registration.update();
@@ -29,6 +29,8 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
   //
 
   useEffect(() => {
+    void checkForUpdate();
+
     const interval = setInterval(() => checkForUpdate, 60 * 1000); // Check every 1 minute
 
     return () => clearInterval(interval);
