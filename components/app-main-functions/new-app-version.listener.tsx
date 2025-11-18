@@ -43,10 +43,10 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
     };
 
     if (typeof window !== 'undefined') {
-      window.addEventListener('focus', handleFocus);
+      // window.addEventListener('focus', handleFocus);
       document.addEventListener('visibilitychange', handleFocus);
       return () => {
-        window.removeEventListener('focus', handleFocus);
+        // window.removeEventListener('focus', handleFocus);
         document.removeEventListener('visibilitychange', handleFocus);
       };
     }
