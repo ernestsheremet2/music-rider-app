@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Rider',
     short_name: 'Rider',
-    description: 'Music Tech Translator ver 1.22',
+    description: 'Music Tech Translator ver 1.23',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

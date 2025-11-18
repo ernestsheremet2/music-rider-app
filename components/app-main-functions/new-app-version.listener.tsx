@@ -13,43 +13,41 @@ interface NewUpdateListenerProps {
 
 const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Element => {
   const dispatch = useDispatch();
+  let interval: NodeJS.Timeout;
 
-  const checkForUpdate = async (): Promise<void> => {
-    console.log('Client: check for update');
-
+  const checkForUpdate = async () => {
     try {
-      await registration.update();
+      console.log('Client: check for update');
 
+      await registration.update();
       dispatch(updateAppState({ lastUpdateCheck: new Date() }));
     } catch (error) {
       console.error('Update check failed:', error);
     }
   };
 
+  const setIntervalChecker = async (): Promise<void> => {
+    clearInterval(interval);
+    await checkForUpdate();
+    interval = setInterval(async () => checkForUpdate, 60 * 1000);
+  };
+
   //
 
   useEffect(() => {
-    void checkForUpdate();
-    const interval = setInterval(() => checkForUpdate, 60 * 1000); // Check every 1 minute
-
+    void setIntervalChecker();
     return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
     const handleFocus = () => {
-      if (!document.hidden) {
-        void checkForUpdate();
-      }
+      if (!document.hidden) void setIntervalChecker();
     };
 
-    if (typeof window !== 'undefined') {
-      // window.addEventListener('focus', handleFocus);
-      document.addEventListener('visibilitychange', handleFocus);
-      return () => {
-        // window.removeEventListener('focus', handleFocus);
-        document.removeEventListener('visibilitychange', handleFocus);
-      };
-    }
+    document.addEventListener('visibilitychange', handleFocus);
+    return () => document.removeEventListener('visibilitychange', handleFocus);
   }, []);
 
   return <></>;
