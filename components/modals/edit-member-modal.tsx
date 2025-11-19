@@ -14,7 +14,7 @@ const EditMemberModal: FC = (): JSX.Element => {
       <form>
         <div className="grid gap-4">
           <div className="grid gap-3">
-            <Label htmlFor="name-1">Name</Label>
+            <Label htmlFor="name-1">NameName</Label>
             <Input id="name-1" name="name" defaultValue="Pedro Duarte" />
           </div>
           <div className="grid gap-3">
