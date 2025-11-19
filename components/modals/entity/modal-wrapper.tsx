@@ -16,6 +16,17 @@ import {
   ButtonsSaveCancelProps,
 } from '@/components/modals/entity/dialog-footer-actions';
 import { TypographyLarge, TypographyMuted } from '@/components/ui/typography';
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
+import { Button } from '@/components/ui/button';
 
 type ModalWrapper = ComponentWithChildren &
   Omit<ButtonsSaveCancelProps, 'closeModal'> & {
@@ -30,9 +41,14 @@ const DesktopDialogWrapper: FC<ModalWrapper> = ({
   ...actionsProps
 }): JSX.Element => {
   const dispatch = useDispatch();
+  const [isOpen, setIsOpen] = useState(true);
 
   const handlerClose = () => {
-    dispatch(updateModalsSetting({ openedModalName: undefined }));
+    setIsOpen(false);
+
+    setTimeout(() => {
+      dispatch(updateModalsSetting({ openedModalName: undefined }));
+    }, 201);
   };
 
   const handlerOpenChange = (open: boolean) => {
@@ -40,7 +56,7 @@ const DesktopDialogWrapper: FC<ModalWrapper> = ({
   };
 
   return (
-    <Dialog defaultOpen onOpenChange={handlerOpenChange}>
+    <Dialog open={isOpen} onOpenChange={handlerOpenChange}>
       <DialogContent className="sm:max-w-[425px]" showCloseButton={false}>
         {(title || description) && (
           <DialogHeader>
@@ -52,6 +68,48 @@ const DesktopDialogWrapper: FC<ModalWrapper> = ({
         <DialogFooterActions closeModal={handlerClose} {...{ ...actionsProps }} />
       </DialogContent>
     </Dialog>
+  );
+};
+
+const MobileDrawerWrapper: FC<ModalWrapper> = ({
+  children,
+  title,
+  description,
+  ...actionsProps
+}): JSX.Element => {
+  const dispatch = useDispatch();
+  const [isOpen, setIsOpen] = useState(true);
+
+  const handlerClose = () => {
+    setIsOpen(false);
+
+    setTimeout(() => {
+      dispatch(updateModalsSetting({ openedModalName: undefined }));
+    }, 201);
+  };
+
+  const handlerOpenChange = (open: boolean) => {
+    if (!open) handlerClose();
+  };
+
+  return (
+    <Drawer open={isOpen} onOpenChange={handlerOpenChange}>
+      <DrawerContent className={'container'}>
+        {(title || description) && (
+          <DrawerHeader>
+            {title && <DrawerTitle>{title}</DrawerTitle>}
+            {description && <DrawerDescription>{description}</DrawerDescription>}
+          </DrawerHeader>
+        )}
+        {children}
+        <DialogFooterActions closeModal={handlerClose} {...{ ...actionsProps }} />
+        {/*<DrawerFooter className="pt-2">*/}
+        {/*  <DrawerClose asChild>*/}
+        {/*    <Button variant="outline">Cancel</Button>*/}
+        {/*  </DrawerClose>*/}
+        {/*</DrawerFooter>*/}
+      </DrawerContent>
+    </Drawer>
   );
 };
 
@@ -102,7 +160,8 @@ const ModalWrapper: FC<ModalWrapper> = ({ children, ...props }): JSX.Element => 
   const isMobile = useIsMobile();
 
   return isMobile ? (
-    <MobileSheetWrapper {...{ ...props }}>{children}</MobileSheetWrapper>
+    // <MobileSheetWrapper {...{ ...props }}>{children}</MobileSheetWrapper>
+    <MobileDrawerWrapper {...{ ...props }}>{children}</MobileDrawerWrapper>
   ) : (
     <DesktopDialogWrapper {...{ ...props }}>{children}</DesktopDialogWrapper>
   );
