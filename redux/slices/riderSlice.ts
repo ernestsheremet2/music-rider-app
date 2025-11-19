@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { riderInitialState } from '@/data/riderInitialState';
 import { slugs } from '@/data/old-structure/slugs';
 import {
@@ -14,26 +14,19 @@ const riderSlice = createSlice({
   name: 'rider',
   initialState: riderInitialState,
   reducers: {
-    addChain(
-      state,
-      action: {
-        payload: RiderChain;
-      },
-    ) {
+    addChain(state, action: PayloadAction<RiderChain>) {
       return [...state, action.payload];
     },
-    deleteChain(state, action: { payload: IdType }) {
+    deleteChain(state, action: PayloadAction<IdType>) {
       const id = action.payload;
       return [...state].filter(ch => ch.id !== id);
     },
     changeMusician(
       state,
-      action: {
-        payload: {
-          chainId: IdType;
-          newMusicianIds: IdType[];
-        };
-      },
+      action: PayloadAction<{
+        chainId: IdType;
+        newMusicianIds: IdType[];
+      }>,
     ) {
       const { chainId, newMusicianIds } = action.payload;
 
@@ -45,12 +38,10 @@ const riderSlice = createSlice({
     },
     changeMonitors(
       state,
-      action: {
-        payload: {
-          chainId: IdType;
-          newMonitorsIds: IdType[];
-        };
-      },
+      action: PayloadAction<{
+        chainId: IdType;
+        newMonitorsIds: IdType[];
+      }>,
     ) {
       const { chainId, newMonitorsIds } = action.payload;
 
@@ -62,14 +53,12 @@ const riderSlice = createSlice({
     },
     changeEquipment(
       state,
-      action: {
-        payload: {
-          chainId: IdType;
-          equipmentSlug: keyof typeof slugs;
-          newEquipment: EquipmentItem;
-          index?: number;
-        };
-      },
+      action: PayloadAction<{
+        chainId: IdType;
+        equipmentSlug: keyof typeof slugs;
+        newEquipment: EquipmentItem;
+        index?: number;
+      }>,
     ) {
       const { chainId, equipmentSlug, newEquipment, index = 0 } = action.payload;
 
@@ -90,12 +79,10 @@ const riderSlice = createSlice({
     },
     changeInstrumentName(
       state,
-      action: {
-        payload: {
-          chainId: IdType;
-          name: string;
-        };
-      },
+      action: PayloadAction<{
+        chainId: IdType;
+        name: string;
+      }>,
     ) {
       const { chainId, name } = action.payload;
 
@@ -107,12 +94,10 @@ const riderSlice = createSlice({
     },
     changeIsActive(
       state,
-      action: {
-        payload: {
-          chainId: IdType;
-          isActive: boolean;
-        };
-      },
+      action: PayloadAction<{
+        chainId: IdType;
+        isActive: boolean;
+      }>,
     ) {
       const { chainId, isActive } = action.payload;
 
@@ -122,7 +107,7 @@ const riderSlice = createSlice({
         return { ...ch, isActive };
       });
     },
-    setRiderState: (state, action: { payload: RiderChain[] }) => {
+    setRiderState: (state, action: PayloadAction<RiderChain[]>) => {
       return action.payload;
     },
     resetRiderState: () => riderInitialState,

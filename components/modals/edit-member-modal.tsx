@@ -3,7 +3,7 @@
 import React, { FC, JSX } from 'react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import ModalWrapper from '@/components/modals/modal-wrapper';
+import ModalWrapper from '@/components/modals/entity/modal-wrapper';
 import { useI18n } from '@/hooks/useI18n';
 
 const EditMemberModal: FC = (): JSX.Element => {

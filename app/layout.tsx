@@ -6,7 +6,7 @@ import { HeaderWithLocale } from '@/components/elements/header/header-with-local
 import Providers from '@/components/providers/providers';
 import AppMainFunctions from '@/components/app-main-functions/app-main-functions';
 import { Toaster } from '@/components/ui/sonner';
-import ModalController from '@/components/modals/modal-controller';
+import ModalController from '@/components/modals/entity/modal-controller';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

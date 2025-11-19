@@ -13,7 +13,7 @@ export type ButtonsSaveCancelProps = {
   closeModal: () => void;
 };
 
-export const BottomActionButtons: FC<ButtonsSaveCancelProps> = ({
+export const DialogFooterActions: FC<ButtonsSaveCancelProps> = ({
   targetActionLabel,
   isTargetActionDisabled,
   handlerTargetAction,
@@ -28,17 +28,17 @@ export const BottomActionButtons: FC<ButtonsSaveCancelProps> = ({
 
   const onPressTargetAction = async () => {
     setIsSaving(true);
-    handlerTargetAction && handlerTargetAction();
+    handlerTargetAction?.();
     closeModal();
   };
 
   const onCancel = () => {
-    handlerCancel && handlerCancel();
+    handlerCancel?.();
     closeModal();
   };
 
   const onDelete = () => {
-    handlerDelete && handlerDelete();
+    handlerDelete?.();
     closeModal();
   };
 

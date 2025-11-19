@@ -12,9 +12,9 @@ import { updateModalsSetting } from '@/redux/slices/appStateSlice';
 import { useDispatch } from 'react-redux';
 import { useIsMobile } from '@/hooks/use-mobile';
 import {
-  BottomActionButtons,
+  DialogFooterActions,
   ButtonsSaveCancelProps,
-} from '@/components/modals/bottom-action-buttons';
+} from '@/components/modals/entity/dialog-footer-actions';
 import { TypographyLarge, TypographyMuted } from '@/components/ui/typography';
 
 type ModalWrapper = ComponentWithChildren &
@@ -49,7 +49,7 @@ const DesktopDialogWrapper: FC<ModalWrapper> = ({
           </DialogHeader>
         )}
         {children}
-        <BottomActionButtons closeModal={handlerClose} {...{ ...actionsProps }} />
+        <DialogFooterActions closeModal={handlerClose} {...{ ...actionsProps }} />
       </DialogContent>
     </Dialog>
   );
@@ -89,7 +89,7 @@ const MobileSheetWrapper: FC<ModalWrapper> = ({
             {title && <TypographyLarge>{title}</TypographyLarge>}
             {description && <TypographyMuted>{description}</TypographyMuted>}
             {children}
-            <BottomActionButtons closeModal={handlerClose} {...{ ...actionsProps }} />
+            <DialogFooterActions closeModal={handlerClose} {...{ ...actionsProps }} />
           </div>
         </Sheet.Content>
       </Sheet.Container>

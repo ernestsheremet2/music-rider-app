@@ -2,6 +2,11 @@ import { AppPaths } from '@/global/routes';
 import { PathProps } from '@/types/route-types';
 import { ModalNames } from '@/data/modal-names';
 
+type Modals = {
+  openedModalName?: string;
+  params?: object;
+}
+
 export const appSliceInitialStates = {
   appState: {
     currentPageProps: {
@@ -15,18 +20,11 @@ export const appSliceInitialStates = {
     //---------------
     setting: {
       screens: {
-        // [InfoRoutes.INSTRUMENTS]: {
-        //   hideNotActive: true as boolean,
-        //   hideWithoutMusicians: false as boolean,
-        // },
       },
       modals: { // move to separate controller
         openedModalName: undefined as ModalNames | undefined,
         params: undefined as object | undefined,
-        // [InstrumentChainTabsRoutes.EDIT_INSTR_CHAIN]: {
-        //   isOptimizedView: false,
-        // },
-      },
+      } as Modals | undefined,
     },
   },
 } as const;

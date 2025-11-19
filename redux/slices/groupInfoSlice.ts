@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 const groupInfoInitialState = {
   id: undefined as string | undefined, // as rider_id
@@ -16,16 +16,16 @@ const groupInfoSlice = createSlice({
   name: 'group_info',
   initialState: groupInfoInitialState as GroupInfo,
   reducers: {
-    changeGroupName(state, action: { payload: string }) {
+    changeGroupName(state, action: PayloadAction<string>) {
       return { ...state, name: action.payload };
     },
-    changeGroupLogo(state, action: { payload: string }) {
+    changeGroupLogo(state, action: PayloadAction<string>) {
       return { ...state, logoUrl: action.payload };
     },
-    setGroupInfoState: (state, action: { payload: GroupInfo }) => {
+    setGroupInfoState: (state, action: PayloadAction<GroupInfo>) => {
       return action.payload;
     },
-    resetGroupInfoState: (state, action: { payload: string }) => ({
+    resetGroupInfoState: (state, action: PayloadAction<string>) => ({
       ...groupInfoInitialState,
       id: action.payload,
       created_at: new Date().toISOString(),

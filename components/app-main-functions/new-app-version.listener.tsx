@@ -17,8 +17,9 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
 
   const checkForUpdate = async () => {
     try {
-      await registration.update();
+      console.log('Client: check for update');
 
+      await registration.update();
       dispatch(updateAppState({ lastUpdateCheck: new Date().toISOString() }));
     } catch (error) {
       console.error('Update check failed:', error);

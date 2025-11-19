@@ -1,7 +1,8 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { patchObject } from '@/helpers/helpers';
 import { PathProps } from '@/types/route-types';
 import { appSliceInitialStates } from '@/redux/slices/initial-states';
+import { PartialDeep } from 'type-fest';
 
 type InitialState = (typeof appSliceInitialStates)['appState'];
 
@@ -9,31 +10,16 @@ const appStateSlice = createSlice({
   name: 'appState',
   initialState: appSliceInitialStates['appState'],
   reducers: {
-    updateAppState(
-      state,
-      action: {
-        payload: Partial<InitialState>;
-      },
-    ) {
-      return patchObject(state, action.payload);
+    updateAppState(state, action: PayloadAction<PartialDeep<InitialState>>) {
+      patchObject(state, action.payload);
     },
-    updatePageProps(
-      state,
-      action: {
-        payload: PathProps;
-      },
-    ) {
-      return patchObject(state, {
+    updatePageProps(state, action: PayloadAction<PathProps>) {
+      patchObject(state, {
         currentPageProps: action.payload,
       });
     },
-    updateCurrentRiderId(
-      state,
-      action: {
-        payload: string;
-      },
-    ) {
-      return patchObject(state, {
+    updateCurrentRiderId(state, action: PayloadAction<string>) {
+      patchObject(state, {
         currentRiderId: action.payload,
       });
     },
@@ -60,13 +46,8 @@ const appStateSlice = createSlice({
     //     },
     //   });
     // },
-    updateModalsSetting(
-      state,
-      action: {
-        payload: Partial<InitialState['setting']['modals']>;
-      },
-    ) {
-      return patchObject(state, {
+    updateModalsSetting(state, action: PayloadAction<Partial<InitialState['setting']['modals']>>) {
+      patchObject(state, {
         setting: {
           modals: action.payload,
         },
