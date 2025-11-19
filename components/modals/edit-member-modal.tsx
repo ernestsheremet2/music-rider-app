@@ -10,7 +10,7 @@ const EditMemberModal: FC = (): JSX.Element => {
   const { t } = useI18n();
 
   return (
-    <ModalWrapper title={t('editMember')} description={'description'}>
+    <ModalWrapper title={t('editMember')}>
       <form>
         <div className="grid gap-4">
           <div className="grid gap-3">

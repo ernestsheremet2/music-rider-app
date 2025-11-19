@@ -61,6 +61,8 @@ const UpdateNotification: FC = (): JSX.Element => {
   const { t } = useI18n();
 
   const showUpdateNotification = useCallback(() => {
+    console.log('show notification');
+
     toast.info(t('update.newVersionAvailable'), {
       duration: 60 * 1000,
       action: {

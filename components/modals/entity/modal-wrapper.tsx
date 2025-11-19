@@ -12,21 +12,17 @@ import { updateModalsSetting } from '@/redux/slices/appStateSlice';
 import { useDispatch } from 'react-redux';
 import { useIsMobile } from '@/hooks/use-mobile';
 import {
-  DialogFooterActions,
   ButtonsSaveCancelProps,
+  DialogFooterActions,
 } from '@/components/modals/entity/dialog-footer-actions';
 import { TypographyLarge, TypographyMuted } from '@/components/ui/typography';
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-  DrawerTrigger,
 } from '@/components/ui/drawer';
-import { Button } from '@/components/ui/button';
 
 type ModalWrapper = ComponentWithChildren &
   Omit<ButtonsSaveCancelProps, 'closeModal'> & {
@@ -113,6 +109,7 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({
   );
 };
 
+// TODO delete
 const MobileSheetWrapper: FC<ModalWrapper> = ({
   children,
   title,
