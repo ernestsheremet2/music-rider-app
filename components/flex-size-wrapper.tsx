@@ -9,6 +9,7 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<number | undefined>(undefined);
   const [height, setHeight] = useState<number | undefined>(undefined);
+  const [windowResized, setWindowResized] = useState(0);
 
   useEffect(() => {
     const resizeObserve = new ResizeObserver(entries => {
@@ -33,6 +34,17 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
     }
 
     return () => (ref.current ? resizeObserve.unobserve(ref.current) : undefined);
+  }, [windowResized]);
+
+  useEffect(() => {
+    const triggerWindowResized = () => {
+      setWindowResized(prev => prev + 1);
+      setWidth(undefined);
+      setHeight(undefined);
+    };
+
+    window.addEventListener('resize', triggerWindowResized);
+    return () => window.removeEventListener('resize', triggerWindowResized);
   }, []);
 
   return (
