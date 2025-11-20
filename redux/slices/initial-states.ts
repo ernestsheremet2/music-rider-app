@@ -1,11 +1,11 @@
 import { AppPaths } from '@/global/routes';
 import { PathProps } from '@/types/route-types';
-import { ModalNames } from '@/data/modal-names';
+import { ModalNames, ModalParams } from '@/components/modals/entity/type';
 
 type Modals = {
-  openedModalName?: string;
-  params?: object;
-}
+  openedModalName?: ModalNames;
+  params?: ModalParams;
+};
 
 export const appSliceInitialStates = {
   appState: {
@@ -21,10 +21,7 @@ export const appSliceInitialStates = {
     setting: {
       screens: {
       },
-      modals: { // move to separate controller
-        openedModalName: undefined as ModalNames | undefined,
-        params: undefined as object | undefined,
-      } as Modals | undefined,
+      modals: undefined as Modals | undefined, // move to separate controller
     },
   },
 } as const;

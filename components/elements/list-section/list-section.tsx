@@ -63,7 +63,7 @@ export const ListSection = ({
               key={item.id || index}
               item={item}
               isSelected={selectedIndexes.includes(index)}
-              onPress={() => handlerPressItem && handlerPressItem(index)}
+              onPress={() =>  handlerPressItem?.(index)}
               onDelete={() => handleDelete(index)}
               onMore={() => handleMore(index)}
             />

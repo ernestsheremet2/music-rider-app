@@ -1,22 +1,24 @@
 'use client';
 
 import React, { FC, JSX } from 'react';
-import { ModalNames } from '@/data/modal-names';
 import { useSelector } from 'react-redux';
-import { getOpenedModalName } from '@/redux/selectors/appStateSelectors';
+import { getOpenedModals } from '@/redux/selectors/appStateSelectors';
 import dynamic from 'next/dynamic';
+import { ModalNames, ModalParams } from '@/components/modals/entity/type';
 
-const EditMemberModal = dynamic(() => import('@/components/modals/edit-member-modal'), { ssr: false });
+const EditMemberModal = dynamic(() => import('@/components/modals/edit-member-modal'), {
+  ssr: false,
+});
 
 const ModalController: FC = (): JSX.Element => {
-  const openedModalName = useSelector(getOpenedModalName);
+  const { openedModalName, params } = useSelector(getOpenedModals) ?? {};
 
-  const modalNameComponentMap: Record<ModalNames, () => JSX.Element> = {
-    [ModalNames.EditMember]: () => <EditMemberModal />,
-    [ModalNames.ChoiceMemberInstrument]: () => <EditMemberModal />,
+  const modalNameComponentMap: Record<ModalNames, (props?: ModalParams) => JSX.Element> = {
+    [ModalNames.EditMember]: props => <EditMemberModal {...{ ...props }} />,
+    [ModalNames.ChoiceMemberInstrument]: props => <EditMemberModal {...{ ...props }} />,
   };
 
-  return openedModalName ? <>{modalNameComponentMap[openedModalName]()}</> : <></>;
+  return openedModalName ? <>{modalNameComponentMap[openedModalName](params)}</> : <></>;
 };
 
 export default ModalController;

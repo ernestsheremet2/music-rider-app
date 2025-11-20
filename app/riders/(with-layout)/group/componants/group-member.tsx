@@ -8,7 +8,7 @@ import { addMusician } from '@/redux/slices/musiciansSlice';
 import { Card } from '@/components/ui/card';
 import { useI18n } from '@/hooks/useI18n';
 import { updateModalsSetting } from '@/redux/slices/appStateSlice';
-import { ModalNames } from '@/data/modal-names';
+import { ModalNames } from '@/components/modals/entity/type';
 
 const GroupMember: FC = (): JSX.Element => {
   const { t } = useI18n();
@@ -22,21 +22,17 @@ const GroupMember: FC = (): JSX.Element => {
     const id = generateID();
     dispatch(addMusician(id));
 
-    // // @ts-ignore
-    // navigation.navigate(ModalRoutes.EDIT_PARTICIPANT, {
-    //   id,
-    // });
+    dispatch(
+      updateModalsSetting({ openedModalName: ModalNames.EditMember, params: { entityId: id } }),
+    );
   };
 
-  const handlerPressItem = (index?: number) => {
-    const id = index && musiciansListData.at(index)?.id;
+  const handlerPressItem = (index: number) => {
+    const id = musiciansListData.at(index)?.id;
 
-    dispatch(updateModalsSetting({ openedModalName: ModalNames.EditMember }));
-
-    // // @ts-ignore
-    // navigation.navigate(ModalRoutes.EDIT_PARTICIPANT, {
-    //   id,
-    // });
+    dispatch(
+      updateModalsSetting({ openedModalName: ModalNames.EditMember, params: { entityId: id } }),
+    );
   };
 
   return (

@@ -65,7 +65,7 @@ export interface ListSectionProps {
   actionType?: keyof typeof actionTypeIcons;
   actionIcon?: string;
   handlerPressAction?: () => void;
-  handlerPressItem?: (index?: number) => void;
+  handlerPressItem?: (index: number) => void;
   // showDisabled?: boolean,
   selectedIndexes?: number[];
 }

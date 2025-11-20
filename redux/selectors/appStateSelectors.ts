@@ -9,4 +9,4 @@ export const getIsOnline = (state: RootState) => state.appState.isOnline;
 export const getLastUpdateCheck = (state: RootState) => state.appState.lastUpdateCheck;
 
 export const getAppSettings = (state: RootState) => state.appState.setting;
-export const getOpenedModalName = (state: RootState) => state.appState.setting.modals.openedModalName;
+export const getOpenedModals = (state: RootState) => state.appState.setting.modals;

@@ -74,12 +74,12 @@ const UpdateNotification: FC = (): JSX.Element => {
 
   useEffect(() => {
     if (navigator.serviceWorker.controller) {
-      // console.log('Adding controllerchange listener...');
+      console.log('Adding controllerchange listener...');
       navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
     }
 
     return () => {
-      // console.log('Remove controllerchange listener...');
+      console.log('Remove controllerchange listener...');
       navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
     };
   }, [showUpdateNotification]);
