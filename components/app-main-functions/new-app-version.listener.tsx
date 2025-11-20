@@ -58,12 +58,9 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
 //
 
 const UpdateNotification: FC = (): JSX.Element => {
-  console.log('UpdateNotification mounted!');
-
   const { t } = useI18n();
 
   const showUpdateNotification = useCallback(() => {
-    console.log('showUpdateNotification running');
     toast.info(t('update.newVersionAvailable'), {
       duration: 60 * 1000,
       action: {
@@ -74,14 +71,15 @@ const UpdateNotification: FC = (): JSX.Element => {
   }, [t]);
 
   useEffect(() => {
-    console.log('UpdateNotification useEffect running');
+    console.log(navigator.serviceWorker.controller);
+
     if (navigator.serviceWorker.controller) {
-      console.log('Adding controllerchange listener...');
+      // console.log('Adding controllerchange listener...');
       navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
     }
 
     return () => {
-      console.log('Remove controllerchange listener...');
+      // console.log('Remove controllerchange listener...');
       navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
     };
   }, [showUpdateNotification]);
