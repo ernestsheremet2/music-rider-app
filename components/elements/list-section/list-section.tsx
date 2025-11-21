@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ListSectionProps } from '@/types/old_types';
 import { useI18n } from '@/hooks/useI18n';
 import { Button } from '@/components/ui/button';
@@ -22,6 +22,7 @@ export const ListSection = ({
   selectedIndexes = [],
 }: ListSectionProps) => {
   const { t } = useI18n();
+  // data is readonly - why usestate here
   const [listData, setListData] = useState(data || []);
 
   const handleDelete = (index: number) => {
@@ -35,6 +36,14 @@ export const ListSection = ({
   };
 
   const ActionIcon = actionIconMap[actionType];
+
+  //
+
+  useEffect(() => {
+    if (!data) return;
+
+    setListData(data);
+  }, [data]);
 
   return (
     <>
@@ -63,7 +72,7 @@ export const ListSection = ({
               key={item.id || index}
               item={item}
               isSelected={selectedIndexes.includes(index)}
-              onPress={() =>  handlerPressItem?.(index)}
+              onPress={() => handlerPressItem?.(index)}
               onDelete={() => handleDelete(index)}
               onMore={() => handleMore(index)}
             />

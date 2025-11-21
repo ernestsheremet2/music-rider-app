@@ -59,7 +59,7 @@ export const adaptersBuilder = ({
       return {
         id: m.id,
         title: `${i + 1} ${generateMonitorTitle(m)}`,
-        descr: generateMonitorDescription(m), // getMusiciansByMonitorId(m.id),
+        descr: generateMonitorDescription(m) ?? '', // getMusiciansByMonitorId(m.id),
         trumbUrl: m.equipment?.picture || icons.emptyPhoto,
         rightText: locale(m.equipment?.name),
       };
@@ -89,7 +89,7 @@ export const adaptersBuilder = ({
   const chainsToDataListAdapter = (chains = actualRiderState): ListSectionItem[] => {
     return chains
       .map(chain => {
-        if (!chain.instrument || chain.instrument.tags.includes(tags.mixer)) return [];
+        if (!chain.instrument || chain.instrument.tags?.includes(tags.mixer)) return [];
 
         return {
           id: chain.id,
@@ -110,7 +110,7 @@ export const adaptersBuilder = ({
       { channel: 'CH', label: 'INSTRUMENT', micType: 'MIC TYPE', stand: 'STANDS' },
       ...actualRiderState
         .map(chain => {
-          if (!chain.instrument || chain.instrument.tags.includes(tags.mixer) || !chain.isActive)
+          if (!chain.instrument || chain.instrument.tags?.includes(tags.mixer) || !chain.isActive)
             return;
 
           return !!chain.nested?.length

@@ -73,7 +73,7 @@ export interface ListSectionProps {
 export interface ListSectionItem {
   id?: IdType;
   title: string;
-  descr: string;
+  descr?: string;
   trumbUrl?: string;
   avatarUrl?: string;
   rightText?: string;

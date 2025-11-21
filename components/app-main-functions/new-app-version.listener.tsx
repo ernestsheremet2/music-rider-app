@@ -71,8 +71,6 @@ const UpdateNotification: FC = (): JSX.Element => {
   }, [t]);
 
   useEffect(() => {
-    console.log(navigator.serviceWorker.controller);
-
     if (navigator.serviceWorker.controller) {
       // console.log('Adding controllerchange listener...');
       navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);

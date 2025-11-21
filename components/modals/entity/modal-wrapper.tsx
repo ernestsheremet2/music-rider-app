@@ -67,6 +67,8 @@ const DesktopDialogWrapper: FC<ModalWrapper> = ({
   );
 };
 
+const snapPoints = [1, 0.5];
+
 const MobileDrawerWrapper: FC<ModalWrapper> = ({
   children,
   title,
@@ -75,6 +77,7 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({
 }): JSX.Element => {
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(true);
+  const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
 
   const handlerClose = () => {
     setIsOpen(false);
@@ -89,7 +92,16 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({
   };
 
   return (
-    <Drawer open={isOpen} onOpenChange={handlerOpenChange}>
+    <Drawer
+      open={isOpen}
+      onOpenChange={handlerOpenChange}
+      snapPoints={snapPoints}
+      activeSnapPoint={snap}
+      setActiveSnapPoint={setSnap}
+      snapToSequentialPoint
+      fadeFromIndex={0}
+      // modal={false}
+    >
       <DrawerContent className={'container'}>
         {(title || description) && (
           <DrawerHeader>
@@ -97,8 +109,10 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({
             {description && <DrawerDescription>{description}</DrawerDescription>}
           </DrawerHeader>
         )}
-        {children}
-        <DialogFooterActions closeModal={handlerClose} {...{ ...actionsProps }} />
+        <div className={'overflow-y-auto'}>
+          {children}
+          <DialogFooterActions closeModal={handlerClose} {...{ ...actionsProps }} />
+        </div>
         {/*<DrawerFooter className="pt-2">*/}
         {/*  <DrawerClose asChild>*/}
         {/*    <Button variant="outline">Cancel</Button>*/}

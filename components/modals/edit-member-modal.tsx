@@ -1,11 +1,8 @@
 'use client';
 
-import React, { FC, FormEventHandler, JSX } from 'react';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
+import React, { ChangeEvent, FC, JSX } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import { PencilIcon } from 'lucide-react';
 import ModalWrapper from '@/components/modals/entity/modal-wrapper';
 import { useI18n } from '@/hooks/useI18n';
@@ -20,11 +17,14 @@ import {
   changeMemberEmail,
   changeMemberName,
   changeMemberPhone,
+  changeMemberRoles,
 } from '@/redux/slices/musiciansSlice';
 import { MemberRole, Options } from '@/types/old_types';
 import { locale } from '@/helpers/locale';
 import { ListSection } from '@/components/elements/list-section/list-section';
 import { ModalParams } from '@/components/modals/entity/type';
+import InputField from '@/components/elements/form/Input-field';
+import CheckboxGroup from '@/components/elements/form/checkbox-group';
 
 const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId = '1' }): JSX.Element => {
   if (!currentMusicianId) {
@@ -55,41 +55,40 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId = '1' })
 
   //
 
-  const handlerChangeName = e =>
+  const handlerChangeName = (e: ChangeEvent<HTMLInputElement>) => {
     dispatch(
       changeMemberName({
         id: currentMusicianId,
-        newName: e.nativeEvent.text,
+        newName: e.target.value,
       }),
     );
+  };
 
-  const handlerChangePhone = e => {
+  const handlerChangePhone = (e: ChangeEvent<HTMLInputElement>) => {
     dispatch(
       changeMemberPhone({
         memberId: currentMusicianId,
-        phone: e.nativeEvent.text,
+        phone: e.target.value,
       }),
     );
   };
 
-  const handlerChangeEmail = e => {
+  const handlerChangeEmail = (e: ChangeEvent<HTMLInputElement>) => {
     dispatch(
       changeMemberEmail({
         memberId: currentMusicianId,
-        email: e.nativeEvent.text,
+        email: e.target.value,
       }),
     );
   };
 
-  const handlerChangeRoles: FormEventHandler<HTMLButtonElement> = event => {
-    console.log(event);
-
-    // dispatch(
-    //   changeMemberRoles({
-    //     memberId: currentMusicianId,
-    //     roleSlugs: [],
-    //   }),
-    // );
+  const handlerChangeRoles = (roles: MemberRole[]) => {
+    dispatch(
+      changeMemberRoles({
+        memberId: currentMusicianId,
+        roleSlugs: roles,
+      }),
+    );
   };
 
   const handlerEditInstrument = () => {
@@ -122,57 +121,34 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId = '1' })
           </div>
 
           <div className="space-y-4">
-            <div className="grid gap-2">
-              <Label htmlFor="fullName">{t('nameNick')}</Label>
-              <Input
-                id="fullName"
-                placeholder={t('nameNick')}
-                defaultValue={currentMusician.fullName}
-                onChange={handlerChangeName}
-              />
-            </div>
+            <InputField
+              label={t('nameNick')}
+              placeholder={t('nameNick')}
+              defaultValue={currentMusician.fullName}
+              onChange={handlerChangeName}
+            />
 
-            <div className="grid gap-2">
-              <Label htmlFor="email">{t('email')}</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder={t('email')}
-                defaultValue={currentMusician?.email ?? ''}
-                onChange={handlerChangeEmail}
-              />
-            </div>
+            <InputField
+              label={t('email')}
+              placeholder={t('email')}
+              defaultValue={currentMusician?.email ?? ''}
+              onChange={handlerChangeEmail}
+            />
 
-            <div className="grid gap-2">
-              <Label htmlFor="phone">{t('phone')}</Label>
-              <Input
-                id="phone"
-                type="tel"
-                placeholder={t('phone')}
-                defaultValue={currentMusician?.phone ?? ''}
-                onChange={handlerChangePhone}
-              />
-            </div>
+            <InputField
+              label={t('phone')}
+              placeholder={t('phone')}
+              defaultValue={currentMusician?.phone ?? ''}
+              onChange={handlerChangePhone}
+            />
 
-            <div className="grid gap-2">
-              <Label>{t('role')}</Label>
-
-              <div className="flex flex-col gap-2">
-                {roleOptions.map(({ label, value }) => (
-                  <div key={value} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={`role-${value}`}
-                      defaultChecked={currentMusician.roleSlugs?.includes(value)}
-                      onChange={handlerChangeRoles}
-                    />
-
-                    <Label htmlFor={`role-${value}`} className="text-sm">
-                      {label}
-                    </Label>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <CheckboxGroup
+              label={t('role')}
+              name={'role'}
+              initialChecked={currentMusician.roleSlugs}
+              options={roleOptions}
+              onChange={handlerChangeRoles}
+            />
 
             <ListSection
               title={t('instruments')}
