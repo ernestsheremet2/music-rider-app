@@ -23,6 +23,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from '@/components/ui/drawer';
+import { cn } from '@/lib/utils';
 
 type ModalWrapper = ComponentWithChildren &
   Omit<ButtonsSaveCancelProps, 'closeModal'> & {
@@ -67,7 +68,7 @@ const DesktopDialogWrapper: FC<ModalWrapper> = ({
   );
 };
 
-const snapPoints = [1, 0.5];
+// const snapPoints = [0.5, 1];
 
 const MobileDrawerWrapper: FC<ModalWrapper> = ({
   children,
@@ -77,7 +78,7 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({
 }): JSX.Element => {
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(true);
-  const [snap, setSnap] = useState<number | string | null>(snapPoints[0]);
+  // const [snap, setSnap] = useState<number | string | null>(snapPoints[1]);
 
   const handlerClose = () => {
     setIsOpen(false);
@@ -94,22 +95,23 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({
   return (
     <Drawer
       open={isOpen}
+      // open={isOpen}
       onOpenChange={handlerOpenChange}
-      snapPoints={snapPoints}
-      activeSnapPoint={snap}
-      setActiveSnapPoint={setSnap}
-      snapToSequentialPoint
-      fadeFromIndex={0}
+      // snapPoints={snapPoints}
+      // activeSnapPoint={snap}
+      // setActiveSnapPoint={setSnap}
+      // snapToSequentialPoint
+      // fadeFromIndex={0}
       // modal={false}
     >
-      <DrawerContent className={'container'}>
+      <DrawerContent>
         {(title || description) && (
-          <DrawerHeader>
+          <DrawerHeader className={'container'}>
             {title && <DrawerTitle>{title}</DrawerTitle>}
             {description && <DrawerDescription>{description}</DrawerDescription>}
           </DrawerHeader>
         )}
-        <div className={'overflow-y-auto'}>
+        <div className={cn('container', true ? 'overflow-y-auto' : 'overflow-hidden')}>
           {children}
           <DialogFooterActions closeModal={handlerClose} {...{ ...actionsProps }} />
         </div>
@@ -145,16 +147,16 @@ const MobileSheetWrapper: FC<ModalWrapper> = ({
     <Sheet
       isOpen={isOpen}
       onClose={handlerClose}
-      snapPoints={[0, 0.5, 1]}
-      initialSnap={2}
+      snapPoints={[0, 1]}
+      initialSnap={1}
       // modalEffectRootId={'main-content'}
       // modalEffectThreshold={0}
       avoidKeyboard={true}
     >
       <Sheet.Container>
         <Sheet.Header />
-        <Sheet.Content className={'container'}>
-          <div className={'flex flex-col gap-4'}>
+        <Sheet.Content>
+          <div className={'container flex flex-col gap-4'}>
             {title && <TypographyLarge>{title}</TypographyLarge>}
             {description && <TypographyMuted>{description}</TypographyMuted>}
             {children}
