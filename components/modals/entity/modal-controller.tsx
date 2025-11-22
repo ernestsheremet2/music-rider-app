@@ -6,7 +6,7 @@ import { getOpenedModals } from '@/redux/selectors/appStateSelectors';
 import dynamic from 'next/dynamic';
 import { ModalNames, ModalParams } from '@/components/modals/entity/type';
 
-const EditMemberModal = dynamic(() => import('@/components/modals/edit-member-modal'), {
+const EditMemberModal = dynamic(() => import('@/components/modals/edit-member-modal/edit-member-modal'), {
   ssr: false,
 });
 

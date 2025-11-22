@@ -1,4 +1,5 @@
 import { FC, JSX, useEffect, useRef, useState } from 'react';
+import { wait } from 'next/dist/lib/wait';
 
 interface FlexSizeWrapperProps {
   children: JSX.Element | JSX.Element[];
@@ -13,7 +14,7 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
 
   useEffect(() => {
     const resizeObserve = new ResizeObserver(entries => {
-      entries.forEach(entry => {
+      entries.forEach(async entry => {
         const [newWidth, newHeight] = [
           entry.target.getBoundingClientRect().width,
           entry.target.getBoundingClientRect().height,

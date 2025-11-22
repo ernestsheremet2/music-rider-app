@@ -92,8 +92,7 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId = '1' })
   };
 
   const handlerEditInstrument = () => {
-    // @ts-ignore
-    navigation.navigate(EditMemberTabRoutes.CHOICE_MEMBER_INSTRUMENT);
+    // change modal content with stepper
   };
 
   if (!currentMusician) {

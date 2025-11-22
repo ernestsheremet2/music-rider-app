@@ -115,11 +115,6 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({
           {children}
           <DialogFooterActions closeModal={handlerClose} {...{ ...actionsProps }} />
         </div>
-        {/*<DrawerFooter className="pt-2">*/}
-        {/*  <DrawerClose asChild>*/}
-        {/*    <Button variant="outline">Cancel</Button>*/}
-        {/*  </DrawerClose>*/}
-        {/*</DrawerFooter>*/}
       </DrawerContent>
     </Drawer>
   );
