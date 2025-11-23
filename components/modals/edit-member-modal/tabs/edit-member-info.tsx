@@ -25,7 +25,10 @@ interface EditMemberInfo {
   goToInstrumentsTab: () => void;
 }
 
-const EditMemberInfo: FC<EditMemberInfo> = ({ currentMusician, goToInstrumentsTab }): JSX.Element => {
+const EditMemberInfo: FC<EditMemberInfo> = ({
+  currentMusician,
+  goToInstrumentsTab,
+}): JSX.Element => {
   const { t } = useI18n();
 
   const dispatch = useDispatch();
@@ -84,63 +87,61 @@ const EditMemberInfo: FC<EditMemberInfo> = ({ currentMusician, goToInstrumentsTa
   };
 
   return (
-    <form className={'w-full'}>
-      <div className="grid gap-4">
-        <div className="flex justify-center mb-8">
-          <div className="relative">
-            <Avatar className="w-48 h-48">
-              <AvatarImage src={currentMusician.avatarUrl} alt="Member avatar" />
-              <AvatarFallback>{currentMusician.fullName?.charAt(0) || 'M'}</AvatarFallback>
-            </Avatar>
-            <Button
-              size="icon"
-              className="absolute bottom-2 right-2 rounded-full bg-blue-500 hover:bg-blue-600"
-              onClick={() => {}}
-            >
-              <PencilIcon className="w-5 h-5 text-white" />
-            </Button>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <InputField
-            label={t('nameNick')}
-            placeholder={t('nameNick')}
-            defaultValue={currentMusician.fullName}
-            onChange={handlerChangeName}
-          />
-
-          <InputField
-            label={t('email')}
-            placeholder={t('email')}
-            defaultValue={currentMusician?.email ?? ''}
-            onChange={handlerChangeEmail}
-          />
-
-          <InputField
-            label={t('phone')}
-            placeholder={t('phone')}
-            defaultValue={currentMusician?.phone ?? ''}
-            onChange={handlerChangePhone}
-          />
-
-          <CheckboxGroup
-            label={t('role')}
-            name={'role'}
-            initialChecked={currentMusician.roleSlugs}
-            options={roleOptions}
-            onChange={handlerChangeRoles}
-          />
-
-          <ListSection
-            title={t('instruments')}
-            data={currentChainsData}
-            actionType={'edit'}
-            handlerPressAction={goToInstrumentsTab}
-          />
+    <div className="grid gap-4">
+      <div className="flex justify-center mb-8">
+        <div className="relative">
+          <Avatar className="w-48 h-48">
+            <AvatarImage src={currentMusician.avatarUrl} alt="Member avatar" />
+            <AvatarFallback>{currentMusician.fullName?.charAt(0) || 'M'}</AvatarFallback>
+          </Avatar>
+          <Button
+            size="icon"
+            className="absolute bottom-2 right-2 rounded-full bg-blue-500 hover:bg-blue-600"
+            onClick={() => {}}
+          >
+            <PencilIcon className="w-5 h-5 text-white" />
+          </Button>
         </div>
       </div>
-    </form>
+
+      <div className="space-y-4">
+        <InputField
+          label={t('nameNick')}
+          placeholder={t('nameNick')}
+          defaultValue={currentMusician.fullName}
+          onChange={handlerChangeName}
+        />
+
+        <InputField
+          label={t('email')}
+          placeholder={t('email')}
+          defaultValue={currentMusician?.email ?? ''}
+          onChange={handlerChangeEmail}
+        />
+
+        <InputField
+          label={t('phone')}
+          placeholder={t('phone')}
+          defaultValue={currentMusician?.phone ?? ''}
+          onChange={handlerChangePhone}
+        />
+
+        <CheckboxGroup
+          label={t('role')}
+          name={'role'}
+          initialChecked={currentMusician.roleSlugs}
+          options={roleOptions}
+          onChange={handlerChangeRoles}
+        />
+
+        <ListSection
+          title={t('instruments')}
+          data={currentChainsData}
+          actionType={'edit'}
+          handlerPressAction={goToInstrumentsTab}
+        />
+      </div>
+    </div>
   );
 };
 

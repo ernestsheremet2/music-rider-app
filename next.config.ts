@@ -7,7 +7,7 @@ const withPWA = nextPWA({
   // skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
 
-    // reloadOnOnline: true, // Reloads the app when back online.
+  // reloadOnOnline: true, // Reloads the app when back online.
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
 
@@ -24,7 +24,8 @@ const withPWA = nextPWA({
     cleanupOutdatedCaches: true,
     // ignoreURLParametersMatching: ignore same query params
 
-    additionalManifestEntries: [ // Custom service worker for update handling
+    additionalManifestEntries: [
+      // Custom service worker for update handling
       {
         url: '/manifest.webmanifest', // manifest.webmanifest // manifest.json
         revision: Date.now().toString(), // Force cache bust
@@ -78,7 +79,6 @@ const withPWA = nextPWA({
 
 const nextConfig: NextConfig = {
   output: 'export', // for SPA build
-  images: { unoptimized: true }, // cuz output: 'export'
 
   trailingSlash: true, // for SEO and reload PWA
   reactStrictMode: true, // for typed NextRoutes
@@ -95,6 +95,23 @@ const nextConfig: NextConfig = {
   // Securing application
   env: {
     APP_VERSION: process.env.npm_package_version,
+  },
+  images: {
+    unoptimized: true, // cuz output: 'export'
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'sheremetrecords.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'sheremetrecords.com',
+        port: '',
+        pathname: '/**',
+      },
+    ],
   },
   async headers() {
     return [

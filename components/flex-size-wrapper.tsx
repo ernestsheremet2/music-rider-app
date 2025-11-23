@@ -1,5 +1,4 @@
 import { FC, JSX, useEffect, useRef, useState } from 'react';
-import { wait } from 'next/dist/lib/wait';
 
 interface FlexSizeWrapperProps {
   children: JSX.Element | JSX.Element[];
@@ -20,19 +19,18 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
           entry.target.getBoundingClientRect().height,
         ];
 
-        if (newWidth) {
-          setWidth(newWidth);
-        }
+        console.log({ newWidth, newHeight });
 
-        if (newHeight) {
-          setHeight(newHeight);
-        }
+        if (newWidth) setWidth(newWidth);
+        if (newHeight) setHeight(newHeight);
       });
     });
 
-    if (ref.current) {
-      resizeObserve.observe(ref.current);
-    }
+    setTimeout(() => {
+      if (ref.current) {
+        resizeObserve.observe(ref.current);
+      }
+    }, 150); // wait for dom building
 
     return () => (ref.current ? resizeObserve.unobserve(ref.current) : undefined);
   }, [windowResized]);
@@ -40,6 +38,7 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
   useEffect(() => {
     const triggerWindowResized = () => {
       setWindowResized(prev => prev + 1);
+
       setWidth(undefined);
       setHeight(undefined);
     };
@@ -50,9 +49,8 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
 
   return (
     <div
+      className={'transition-all duration-300 ease overflow-hidden'}
       style={{
-        transition: '0.3s ease all',
-        overflow: 'hidden',
         height: height || undefined,
         width: width || undefined,
       }}

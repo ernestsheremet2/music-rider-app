@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ListSectionProps } from '@/types/old_types';
 import { useI18n } from '@/hooks/useI18n';
 import { Button } from '@/components/ui/button';
-import { Edit, Plus } from 'lucide-react';
+import { Edit, PencilIcon, Plus } from 'lucide-react';
 import ListItem from '@/components/elements/list-section/list-item';
 
 // Map action types to Lucide icons
@@ -59,7 +59,7 @@ export const ListSection = ({
             onClick={handlerPressAction}
             className="text-muted-foreground hover:text-foreground"
           >
-            <ActionIcon className="w-5 h-5" />
+            <PencilIcon className="w-5 h-5" />
           </Button>
         )}
       </div>

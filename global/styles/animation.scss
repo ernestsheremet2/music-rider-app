@@ -1,0 +1,37 @@
+@keyframes slide-from-left {
+  from {
+    transform: translateX(-16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-from-right {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-from-left {
+  animation: slide-from-left 150ms ease-in-out forwards;
+}
+
+.animate-to-left {
+  animation: slide-from-left 150ms ease-in-out forwards reverse;
+}
+
+.animate-from-right {
+  animation: slide-from-right 150ms ease-in-out forwards;
+}
+
+.animate-to-right {
+  animation: slide-from-right 150ms ease-in-out forwards reverse;
+}

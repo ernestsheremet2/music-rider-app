@@ -1,6 +1,6 @@
 'use client';
 
-import React, { FC, JSX, useState } from 'react';
+import React, { FC, JSX, useMemo, useState } from 'react';
 import ModalWrapper from '@/components/modals/entity/modal-wrapper';
 import { useI18n } from '@/hooks/useI18n';
 import { getMusicianById } from '@/helpers/getters';
@@ -10,14 +10,14 @@ import { ModalParams } from '@/components/modals/entity/type';
 import AnimatedTabs, {
   AnimatedTabItem,
 } from '@/components/modals/edit-member-modal/tabs/animated-tabs';
-import dynamic from 'next/dynamic';
 import EditMemberInfo from '@/components/modals/edit-member-modal/tabs/edit-member-info';
-import ChoiceMemberInstruments from '@/components/modals/edit-member-modal/tabs/choice-member-instruments';
+import dynamic from 'next/dynamic';
+// import ChoiceMemberInstruments from '@/components/modals/edit-member-modal/tabs/choice-member-instruments';
 
-// const ChoiceMemberInstruments = dynamic(
-//   () => import('@/components/modals/edit-member-modal/tabs/choice-member-instruments'),
-//   { ssr: false },
-// );
+const ChoiceMemberInstruments = dynamic(
+  () => import('@/components/modals/edit-member-modal/tabs/choice-member-instruments'),
+  { ssr: false },
+);
 
 const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.Element => {
   if (!currentMusicianId) {

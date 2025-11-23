@@ -1,37 +1,52 @@
-import { JSX, useEffect, useState } from 'react';
+import { JSX, useEffect, useMemo, useState } from 'react';
+import FlexSizeWrapper from '@/components/flex-size-wrapper';
+import { cn } from '@/lib/utils';
 
 export interface AnimatedTabItem<T extends string = string> {
   name: T;
   component: () => JSX.Element;
 }
 
-interface AminatedTabsProps<T extends string = string> {
+interface AnimatedTabsProps<T extends string = string> {
   currentTabName: T;
   tabs: AnimatedTabItem<T>[];
 }
 
-const AnimatedTabs = ({ currentTabName, tabs }: AminatedTabsProps): JSX.Element => {
+const AnimatedTabs = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.Element => {
   const [index, setIndex] = useState(0);
-  // const [currentComponent, setCurrentComponent] = useState<JSX.Element | null>(null);
+  const [transitionPhase, setTransitionPhase] = useState(0);
 
-  // const setComponent = async (tabsName: string) => {
-  //   const index = tabs.findIndex(t => t.name === tabsName);
-  //   console.log(tabs[index].component());
-  //   const newComponent = await tabs[index].component();
   //
-  //   setCurrentComponent(newComponent);
-  // };
-  //
-  // useEffect(() => {
-  //   void setComponent(currentTabName);
-  // }, [currentTabName]);
 
   useEffect(() => {
-    setIndex(tabs.findIndex(t => t.name === currentTabName));
+    const newIndex = tabs.findIndex(t => t.name === currentTabName);
+    if (newIndex !== index && newIndex !== -1) {
+      setTransitionPhase(1);
+
+      setTimeout(() => {
+        setIndex(newIndex);
+        setTransitionPhase(2);
+      }, 150);
+
+      setTimeout(() => {
+        setTransitionPhase(0);
+      }, 300);
+    }
   }, [currentTabName]);
 
-  // return useMemo(() => <>{tabs[index]?.component()}</>, []);
-  return tabs[index].component();
+  return (
+    <FlexSizeWrapper>
+      <div
+        className={cn({
+          'animate-to-left': transitionPhase === 1,
+          'animate-from-right': transitionPhase === 2,
+        })}
+        // style={{ minHeight: '200px' }}
+      >
+        {tabs[index]?.component()}
+      </div>
+    </FlexSizeWrapper>
+  );
 };
 
 export default AnimatedTabs;
