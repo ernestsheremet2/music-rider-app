@@ -2,10 +2,11 @@ import { FC, JSX, useEffect, useRef, useState } from 'react';
 
 interface FlexSizeWrapperProps {
   children: JSX.Element | JSX.Element[];
+  waitTime?: number;
   className?: string;
 }
 
-const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
+const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, waitTime = 0, className }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<number | undefined>(undefined);
   const [height, setHeight] = useState<number | undefined>(undefined);
@@ -19,8 +20,6 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
           entry.target.getBoundingClientRect().height,
         ];
 
-        console.log({ newWidth, newHeight });
-
         if (newWidth) setWidth(newWidth);
         if (newHeight) setHeight(newHeight);
       });
@@ -30,7 +29,7 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
       if (ref.current) {
         resizeObserve.observe(ref.current);
       }
-    }, 150); // wait for dom building
+    }, waitTime);
 
     return () => (ref.current ? resizeObserve.unobserve(ref.current) : undefined);
   }, [windowResized]);

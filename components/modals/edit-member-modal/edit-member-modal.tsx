@@ -12,6 +12,7 @@ import AnimatedTabs, {
 } from '@/components/modals/edit-member-modal/tabs/animated-tabs';
 import EditMemberInfo from '@/components/modals/edit-member-modal/tabs/edit-member-info';
 import dynamic from 'next/dynamic';
+import { useCountRender } from '@/hooks/useCountRender';
 // import ChoiceMemberInstruments from '@/components/modals/edit-member-modal/tabs/choice-member-instruments';
 
 const ChoiceMemberInstruments = dynamic(
@@ -20,6 +21,8 @@ const ChoiceMemberInstruments = dynamic(
 );
 
 const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.Element => {
+  useCountRender('EditMemberModal');
+
   if (!currentMusicianId) {
     throw new Error('currentMusicianId not defined');
   }
@@ -48,6 +51,12 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
     },
     {
       name: 'choice-member-instruments',
+      // component: () => (
+      //   <EditMemberInfo
+      //     currentMusician={currentMusician}
+      //     goToInstrumentsTab={() => setCurrentTabName('edit-member-info')}
+      //   />
+      // ),
       component: () => <ChoiceMemberInstruments currentMusicianId={currentMusicianId} />,
     },
   ] as const satisfies AnimatedTabItem[];

@@ -1,6 +1,8 @@
 import { JSX, useEffect, useMemo, useState } from 'react';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { cn } from '@/lib/utils';
+import { isNil } from 'es-toolkit';
+import { useCountRender } from '@/hooks/useCountRender';
 
 export interface AnimatedTabItem<T extends string = string> {
   name: T;
@@ -13,35 +15,51 @@ interface AnimatedTabsProps<T extends string = string> {
 }
 
 const AnimatedTabs = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.Element => {
+  useCountRender('AnimatedTabs');
+
   const [index, setIndex] = useState(0);
-  const [transitionPhase, setTransitionPhase] = useState(0);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+  const [isTransition, setIsTransition] = useState(false);
+  const [isLeftDirection, setLeftDirection] = useState(true);
 
   //
 
   useEffect(() => {
     const newIndex = tabs.findIndex(t => t.name === currentTabName);
     if (newIndex !== index && newIndex !== -1) {
-      setTransitionPhase(1);
+      setPreviousIndex(index);
+      setIndex(newIndex);
+
+      setLeftDirection(newIndex > index);
+      setIsTransition(true);
 
       setTimeout(() => {
-        setIndex(newIndex);
-        setTransitionPhase(2);
+        setPreviousIndex(null);
+        setIsTransition(false);
       }, 150);
-
-      setTimeout(() => {
-        setTransitionPhase(0);
-      }, 300);
     }
   }, [currentTabName]);
 
   return (
-    <FlexSizeWrapper>
+    <FlexSizeWrapper waitTime={300} className={'relative'}>
+      {isNil(previousIndex) ? (
+        <></>
+      ) : (
+        <div
+          key={previousIndex}
+          className={cn('absolute w-full', [
+            isLeftDirection ? 'animate-to-left' : 'animate-to-right',
+          ])}
+        >
+          {tabs[previousIndex]?.component()}
+        </div>
+      )}
+
       <div
-        className={cn({
-          'animate-to-left': transitionPhase === 1,
-          'animate-from-right': transitionPhase === 2,
-        })}
-        // style={{ minHeight: '200px' }}
+        key={index}
+        className={cn(
+          isTransition && [isLeftDirection ? 'animate-from-right' : 'animate-from-left'],
+        )}
       >
         {tabs[index]?.component()}
       </div>

@@ -5,12 +5,11 @@ import React, { FC, JSX } from 'react';
 import { TypographyH3 } from '@/components/ui/typography';
 import { useRouter } from 'next/navigation';
 import { p } from '@/global/routes';
-import Link from 'next/link';
 import { getAllStorageKeys, getLocalStorageItem } from '@/redux/helpers/storage-helpers';
 import { LocalStorageKeys } from '@/feature/storage/const';
 import { useRiderStoreInit } from '@/hooks/use-rider-store-init';
 import { isNil } from 'es-toolkit';
-import {StoredRiderData} from "@/redux/store/type";
+import { StoredRiderData } from '@/redux/store/type';
 
 const Page: FC = (): JSX.Element => {
   const router = useRouter();
