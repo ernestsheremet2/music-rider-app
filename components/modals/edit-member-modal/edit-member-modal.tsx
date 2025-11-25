@@ -1,19 +1,16 @@
 'use client';
 
-import React, { FC, JSX, useMemo, useState } from 'react';
+import React, { FC, JSX } from 'react';
 import ModalWrapper from '@/components/modals/entity/modal-wrapper';
 import { useI18n } from '@/hooks/useI18n';
 import { getMusicianById } from '@/helpers/getters';
 import { useGetRiderEnhState } from '@/redux/selectors/riderSelectors';
 import { useMusicianService } from '@/hooks/data-hooks/use-musician-service';
 import { ModalParams } from '@/components/modals/entity/type';
-import AnimatedTabs, {
-  AnimatedTabItem,
-} from '@/components/modals/edit-member-modal/tabs/animated-tabs';
 import EditMemberInfo from '@/components/modals/edit-member-modal/tabs/edit-member-info';
 import dynamic from 'next/dynamic';
 import { useCountRender } from '@/hooks/useCountRender';
-// import ChoiceMemberInstruments from '@/components/modals/edit-member-modal/tabs/choice-member-instruments';
+import { useAnimatedTabs } from '@/hooks/animated-tabs/use-animated-tabs';
 
 const ChoiceMemberInstruments = dynamic(
   () => import('@/components/modals/edit-member-modal/tabs/choice-member-instruments'),
@@ -35,11 +32,7 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
 
   //
 
-  const [currentTabName, setCurrentTabName] = useState<TabsNames>('edit-member-info');
-
-  type TabsNames = (typeof tabs)[number]['name'];
-
-  const tabs = [
+  const { setCurrentTabName, AnimatedTabsWrapper } = useAnimatedTabs([
     {
       name: 'edit-member-info',
       component: () => (
@@ -59,11 +52,11 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
       // ),
       component: () => <ChoiceMemberInstruments currentMusicianId={currentMusicianId} />,
     },
-  ] as const satisfies AnimatedTabItem[];
+  ]);
 
   return (
     <ModalWrapper title={t('editMember')} handlerDelete={handlerDeleteMusician}>
-      <AnimatedTabs currentTabName={currentTabName} tabs={tabs} />
+      {AnimatedTabsWrapper}
     </ModalWrapper>
   );
 };

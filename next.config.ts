@@ -81,7 +81,7 @@ const nextConfig: NextConfig = {
   output: 'export', // for SPA build
 
   trailingSlash: true, // for SEO and reload PWA
-  reactStrictMode: true, // for typed NextRoutes
+  reactStrictMode: false,
 
   eslint: {
     ignoreDuringBuilds: true,

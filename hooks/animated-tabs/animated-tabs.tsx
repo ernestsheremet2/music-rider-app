@@ -14,10 +14,11 @@ interface AnimatedTabsProps<T extends string = string> {
   tabs: AnimatedTabItem<T>[];
 }
 
+let index = 0;
+
 const AnimatedTabs = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.Element => {
   useCountRender('AnimatedTabs');
 
-  const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const [isTransition, setIsTransition] = useState(false);
   const [isLeftDirection, setLeftDirection] = useState(true);
@@ -26,12 +27,13 @@ const AnimatedTabs = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.Element 
 
   useEffect(() => {
     const newIndex = tabs.findIndex(t => t.name === currentTabName);
+
     if (newIndex !== index && newIndex !== -1) {
       setPreviousIndex(index);
-      setIndex(newIndex);
 
       setLeftDirection(newIndex > index);
       setIsTransition(true);
+      index = newIndex;
 
       setTimeout(() => {
         setPreviousIndex(null);

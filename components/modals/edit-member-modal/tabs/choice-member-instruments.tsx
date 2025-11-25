@@ -7,6 +7,7 @@ import { useMusicianService } from '@/hooks/data-hooks/use-musician-service';
 import { toggleElementInArray } from '@/helpers/helpers';
 import { ListSection } from '@/components/elements/list-section/list-section';
 import { useI18n } from '@/hooks/useI18n';
+import { useCountRender } from '@/hooks/useCountRender';
 
 interface ChoiceMemberInstrumentsProps {
   currentMusicianId: string;
@@ -15,6 +16,7 @@ interface ChoiceMemberInstrumentsProps {
 const ChoiceMemberInstruments: FC<ChoiceMemberInstrumentsProps> = ({
   currentMusicianId,
 }): JSX.Element => {
+  useCountRender('ChoiceMemberInstruments');
   const { t } = useI18n();
 
   // const { routeMusicianId } = route.params;
