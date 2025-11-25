@@ -1,7 +1,6 @@
 'use client';
 
 import React, { FC, JSX, useState } from 'react';
-import { useI18n } from '@/hooks/useI18n';
 import GroupLogo from '@/app/riders/(with-layout)/group/componants/group-logo';
 import GroupNameFiled from '@/app/riders/(with-layout)/group/componants/group-name-filed';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';

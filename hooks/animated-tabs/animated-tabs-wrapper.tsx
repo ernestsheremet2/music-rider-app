@@ -16,7 +16,7 @@ interface AnimatedTabsProps<T extends string = string> {
 
 let index = 0;
 
-const AnimatedTabs = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.Element => {
+const AnimatedTabsWrapper = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.Element => {
   useCountRender('AnimatedTabs');
 
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
@@ -27,19 +27,22 @@ const AnimatedTabs = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.Element 
 
   useEffect(() => {
     const newIndex = tabs.findIndex(t => t.name === currentTabName);
+    if (newIndex === index || newIndex === -1) return;
 
-    if (newIndex !== index && newIndex !== -1) {
-      setPreviousIndex(index);
+    setPreviousIndex(index);
+    setLeftDirection(newIndex > index);
+    setIsTransition(true);
+    index = newIndex;
 
-      setLeftDirection(newIndex > index);
-      setIsTransition(true);
-      index = newIndex;
+    const timer = setTimeout(() => {
+      setPreviousIndex(null);
+      setIsTransition(false);
+    }, 150);
 
-      setTimeout(() => {
-        setPreviousIndex(null);
-        setIsTransition(false);
-      }, 150);
-    }
+    return () => {
+      clearTimeout(timer);
+      index = 0;
+    };
   }, [currentTabName]);
 
   return (
@@ -69,4 +72,4 @@ const AnimatedTabs = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.Element 
   );
 };
 
-export default AnimatedTabs;
+export default AnimatedTabsWrapper;

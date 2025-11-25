@@ -32,7 +32,7 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
 
   //
 
-  const { setCurrentTabName, AnimatedTabsWrapper } = useAnimatedTabs([
+  const { setCurrentTabName, animatedTabs } = useAnimatedTabs([
     {
       name: 'edit-member-info',
       component: () => (
@@ -56,7 +56,7 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
 
   return (
     <ModalWrapper title={t('editMember')} handlerDelete={handlerDeleteMusician}>
-      {AnimatedTabsWrapper}
+      {animatedTabs}
     </ModalWrapper>
   );
 };
