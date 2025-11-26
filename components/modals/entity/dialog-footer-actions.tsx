@@ -3,14 +3,18 @@ import { useI18n } from '@/hooks/useI18n';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { DialogFooter } from '@/components/ui/dialog';
+import { DrawerClose } from '@/components/ui/drawer';
+import { useDispatch } from 'react-redux';
+import { updateModalsSetting } from '@/redux/slices/appStateSlice';
+import { Promisable } from 'type-fest';
 
 export type ButtonsSaveCancelProps = {
   targetActionLabel?: string;
   isTargetActionDisabled?: boolean;
-  handlerTargetAction?: () => void;
+  handlerTargetAction?: () => Promisable<void>;
   handlerCancel?: () => void;
   handlerDelete?: () => void;
-  closeModal: () => void;
+  goBack: () => void;
 };
 
 export const DialogFooterActions: FC<ButtonsSaveCancelProps> = ({
@@ -19,27 +23,29 @@ export const DialogFooterActions: FC<ButtonsSaveCancelProps> = ({
   handlerTargetAction,
   handlerCancel,
   handlerDelete,
-  closeModal,
+  goBack,
 }) => {
   const { t } = useI18n();
+
   const [isSaving, setIsSaving] = useState(false);
 
   const mainLabel = targetActionLabel ?? t('common.save');
 
   const onPressTargetAction = async () => {
     setIsSaving(true);
-    handlerTargetAction?.();
-    closeModal();
+    await handlerTargetAction?.();
+    goBack?.();
   };
 
   const onCancel = () => {
     handlerCancel?.();
-    closeModal();
+    console.log('cancel');
+    goBack?.();
   };
 
   const onDelete = () => {
     handlerDelete?.();
-    closeModal();
+    goBack?.();
   };
 
   return (

@@ -8,13 +8,16 @@ import { toggleElementInArray } from '@/helpers/helpers';
 import { ListSection } from '@/components/elements/list-section/list-section';
 import { useI18n } from '@/hooks/useI18n';
 import { useCountRender } from '@/hooks/useCountRender';
+import { DialogFooterActions } from '@/components/modals/entity/dialog-footer-actions';
 
 interface ChoiceMemberInstrumentsProps {
   currentMusicianId: string;
+  goBack: () => void;
 }
 
 const ChoiceMemberInstruments: FC<ChoiceMemberInstrumentsProps> = ({
   currentMusicianId,
+  goBack,
 }): JSX.Element => {
   useCountRender('ChoiceMemberInstruments');
   const { t } = useI18n();
@@ -75,12 +78,11 @@ const ChoiceMemberInstruments: FC<ChoiceMemberInstrumentsProps> = ({
         selectedIndexes={selectedIndexes}
       />
 
-      {/*<BottomActions>*/}
-      {/*  <BottomActionButtons*/}
-      {/*    isTargetActionDisabled={false} // if not changed*/}
-      {/*    handlerTargetAction={handlerSave}*/}
-      {/*  />*/}
-      {/*</BottomActions>*/}
+      <DialogFooterActions
+        isTargetActionDisabled={false} // if not changed
+        handlerTargetAction={handlerSave}
+        goBack={goBack}
+      />
     </>
   );
 };

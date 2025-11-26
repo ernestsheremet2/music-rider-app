@@ -4,13 +4,12 @@ import React, { FC, JSX } from 'react';
 import ModalWrapper from '@/components/modals/entity/modal-wrapper';
 import { useI18n } from '@/hooks/useI18n';
 import { getMusicianById } from '@/helpers/getters';
-import { useGetRiderEnhState } from '@/redux/selectors/riderSelectors';
-import { useMusicianService } from '@/hooks/data-hooks/use-musician-service';
 import { ModalParams } from '@/components/modals/entity/type';
-import EditMemberInfo from '@/components/modals/edit-member/tabs/edit-member-info';
 import dynamic from 'next/dynamic';
 import { useCountRender } from '@/hooks/useCountRender';
 import { useAnimatedTabs } from '@/hooks/animated-tabs/use-animated-tabs';
+
+import EditMemberInfo from '@/components/modals/edit-member/tabs/edit-member-info';
 
 const ChoiceMemberInstruments = dynamic(
   () => import('@/components/modals/edit-member/tabs/choice-member-instruments'),
@@ -26,9 +25,6 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
 
   const { t } = useI18n();
   const currentMusician = getMusicianById(currentMusicianId);
-  const riderState = useGetRiderEnhState();
-
-  const { handlerDeleteMusician } = useMusicianService(riderState, currentMusicianId);
 
   //
 
@@ -44,15 +40,19 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
     },
     {
       name: 'choice-member-instruments',
-      component: () => <ChoiceMemberInstruments currentMusicianId={currentMusicianId} />,
+      component: () => (
+        <ChoiceMemberInstruments
+          currentMusicianId={currentMusicianId}
+          goBack={() => {
+            console.log('action!');
+            setCurrentTabName('edit-member-info');
+          }}
+        />
+      ),
     },
   ]);
 
-  return (
-    <ModalWrapper title={t('editMember')} handlerDelete={handlerDeleteMusician}>
-      {animatedTabs}
-    </ModalWrapper>
-  );
+  return <ModalWrapper title={t('editMember')}>{animatedTabs}</ModalWrapper>;
 };
 
 export default EditMemberModal;

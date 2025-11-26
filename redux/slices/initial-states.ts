@@ -3,8 +3,9 @@ import { PathProps } from '@/types/route-types';
 import { ModalNames, ModalParams } from '@/components/modals/entity/type';
 
 type Modals = {
-  openedModalName?: ModalNames;
+  currentModalName?: ModalNames;
   params?: ModalParams;
+  triggerClose: number;
 };
 
 export const appSliceInitialStates = {
@@ -23,7 +24,9 @@ export const appSliceInitialStates = {
         hideNotActive: false as boolean,
         hideWithoutMusicians: false as boolean,
       },
-      modals: undefined as Modals | undefined, // move to separate controller
+      modals: {
+        triggerClose: 0,
+      } as Modals | undefined, // move to separate controller
     },
   },
 } as const;

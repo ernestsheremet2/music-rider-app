@@ -19,24 +19,26 @@ import { PencilIcon } from 'lucide-react';
 import { ListSection } from '@/components/elements/list-section/list-section';
 import InputField from '@/components/elements/form/Input-field';
 import CheckboxGroup from '@/components/elements/form/checkbox-group';
+import { DialogFooterActions } from '@/components/modals/entity/dialog-footer-actions';
+import { useMusicianService } from '@/hooks/data-hooks/use-musician-service';
+import { useCloseModal } from '@/components/modals/entity/use-close-modal';
 
 interface EditMemberInfo {
   currentMusician: GroupMember;
   goToInstrumentsTab: () => void;
 }
 
+const roleOptions: Options<MemberRole> = rolesData.map(r => ({
+  label: locale(r.label) || r.slug,
+  value: r.slug,
+}));
+
 const EditMemberInfo: FC<EditMemberInfo> = ({
   currentMusician,
   goToInstrumentsTab,
 }): JSX.Element => {
   const { t } = useI18n();
-
   const dispatch = useDispatch();
-
-  const roleOptions: Options<MemberRole> = rolesData.map(r => ({
-    label: locale(r.label) || r.slug,
-    value: r.slug,
-  }));
 
   const riderState = useGetRiderEnhState();
   const { chainsToDataListAdapter } = adaptersBuilder({ riderState, onlyActiveChains: true });
@@ -47,6 +49,9 @@ const EditMemberInfo: FC<EditMemberInfo> = ({
 
   const currentChains = getChainsByMusicianId(currentMusician.id);
   const currentChainsData = chainsToDataListAdapter(currentChains);
+
+  const { handlerDeleteMusician } = useMusicianService(riderState, currentMusician.id);
+  const { closeModal } = useCloseModal();
 
   //
 
@@ -141,6 +146,8 @@ const EditMemberInfo: FC<EditMemberInfo> = ({
           handlerPressAction={goToInstrumentsTab}
         />
       </div>
+
+      <DialogFooterActions handlerDelete={handlerDeleteMusician} goBack={closeModal} />
     </div>
   );
 };

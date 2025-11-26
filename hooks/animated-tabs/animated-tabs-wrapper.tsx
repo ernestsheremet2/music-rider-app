@@ -27,12 +27,14 @@ const AnimatedTabsWrapper = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.E
 
   useEffect(() => {
     const newIndex = tabs.findIndex(t => t.name === currentTabName);
+    console.log({ newIndex, index });
     if (newIndex === index || newIndex === -1) return;
 
     setPreviousIndex(index);
     setLeftDirection(newIndex > index);
     setIsTransition(true);
     index = newIndex;
+    console.log({ index });
 
     const timer = setTimeout(() => {
       setPreviousIndex(null);
@@ -41,9 +43,12 @@ const AnimatedTabsWrapper = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.E
 
     return () => {
       clearTimeout(timer);
-      index = 0;
     };
   }, [currentTabName]);
+
+  useEffect(() => {
+    index = 0;
+  }, []);
 
   return (
     <FlexSizeWrapper waitTime={300} className={'relative'}>

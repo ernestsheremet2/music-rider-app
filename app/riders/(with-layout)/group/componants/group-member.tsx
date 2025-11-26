@@ -23,7 +23,7 @@ const GroupMember: FC = (): JSX.Element => {
     dispatch(addMusician(id));
 
     dispatch(
-      updateModalsSetting({ openedModalName: ModalNames.EditMember, params: { entityId: id } }),
+      updateModalsSetting({ currentModalName: ModalNames.EditMember, params: { entityId: id } }),
     );
   };
 
@@ -31,7 +31,7 @@ const GroupMember: FC = (): JSX.Element => {
     const id = musiciansListData.at(index)?.id;
 
     dispatch(
-      updateModalsSetting({ openedModalName: ModalNames.EditMember, params: { entityId: id } }),
+      updateModalsSetting({ currentModalName: ModalNames.EditMember, params: { entityId: id } }),
     );
   };
 

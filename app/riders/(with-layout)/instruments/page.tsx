@@ -58,7 +58,7 @@ const Page: FC = (): JSX.Element => {
 
     dispatch(
       updateModalsSetting({
-        openedModalName: ModalNames.EditInstrument,
+        currentModalName: ModalNames.EditInstrument,
         params: {
           entityId: id,
           title: instrumentsData.find(i => i.id === id)?.title,
