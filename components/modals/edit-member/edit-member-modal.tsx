@@ -7,13 +7,13 @@ import { getMusicianById } from '@/helpers/getters';
 import { useGetRiderEnhState } from '@/redux/selectors/riderSelectors';
 import { useMusicianService } from '@/hooks/data-hooks/use-musician-service';
 import { ModalParams } from '@/components/modals/entity/type';
-import EditMemberInfo from '@/components/modals/edit-member-modal/tabs/edit-member-info';
+import EditMemberInfo from '@/components/modals/edit-member/tabs/edit-member-info';
 import dynamic from 'next/dynamic';
 import { useCountRender } from '@/hooks/useCountRender';
 import { useAnimatedTabs } from '@/hooks/animated-tabs/use-animated-tabs';
 
 const ChoiceMemberInstruments = dynamic(
-  () => import('@/components/modals/edit-member-modal/tabs/choice-member-instruments'),
+  () => import('@/components/modals/edit-member/tabs/choice-member-instruments'),
   { ssr: false },
 );
 
@@ -44,12 +44,6 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
     },
     {
       name: 'choice-member-instruments',
-      // component: () => (
-      //   <EditMemberInfo
-      //     currentMusician={currentMusician}
-      //     goToInstrumentsTab={() => setCurrentTabName('edit-member-info')}
-      //   />
-      // ),
       component: () => <ChoiceMemberInstruments currentMusicianId={currentMusicianId} />,
     },
   ]);

@@ -6,16 +6,23 @@ import { getOpenedModals } from '@/redux/selectors/appStateSelectors';
 import dynamic from 'next/dynamic';
 import { ModalNames, ModalParams } from '@/components/modals/entity/type';
 
-const EditMemberModal = dynamic(() => import('@/components/modals/edit-member-modal/edit-member-modal'), {
+const EditMemberModal = dynamic(() => import('@/components/modals/edit-member/edit-member-modal'), {
   ssr: false,
 });
+
+const EditInstrumentNodal = dynamic(
+  () => import('@/components/modals/edit-instrument/edit-instrument-nodal'),
+  {
+    ssr: false,
+  },
+);
 
 const ModalController: FC = (): JSX.Element => {
   const { openedModalName, params } = useSelector(getOpenedModals) ?? {};
 
   const modalNameComponentMap: Record<ModalNames, (props?: ModalParams) => JSX.Element> = {
     [ModalNames.EditMember]: props => <EditMemberModal {...{ ...props }} />,
-    [ModalNames.ChoiceMemberInstrument]: props => <EditMemberModal {...{ ...props }} />,
+    [ModalNames.EditInstrument]: props => <EditInstrumentNodal {...{ ...props }} />,
   };
 
   return openedModalName ? <>{modalNameComponentMap[openedModalName](params)}</> : <></>;

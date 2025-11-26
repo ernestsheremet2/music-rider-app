@@ -23,29 +23,16 @@ const appStateSlice = createSlice({
         currentRiderId: action.payload,
       });
     },
-    // updateSettings(state, action) {
-    //   return patchObject(state, {
-    //     setting: {
-    //       screens: {
-    //         [InfoRoutes.INSTRUMENTS]: {
-    //           hideNotActiveElem: action.payload,
-    //         }
-    //       },
-    //     }
-    //   })
-    // },
-    // updateInstrumentsPageSetting(
-    //   state,
-    //   action: {
-    //     payload: Partial<typeof initialState.setting.screens>;
-    //   },
-    // ) {
-    //   return patchObject(state, {
-    //     setting: {
-    //       screens: action.payload,
-    //     },
-    //   });
-    // },
+    updateInstrumentsPageSetting(
+      state,
+      action: PayloadAction<Partial<InitialState['setting']['pageInstrument']>>,
+    ) {
+      return patchObject(state, {
+        setting: {
+          pageInstrument: action.payload,
+        },
+      });
+    },
     updateModalsSetting(state, action: PayloadAction<Partial<InitialState['setting']['modals']>>) {
       patchObject(state, {
         setting: {
@@ -61,6 +48,7 @@ export const {
   updateAppState,
   updatePageProps,
   updateCurrentRiderId,
+  updateInstrumentsPageSetting,
   updateModalsSetting,
   resetAppStateState,
 } = appStateSlice.actions;

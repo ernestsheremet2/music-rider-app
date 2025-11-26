@@ -4,7 +4,7 @@ import AnimatedTabsWrapper, { AnimatedTabItem } from '@/hooks/animated-tabs/anim
 export const useAnimatedTabs = <T extends string>(tabs: AnimatedTabItem<T>[]) => {
   const [currentTabName, setCurrentTabName] = useState<T>(tabs[0].name);
 
-  const animatedTabs = <AnimatedTabsWrapper key={'key'} currentTabName={currentTabName} tabs={tabs} />;
+  const animatedTabs = <AnimatedTabsWrapper currentTabName={currentTabName} tabs={tabs} />;
 
   return {
     setCurrentTabName,

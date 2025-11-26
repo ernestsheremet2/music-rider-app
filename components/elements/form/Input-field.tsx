@@ -17,7 +17,7 @@ const InputField: FC<InputFieldProps> = ({
 }): JSX.Element => {
   return (
     <Label className="grid gap-2">
-      <div> {label}</div>
+      <div>{label}</div>
       <Input placeholder={placeholder} defaultValue={defaultValue} onChange={onChange} />
     </Label>
   );

@@ -19,7 +19,9 @@ export const appSliceInitialStates = {
     lastUpdateCheck: null as string | null, // Date
     //---------------
     setting: {
-      screens: {
+      pageInstrument: {
+        hideNotActive: false as boolean,
+        hideWithoutMusicians: false as boolean,
       },
       modals: undefined as Modals | undefined, // move to separate controller
     },
