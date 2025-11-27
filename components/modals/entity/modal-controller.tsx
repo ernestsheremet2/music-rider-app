@@ -29,10 +29,14 @@ const ModalController: FC = (): JSX.Element => {
   //
 
   return currentModalName ? (
-    <ModalErrorBoundary modalTitle={currentModalName}>
+    <>
+      {/*<ModalErrorBoundary modalTitle={currentModalName}>*/}
       {modalNameComponentMap[currentModalName](params)}
-    </ModalErrorBoundary>
-  ) : <></>;
+      {/*</ModalErrorBoundary>*/}
+    </>
+  ) : (
+    <></>
+  );
 };
 
 export default ModalController;
