@@ -2,7 +2,7 @@ import { JSX, useEffect, useMemo, useState } from 'react';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { cn } from '@/lib/utils';
 import { isNil } from 'es-toolkit';
-import { useCountRender } from '@/hooks/useCountRender';
+import { useCountRender } from '@/hooks/use-count-render';
 
 export interface AnimatedTabItem<T extends string = string> {
   name: T;
@@ -27,14 +27,12 @@ const AnimatedTabsWrapper = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.E
 
   useEffect(() => {
     const newIndex = tabs.findIndex(t => t.name === currentTabName);
-    console.log({ newIndex, index });
     if (newIndex === index || newIndex === -1) return;
 
     setPreviousIndex(index);
     setLeftDirection(newIndex > index);
     setIsTransition(true);
     index = newIndex;
-    console.log({ index });
 
     const timer = setTimeout(() => {
       setPreviousIndex(null);

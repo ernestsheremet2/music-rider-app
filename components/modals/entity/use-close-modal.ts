@@ -4,9 +4,13 @@ import { useDispatch } from 'react-redux';
 export const useCloseModal = () => {
   const dispatch = useDispatch();
 
-  const closeModal = () => {
+  const triggerCloseModal = () => {
     dispatch(updateModalsSetting({ triggerClose: Math.random() }));
   };
 
-  return { closeModal };
+  const preventOpenModal = () => {
+    dispatch(updateModalsSetting({ currentModalName: undefined, params: undefined }));
+  };
+
+  return { triggerCloseModal, preventOpenModal };
 };

@@ -35,7 +35,7 @@ const DesktopDialogWrapper: FC<ModalWrapper> = ({ children, title, description }
     setIsOpen(false);
 
     setTimeout(() => {
-      dispatch(updateModalsSetting({ currentModalName: undefined }));
+      dispatch(updateModalsSetting({ currentModalName: undefined, params: undefined }));
     }, 201);
   };
 
@@ -64,11 +64,7 @@ const DesktopDialogWrapper: FC<ModalWrapper> = ({ children, title, description }
 
 // const snapPoints = [0.5, 1];
 
-const MobileDrawerWrapper: FC<ModalWrapper> = ({
-  children,
-  title,
-  description,
-}): JSX.Element => {
+const MobileDrawerWrapper: FC<ModalWrapper> = ({ children, title, description }): JSX.Element => {
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(true);
   // const [snap, setSnap] = useState<number | string | null>(snapPoints[1]);
@@ -78,7 +74,7 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({
     setIsOpen(false);
 
     setTimeout(() => {
-      dispatch(updateModalsSetting({ currentModalName: undefined }));
+      dispatch(updateModalsSetting({ currentModalName: undefined, params: undefined }));
     }, 201);
   };
 

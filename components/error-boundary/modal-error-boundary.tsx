@@ -16,7 +16,7 @@ const ModalErrorBoundary: React.FC<ModalErrorBoundaryProps> = ({
   children,
   modalTitle = 'Modal',
 }) => {
-  const { closeModal } = useCloseModal();
+  const { triggerCloseModal } = useCloseModal();
   const handleModalError = (error: Error) => {
     console.error(`Error in ${modalTitle}:`, error);
   };
@@ -35,7 +35,7 @@ const ModalErrorBoundary: React.FC<ModalErrorBoundaryProps> = ({
         <Trans i18nKey={'errorBoundary.modalErrorDescription'} />
       </p>
 
-      <Button onClick={closeModal} variant="outline">
+      <Button onClick={triggerCloseModal} variant="outline">
         <X className="w-4 h-4 mr-2" />
         <Trans i18nKey={'errorBoundary.closeModal'} />
       </Button>

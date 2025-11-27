@@ -1,13 +1,10 @@
 import { clearLocalStorageItem, getLocalStorageItem } from '@/redux/helpers/storage-helpers';
-import {
-  getRiderStorageKey,
-
-
-
-} from '@/feature/storage/const';
+import { getRiderStorageKey } from '@/feature/storage/const';
 import { appSliceInitialStates } from '@/redux/slices/initial-states';
 import { RiderFields, RootState, StoredRiderData } from '@/redux/store/type';
 import { appFields } from '@/redux/store/consts';
+import { patchObject } from '@/helpers/helpers';
+import { cloneDeep } from 'es-toolkit';
 
 export const getStoredState = (): Partial<RootState> => {
   const result: Partial<RootState> = {};
@@ -17,7 +14,7 @@ export const getStoredState = (): Partial<RootState> => {
 
     if (!fieldData) return;
 
-    result[fieldName] = { ...appSliceInitialStates[fieldName], ...fieldData };
+    result[fieldName] = patchObject(cloneDeep(appSliceInitialStates[fieldName]), fieldData); // lost fieldData unique fields
   });
 
   const savedRiderId = result.appState?.currentRiderId;

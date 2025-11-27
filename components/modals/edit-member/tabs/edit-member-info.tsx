@@ -51,7 +51,7 @@ const EditMemberInfo: FC<EditMemberInfo> = ({
   const currentChainsData = chainsToDataListAdapter(currentChains);
 
   const { handlerDeleteMusician } = useMusicianService(riderState, currentMusician.id);
-  const { closeModal } = useCloseModal();
+  const { triggerCloseModal } = useCloseModal();
 
   //
 
@@ -147,7 +147,7 @@ const EditMemberInfo: FC<EditMemberInfo> = ({
         />
       </div>
 
-      <DialogFooterActions handlerDelete={handlerDeleteMusician} goBack={closeModal} />
+      <DialogFooterActions handlerDelete={handlerDeleteMusician} goBack={triggerCloseModal} />
     </div>
   );
 };

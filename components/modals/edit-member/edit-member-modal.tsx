@@ -6,8 +6,10 @@ import { useI18n } from '@/hooks/useI18n';
 import { getMusicianById } from '@/helpers/getters';
 import { ModalParams } from '@/components/modals/entity/type';
 import dynamic from 'next/dynamic';
-import { useCountRender } from '@/hooks/useCountRender';
+import { useCountRender } from '@/hooks/use-count-render';
 import { useAnimatedTabs } from '@/hooks/animated-tabs/use-animated-tabs';
+import { GroupMember } from '@/types/old_types';
+import { useCloseModal } from '@/components/modals/entity/use-close-modal';
 
 import EditMemberInfo from '@/components/modals/edit-member/tabs/edit-member-info';
 
@@ -44,7 +46,6 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
         <ChoiceMemberInstruments
           currentMusicianId={currentMusicianId}
           goBack={() => {
-            console.log('action!');
             setCurrentTabName('edit-member-info');
           }}
         />

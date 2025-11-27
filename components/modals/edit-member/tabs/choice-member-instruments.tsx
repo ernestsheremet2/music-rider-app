@@ -7,7 +7,7 @@ import { useMusicianService } from '@/hooks/data-hooks/use-musician-service';
 import { toggleElementInArray } from '@/helpers/helpers';
 import { ListSection } from '@/components/elements/list-section/list-section';
 import { useI18n } from '@/hooks/useI18n';
-import { useCountRender } from '@/hooks/useCountRender';
+import { useCountRender } from '@/hooks/use-count-render';
 import { DialogFooterActions } from '@/components/modals/entity/dialog-footer-actions';
 
 interface ChoiceMemberInstrumentsProps {

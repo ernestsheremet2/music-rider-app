@@ -17,7 +17,7 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
 
   const checkForUpdate = async () => {
     try {
-      console.log('Client: check for update');
+      // console.log('Client: check for update');
 
       await registration.update();
       dispatch(updateAppState({ lastUpdateCheck: new Date().toISOString() }));
@@ -72,12 +72,10 @@ const UpdateNotification: FC = (): JSX.Element => {
 
   useEffect(() => {
     if (navigator.serviceWorker.controller) {
-      // console.log('Adding controllerchange listener...');
       navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
     }
 
     return () => {
-      // console.log('Remove controllerchange listener...');
       navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
     };
   }, [showUpdateNotification]);

@@ -3,8 +3,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertTriangle, Home, RefreshCw } from 'lucide-react';
-import { useI18n } from '@/hooks/useI18n';
+import { AlertTriangle, Home, RefreshCw, RotateCcw } from 'lucide-react';
 import { Trans } from 'react-i18next';
 
 interface Props {
@@ -67,6 +66,11 @@ class ErrorBoundary extends Component<Props, State> {
     window.location.href = '/';
   };
 
+  handlerResetApp = () => {
+    localStorage.clear();
+    window.location.href = '/';
+  }
+
   render() {
     if (this.state.hasError) {
       // Custom fallback UI
@@ -77,7 +81,7 @@ class ErrorBoundary extends Component<Props, State> {
       // Default error UI
       return (
         <div className="min-h-screen flex items-center justify-center container">
-          <Card className="w-full">
+          <Card className="w-full my-4">
             <CardHeader className="text-center">
               <div className="mx-auto w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
                 <AlertTriangle className="w-6 h-6 text-destructive" />
@@ -95,9 +99,7 @@ class ErrorBoundary extends Component<Props, State> {
             <CardContent className="space-y-4">
               {this.state.error && ( // process.env.NODE_ENV === 'development' &&
                 <div className="bg-gray-100 p-3 rounded-md break-all">
-                  <p className="text-sm font-mono text-gray-700">
-                    {this.state.error.message}
-                  </p>
+                  <p className="text-sm font-mono text-gray-700">{this.state.error.message}</p>
 
                   {this.state.errorInfo?.componentStack && (
                     <details className="mt-2">
@@ -121,6 +123,11 @@ class ErrorBoundary extends Component<Props, State> {
                 <Button variant="outline" onClick={this.handleGoHome} className="w-full">
                   <Home className="w-4 h-4 mr-2" />
                   <Trans i18nKey={'errorBoundary.goToHome'} />
+                </Button>
+
+                <Button variant={'destructive'} onClick={this.handlerResetApp} className="w-full">
+                  <RotateCcw className="w-4 h-4 mr-2" />
+                  <Trans i18nKey={'errorBoundary.resetApp'} />
                 </Button>
               </div>
             </CardContent>

@@ -9,8 +9,11 @@ import { Card } from '@/components/ui/card';
 import { useI18n } from '@/hooks/useI18n';
 import { updateModalsSetting } from '@/redux/slices/appStateSlice';
 import { ModalNames } from '@/components/modals/entity/type';
+import { useCountRender } from '@/hooks/use-count-render';
 
 const GroupMember: FC = (): JSX.Element => {
+  useCountRender('GroupMember');
+
   const { t } = useI18n();
   const dispatch = useDispatch();
   const musiciansState = useSelector(getMusicians);
