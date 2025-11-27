@@ -94,7 +94,7 @@ class ErrorBoundary extends Component<Props, State> {
 
             <CardContent className="space-y-4">
               {this.state.error && ( // process.env.NODE_ENV === 'development' &&
-                <div className="bg-gray-100 p-3 rounded-md">
+                <div className="bg-gray-100 p-3 rounded-md break-all">
                   <p className="text-sm font-mono text-gray-700">
                     {this.state.error.message}
                   </p>
