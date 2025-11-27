@@ -4,8 +4,8 @@ import React, { ReactNode } from 'react';
 import ErrorBoundary from './error-boundary';
 import { Button } from '@/components/ui/button';
 import { AlertCircle, X } from 'lucide-react';
-import { useI18n } from '@/hooks/useI18n';
 import { useCloseModal } from '@/components/modals/entity/use-close-modal';
+import { Trans } from 'react-i18next';
 
 interface ModalErrorBoundaryProps {
   children: ReactNode;
@@ -16,7 +16,6 @@ const ModalErrorBoundary: React.FC<ModalErrorBoundaryProps> = ({
   children,
   modalTitle = 'Modal',
 }) => {
-  const { t } = useI18n();
   const { closeModal } = useCloseModal();
   const handleModalError = (error: Error) => {
     console.error(`Error in ${modalTitle}:`, error);
@@ -28,15 +27,17 @@ const ModalErrorBoundary: React.FC<ModalErrorBoundaryProps> = ({
         <AlertCircle className="w-6 h-6 text-red-600" />
       </div>
 
-      <h3 className="text-lg font-semibold mb-2">{t('common.error')} in {modalTitle}</h3>
+      <h3 className="text-lg font-semibold mb-2">
+        <Trans i18nKey={'common.error'} /> in {modalTitle}
+      </h3>
 
       <p className="text-gray-600 mb-4">
-        {t('errorBoundary.modalErrorDescription')}
+        <Trans i18nKey={'errorBoundary.modalErrorDescription'} />
       </p>
 
       <Button onClick={closeModal} variant="outline">
         <X className="w-4 h-4 mr-2" />
-        {t('errorBoundary.closeModal')}
+        <Trans i18nKey={'errorBoundary.closeModal'} />
       </Button>
     </div>
   );
