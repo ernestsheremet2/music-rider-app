@@ -18,6 +18,16 @@ export const ruTranslations: TranslationStructure = {
     comingSoon: 'Скоро-скоро...',
   },
 
+  // ERROR BOUNDARY
+  errorBoundary: {
+    somethingWentWrong: 'Что-то пошло не так',
+    tryAgain: 'Попробовать снова',
+    goToHome: 'На главную',
+    closeModal: 'Закрыть модальное окно',
+    errorDescription: 'Извините, но произошла неожиданная ошибка. Пожалуйста, попробуйте еще раз или вернитесь на главную страницу.',
+    modalErrorDescription: 'Произошла ошибка при загрузке этого модального окна. Пожалуйста, попробуйте еще раз.',
+  },
+
   // APP UPDATE
   update: {
     newVersionAvailable: 'Доступна новая версия приложения!',

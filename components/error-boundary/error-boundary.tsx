@@ -3,7 +3,9 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
+import { AlertTriangle, Home, RefreshCw } from 'lucide-react';
+import { useI18n } from '@/hooks/useI18n';
+import { Trans } from 'react-i18next';
 
 interface Props {
   children: ReactNode;
@@ -81,10 +83,12 @@ class ErrorBoundary extends Component<Props, State> {
                 <AlertTriangle className="w-6 h-6 text-destructive" />
               </div>
 
-              <CardTitle className="text-xl">Something went wrong</CardTitle>
+              <CardTitle className="text-xl">
+                <Trans i18nKey={'errorBoundary.somethingWentWrong'} />
+              </CardTitle>
 
               <CardDescription>
-                We&apos;re sorry, but something unexpected happened. Please try again or go back to the home page.
+                <Trans i18nKey={'errorBoundary.errorDescription'} />
               </CardDescription>
             </CardHeader>
 
@@ -111,12 +115,12 @@ class ErrorBoundary extends Component<Props, State> {
               <div className="flex flex-col gap-2">
                 <Button onClick={this.handleRetry} className="w-full">
                   <RefreshCw className="w-4 h-4 mr-2" />
-                  Try Again
+                  <Trans i18nKey={'errorBoundary.tryAgain'} />
                 </Button>
 
                 <Button variant="outline" onClick={this.handleGoHome} className="w-full">
                   <Home className="w-4 h-4 mr-2" />
-                  Go to Home
+                  <Trans i18nKey={'errorBoundary.goToHome'} />
                 </Button>
               </div>
             </CardContent>

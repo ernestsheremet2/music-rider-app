@@ -4,6 +4,7 @@ import React, { ReactNode } from 'react';
 import ErrorBoundary from './error-boundary';
 import { Button } from '@/components/ui/button';
 import { AlertCircle, X } from 'lucide-react';
+import { useI18n } from '@/hooks/useI18n';
 import { useCloseModal } from '@/components/modals/entity/use-close-modal';
 
 interface ModalErrorBoundaryProps {
@@ -15,6 +16,7 @@ const ModalErrorBoundary: React.FC<ModalErrorBoundaryProps> = ({
   children,
   modalTitle = 'Modal',
 }) => {
+  const { t } = useI18n();
   const { closeModal } = useCloseModal();
   const handleModalError = (error: Error) => {
     console.error(`Error in ${modalTitle}:`, error);
@@ -26,15 +28,15 @@ const ModalErrorBoundary: React.FC<ModalErrorBoundaryProps> = ({
         <AlertCircle className="w-6 h-6 text-red-600" />
       </div>
 
-      <h3 className="text-lg font-semibold mb-2">Error in {modalTitle}</h3>
+      <h3 className="text-lg font-semibold mb-2">{t('common.error')} in {modalTitle}</h3>
 
       <p className="text-gray-600 mb-4">
-        Something went wrong while loading this modal. Please try again.
+        {t('errorBoundary.modalErrorDescription')}
       </p>
 
       <Button onClick={closeModal} variant="outline">
         <X className="w-4 h-4 mr-2" />
-        Close Modal
+        {t('errorBoundary.closeModal')}
       </Button>
     </div>
   );

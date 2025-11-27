@@ -16,6 +16,16 @@ export const enTranslations = {
     comingSoon: 'Coming soon',
   },
 
+  // ERROR BOUNDARY
+  errorBoundary: {
+    somethingWentWrong: 'Something went wrong',
+    tryAgain: 'Try Again',
+    goToHome: 'Go to Home',
+    closeModal: 'Close Modal',
+    errorDescription: 'We are sorry, but something unexpected happened. Please try again or go back to the home page.',
+    modalErrorDescription: 'Something went wrong while loading this modal. Please try again.',
+  },
+
   // APP UPDATE
   update: {
     newVersionAvailable: 'New app version available!',
