@@ -127,7 +127,6 @@ export const enTranslations = {
   selectInstruments: 'Select instruments',
   customInstrumentName: 'Custom instrument name',
 
-
   // EDIT PARTICIPANT MODAL
   nameNick: 'Name / Nickname',
   phone: 'Phone',

@@ -188,21 +188,22 @@ export const riderInitialState: RiderChain[] = [
     isActive: false,
   },
   // TODO mixer in separate named state
-  // {
-  //   id: generateID(),
-  //   musicianIds: ['2'],
-  //   instrument: {
-  //     id: generateID(),
-  //     slugs: [slugs.instrument],
-  //     tags: [tags.mixer],
-  //     name: ['Mixer'],
-  //     picture: icons.mixer,
-  //     count: 1,
-  //   },
-  //   equipment: { ...getEqInBDById('mixer-console'), exceptedTag: tags.mixer },
-  //   extensions: [{ ...getEqInBDById('mixer-tablet'), exceptedTag: tags.mixer }],
-  //   isActive: true,
-  // },
+  // fix error with deleting sound man
+  {
+    id: generateID(),
+    musicianIds: ['2'],
+    instrument: {
+      id: generateID(),
+      slugs: [slugs.instrument],
+      tags: [tags.mixer],
+      name: ['Mixer'],
+      picture: icons.mixer,
+      count: 1,
+    },
+    equipment: { ...getEqInBDById('mixer-console'), exceptedTag: tags.mixer },
+    extensions: [{ ...getEqInBDById('mixer-tablet'), exceptedTag: tags.mixer }],
+    isActive: true,
+  },
 ];
 
 export const initialRiderChain: RiderChain = {

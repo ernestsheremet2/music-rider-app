@@ -90,7 +90,6 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({ children, title, description })
   return (
     <Drawer
       open={isOpen}
-      // open={isOpen}
       onOpenChange={handlerOpenChange}
       // snapPoints={snapPoints}
       // activeSnapPoint={snap}

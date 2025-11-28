@@ -14,7 +14,7 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, waitTime = 0, cla
 
   useEffect(() => {
     const resizeObserve = new ResizeObserver(entries => {
-      entries.forEach(async entry => {
+      entries.forEach(entry => {
         const [newWidth, newHeight] = [
           entry.target.getBoundingClientRect().width,
           entry.target.getBoundingClientRect().height,

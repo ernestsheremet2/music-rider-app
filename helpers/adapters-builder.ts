@@ -59,7 +59,7 @@ export const adaptersBuilder = ({
       return {
         id: m.id,
         title: `${i + 1} ${generateMonitorTitle(m)}`,
-        descr: generateMonitorDescription(m) ?? '', // getMusiciansByMonitorId(m.id),
+        descr: generateMonitorDescription(m), // getMusiciansByMonitorId(m.id),
         trumbUrl: m.equipment?.picture || icons.emptyPhoto,
         rightText: locale(m.equipment?.name),
       };

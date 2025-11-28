@@ -39,6 +39,7 @@ export const ListSection = ({
 
   //
 
+  // data is props - why don't changed state????
   useEffect(() => {
     if (!data) return;
 

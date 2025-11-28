@@ -98,20 +98,20 @@ const nextConfig: NextConfig = {
   },
   images: {
     unoptimized: true, // cuz output: 'export'
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'sheremetrecords.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'http',
-        hostname: 'sheremetrecords.com',
-        port: '',
-        pathname: '/**',
-      },
-    ],
+    // remotePatterns: [
+    //   {
+    //     protocol: 'https',
+    //     hostname: 'sheremetrecords.com',
+    //     port: '',
+    //     pathname: '/**',
+    //   },
+    //   {
+    //     protocol: 'http',
+    //     hostname: 'sheremetrecords.com',
+    //     port: '',
+    //     pathname: '/**',
+    //   },
+    // ],
   },
   async headers() {
     return [
