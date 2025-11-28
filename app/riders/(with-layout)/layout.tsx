@@ -5,11 +5,11 @@ import { Map, Mic, Music, Users, Volume2 } from 'lucide-react';
 import React, { FC, JSX, useEffect, useState } from 'react';
 import { getRiderPath } from '@/global/routes';
 import { useSelector } from 'react-redux';
-import { getCurrentRiderId } from '@/redux/selectors/appStateSelectors';
+import { getCurrentRiderId } from '@/redux/selectors/app-state-selectors';
 import { getRiderStorageKey } from '@/feature/storage/const';
 import { getLocalStorageItem } from '@/redux/helpers/storage-helpers';
 import { useRiderStoreInit } from '@/hooks/use-rider-store-init';
-import { getGroupInfoState } from '@/redux/selectors/groupInfoSelectors';
+import { getGroupInfoState } from '@/redux/selectors/group-info-selectors';
 import {StoredRiderData} from "@/redux/store/type";
 import { toast } from 'sonner';
 

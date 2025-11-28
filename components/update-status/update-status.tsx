@@ -1,14 +1,14 @@
 'use client';
 
 import React from 'react';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle, Clock, Download, RefreshCw, Trash2, Wifi, WifiOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSelector } from 'react-redux';
-import { getAppState } from '@/redux/selectors/appStateSelectors';
+import { getAppState } from '@/redux/selectors/app-state-selectors';
 import { getDynamicAppState, getIsOnline } from '@/redux/selectors/dynamic-app-state-selectors';
 
 interface UpdateStatusProps {

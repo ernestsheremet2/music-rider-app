@@ -2,14 +2,14 @@
 
 import React, { FC, JSX } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useGetRiderEnhState } from '@/redux/selectors/riderSelectors';
-import { entityRelationsBuilder } from '@/helpers/entity_relations';
+import { useGetRiderEnhState } from '@/redux/selectors/rider-selectors';
+import { entityRelationsBuilder } from '@/helpers/entity-relations';
 import { adaptersBuilder } from '@/helpers/adapters-builder';
 import { IdType, ListSectionItem } from '@/types/old_types';
 import { ListSection } from '@/components/elements/list-section/list-section';
 import { Card } from '@/components/ui/card';
-import { useI18n } from '@/hooks/useI18n';
-import { getAppSettings } from '@/redux/selectors/appStateSelectors';
+import { useI18n } from '@/hooks/use-i18n';
+import { getAppSettings } from '@/redux/selectors/app-state-selectors';
 import { updateModalsSetting } from '@/redux/slices/dynamic-app-state-slice';
 import { updateInstrumentsPageSetting } from '@/redux/slices/app-state-slice';
 import SwitchFields from '@/components/elements/form/switch-fields';

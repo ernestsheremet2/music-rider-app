@@ -1,5 +1,5 @@
 import { MonitorLine } from '@/types/old_types';
-import { generateID } from '@/helpers/BD_helpers';
+import { generateID } from '@/helpers/bd-helpers';
 
 export const monitorsInitial: MonitorLine[] = [
   {

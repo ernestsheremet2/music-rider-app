@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { ListSectionProps } from '@/types/old_types';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { Button } from '@/components/ui/button';
 import { Edit, PencilIcon, Plus } from 'lucide-react';
 import ListItem from '@/components/elements/list-section/list-item';

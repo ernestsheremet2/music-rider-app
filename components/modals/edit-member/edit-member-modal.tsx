@@ -2,7 +2,7 @@
 
 import React, { FC, JSX } from 'react';
 import ModalWrapper from '@/components/modals/entity/modal-wrapper';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { getMusicianById } from '@/helpers/getters';
 import { ModalParams } from '@/components/modals/entity/type';
 import dynamic from 'next/dynamic';

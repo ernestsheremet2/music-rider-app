@@ -1,7 +1,7 @@
-import { resetGroupInfoState, setGroupInfoState } from '@/redux/slices/groupInfoSlice';
-import { resetMusiciansState, setMusiciansState } from '@/redux/slices/musiciansSlice';
-import { resetMonitorsState, setMonitorsState } from '@/redux/slices/monitorsSlice';
-import { resetRiderState, setRiderState } from '@/redux/slices/riderSlice';
+import { resetGroupInfoState, setGroupInfoState } from '@/redux/slices/group-info-slice';
+import { resetMusiciansState, setMusiciansState } from '@/redux/slices/musicians-slice';
+import { resetMonitorsState, setMonitorsState } from '@/redux/slices/monitors-slice';
+import { resetRiderState, setRiderState } from '@/redux/slices/rider-slice';
 import { useDispatch } from 'react-redux';
 import { updateCurrentRiderId } from '@/redux/slices/app-state-slice';
 import {StoredRiderData} from "@/redux/store/type";

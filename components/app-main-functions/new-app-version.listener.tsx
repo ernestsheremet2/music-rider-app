@@ -1,7 +1,7 @@
 'use client';
 
 import React, { FC, JSX, useCallback, useEffect, useState } from 'react';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { toast } from 'sonner';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateAppState } from '@/redux/slices/app-state-slice';

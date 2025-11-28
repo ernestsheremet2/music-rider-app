@@ -2,9 +2,9 @@ import { RiderChain } from '@/types/old_types';
 import { icons } from '@/data/old-structure/icons';
 import { tags } from '@/data/old-structure/tags';
 import { slugs } from '@/data/old-structure/slugs';
-import { generateID } from '@/helpers/BD_helpers';
-import { getEqInBDById } from '@/data/old-structure/mainBD';
-import { monitorsInitial } from '@/data/old-structure/monitorsInitial';
+import { generateID } from '@/helpers/bd-helpers';
+import { getEqInBDById } from '@/data/old-structure/main-bd';
+import { monitorsInitial } from '@/data/old-structure/monitors-initial';
 
 // ------- КУБИК_РУБИК - ОБЬЕДЕНИТЕЛЬ ВСЕГО КОНЦЕНТРАТОР ------
 

@@ -12,7 +12,7 @@ import { enhanceRiderState } from '@/helpers/enhancers';
 import { locale } from '@/helpers/locale';
 import store from '@/redux/store/store';
 import { t } from 'i18next';
-import { eCount } from '@/helpers/BD_helpers';
+import { eCount } from '@/helpers/bd-helpers';
 
 export const entityRelationsBuilder = ({
   riderState,

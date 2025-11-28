@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { riderInitialState } from '@/data/riderInitialState';
+import { riderInitialState } from '@/data/rider-initial-state';
 import { slugs } from '@/data/old-structure/slugs';
 import {
   EquipmentItem,

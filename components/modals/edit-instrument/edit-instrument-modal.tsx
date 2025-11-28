@@ -1,10 +1,10 @@
 import React, { FC, JSX } from 'react';
 import { ModalParams } from '@/components/modals/entity/type';
 import ModalWrapper from '@/components/modals/entity/modal-wrapper';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { useAnimatedTabs } from '@/hooks/animated-tabs/use-animated-tabs';
 
-const EditInstrumentNodal: FC<ModalParams> = ({
+const EditInstrumentModal: FC<ModalParams> = ({
   entityId: currentInstrumentId,
   title,
 }): JSX.Element => {
@@ -38,4 +38,4 @@ const EditInstrumentNodal: FC<ModalParams> = ({
   return <ModalWrapper title={title || t('createNewInstrument')}>{animatedTabs}</ModalWrapper>;
 };
 
-export default EditInstrumentNodal;
+export default EditInstrumentModal;

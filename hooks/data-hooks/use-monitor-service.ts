@@ -1,9 +1,9 @@
 import { useDispatch } from 'react-redux';
 import { EnhancedRiderChain, IdType } from '@/types/old_types';
-import { entityRelationsBuilder } from '@/helpers/entity_relations';
-import { changeMonitors } from '@/redux/slices/riderSlice';
+import { entityRelationsBuilder } from '@/helpers/entity-relations';
+import { changeMonitors } from '@/redux/slices/rider-slice';
 import { removeDuplicates } from '@/helpers/helpers';
-import { deleteMonitorLine } from '@/redux/slices/monitorsSlice';
+import { deleteMonitorLine } from '@/redux/slices/monitors-slice';
 
 export const useMonitorService = (riderState: EnhancedRiderChain[], monitorId: IdType) => {
   const dispatch = useDispatch();

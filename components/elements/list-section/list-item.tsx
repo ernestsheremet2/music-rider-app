@@ -1,5 +1,5 @@
 import React, { FC, JSX } from 'react';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Avatar } from '@/components/ui/avatar';

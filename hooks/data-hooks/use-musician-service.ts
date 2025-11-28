@@ -1,9 +1,9 @@
 import { useDispatch } from 'react-redux';
 import { EnhancedRiderChain, IdType } from '@/types/old_types';
-import { entityRelationsBuilder } from '@/helpers/entity_relations';
-import { changeMusician } from '@/redux/slices/riderSlice';
+import { entityRelationsBuilder } from '@/helpers/entity-relations';
+import { changeMusician } from '@/redux/slices/rider-slice';
 import { removeDuplicates } from '@/helpers/helpers';
-import { deleteMusician } from '@/redux/slices/musiciansSlice';
+import { deleteMusician } from '@/redux/slices/musicians-slice';
 
 export const useMusicianService = (riderState: EnhancedRiderChain[], musicianId: IdType) => {
   const dispatch = useDispatch();

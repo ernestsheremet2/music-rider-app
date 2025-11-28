@@ -1,12 +1,12 @@
 import React, { FC, JSX, useEffect, useState } from 'react';
 import { adaptersBuilder } from '@/helpers/adapters-builder';
-import { useGetRiderEnhState } from '@/redux/selectors/riderSelectors';
+import { useGetRiderEnhState } from '@/redux/selectors/rider-selectors';
 import { ListSectionItem } from '@/types/old_types';
-import { entityRelationsBuilder } from '@/helpers/entity_relations';
+import { entityRelationsBuilder } from '@/helpers/entity-relations';
 import { useMusicianService } from '@/hooks/data-hooks/use-musician-service';
 import { toggleElementInArray } from '@/helpers/helpers';
 import { ListSection } from '@/components/elements/list-section/list-section';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { useCountRender } from '@/hooks/use-count-render';
 import { DialogFooterActions } from '@/components/modals/entity/dialog-footer-actions';
 

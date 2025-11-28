@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 
 interface GroupNameFieldProps {
   value?: string;

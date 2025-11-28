@@ -1,23 +1,23 @@
 import React, { ChangeEvent, FC, JSX } from 'react';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { useDispatch } from 'react-redux';
 import { GroupMember, MemberRole, Options } from '@/types/old_types';
 import { rolesData } from '@/data/roles';
 import { locale } from '@/helpers/locale';
-import { useGetRiderEnhState } from '@/redux/selectors/riderSelectors';
+import { useGetRiderEnhState } from '@/redux/selectors/rider-selectors';
 import { adaptersBuilder } from '@/helpers/adapters-builder';
-import { entityRelationsBuilder } from '@/helpers/entity_relations';
+import { entityRelationsBuilder } from '@/helpers/entity-relations';
 import {
   changeMemberEmail,
   changeMemberName,
   changeMemberPhone,
   changeMemberRoles,
-} from '@/redux/slices/musiciansSlice';
+} from '@/redux/slices/musicians-slice';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { PencilIcon } from 'lucide-react';
 import { ListSection } from '@/components/elements/list-section/list-section';
-import InputField from '@/components/elements/form/Input-field';
+import InputField from '@/components/elements/form/input-field';
 import CheckboxGroup from '@/components/elements/form/checkbox-group';
 import { DialogFooterActions } from '@/components/modals/entity/dialog-footer-actions';
 import { useMusicianService } from '@/hooks/data-hooks/use-musician-service';

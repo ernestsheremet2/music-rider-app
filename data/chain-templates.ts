@@ -1,9 +1,9 @@
 import { icons } from '@/data/old-structure/icons';
-import { getEqInBDById } from '@/data/old-structure/mainBD';
+import { getEqInBDById } from '@/data/old-structure/main-bd';
 import { slugs } from '@/data/old-structure/slugs';
 import { tags } from '@/data/old-structure/tags';
 import { RiderChain } from '@/types/old_types';
-import { generateID } from '@/helpers/BD_helpers';
+import { generateID } from '@/helpers/bd-helpers';
 
 export const chainTemplates: RiderChain[] = [
   {

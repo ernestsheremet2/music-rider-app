@@ -10,7 +10,7 @@ import {
   RiderChain,
 } from '@/types/old_types';
 import { enhanceRiderState } from '@/helpers/enhancers';
-import { entityRelationsBuilder } from '@/helpers/entity_relations';
+import { entityRelationsBuilder } from '@/helpers/entity-relations';
 import { getRoleBySlugs } from '@/helpers/getters';
 import { locale } from '@/helpers/locale';
 import store from '@/redux/store/store';

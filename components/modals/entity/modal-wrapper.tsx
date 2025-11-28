@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/drawer';
 import { cn } from '@/lib/utils';
 import { useEffectNotFirstRender } from '@/hooks/use-effect-not-first-render';
-import { ModalErrorBoundary } from '@/components/error-boundary';
+import { ErrorBoundary } from '@/components/error-boundary';
 import { getTriggerCloseModal } from '@/redux/selectors/dynamic-app-state-selectors';
 
 type ModalWrapper = ComponentWithChildren & {

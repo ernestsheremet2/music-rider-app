@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { monitorsInitial } from '@/data/old-structure/monitorsInitial';
+import { monitorsInitial } from '@/data/old-structure/monitors-initial';
 import { IdType, MonitorLine } from '@/types/old_types';
 
 const monitorsSlice = createSlice({

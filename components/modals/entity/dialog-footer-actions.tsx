@@ -1,5 +1,5 @@
 import React, { type FC, useState } from 'react';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { DialogFooter } from '@/components/ui/dialog';

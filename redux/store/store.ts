@@ -1,10 +1,10 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import appStateSlice from '@/redux/slices/app-state-slice';
-import groupInfoSlice from '@/redux/slices/groupInfoSlice';
-import monitorsSlice from '@/redux/slices/monitorsSlice';
-import musiciansSlice from '@/redux/slices/musiciansSlice';
-import riderSlice from '@/redux/slices/riderSlice';
-import userSlice from '@/redux/slices/userSlice';
+import groupInfoSlice from '@/redux/slices/group-info-slice';
+import monitorsSlice from '@/redux/slices/monitors-slice';
+import musiciansSlice from '@/redux/slices/musicians-slice';
+import riderSlice from '@/redux/slices/rider-slice';
+import userSlice from '@/redux/slices/user-slice';
 import { getStoredState } from '@/feature/storage/get-stored-state';
 import { API } from '../api/api';
 import dynamicAppStateSlice from '@/redux/slices/dynamic-app-state-slice';

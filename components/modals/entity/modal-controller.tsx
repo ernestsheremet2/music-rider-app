@@ -10,8 +10,8 @@ const EditMemberModal = dynamic(() => import('@/components/modals/edit-member/ed
   ssr: false,
 });
 
-const EditInstrumentNodal = dynamic(
-  () => import('@/components/modals/edit-instrument/edit-instrument-nodal'),
+const EditInstrumentModal = dynamic(
+  () => import('@/components/modals/edit-instrument/edit-instrument-modal'),
   {
     ssr: false,
   },
@@ -22,7 +22,7 @@ const ModalController: FC = (): JSX.Element => {
 
   const modalNameComponentMap: Record<ModalNames, (props?: ModalParams) => JSX.Element> = {
     [ModalNames.EditMember]: props => <EditMemberModal {...{ ...props }} />,
-    [ModalNames.EditInstrument]: props => <EditInstrumentNodal {...{ ...props }} />,
+    [ModalNames.EditInstrument]: props => <EditInstrumentModal {...{ ...props }} />,
   };
 
   //
