@@ -109,16 +109,15 @@ export const adaptersBuilder = ({
     return [
       { channel: 'CH', label: 'INSTRUMENT', micType: 'MIC TYPE', stand: 'STANDS' },
       ...actualRiderState
-        .map(chain => {
+        .flatMap(chain => {
           if (!chain.instrument || chain.instrument.tags?.includes(tags.mixer) || !chain.isActive)
-            return;
+            return [];
 
           return !!chain.nested?.length
-            ? chain.nested.map((n: EnhancedRiderChain) => getInputListItemsData(n)).flat()
+            ? chain.nested.flatMap((n: EnhancedRiderChain) => getInputListItemsData(n))
             : getInputListItemsData(chain);
         })
-        .flat(),
-    ].filter(Boolean);
+    ]
   };
 
   // PRIVATE
