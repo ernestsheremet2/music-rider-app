@@ -43,9 +43,7 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
       component: () => (
         <ChoiceMemberInstruments
           currentMusicianId={currentMusicianId}
-          goBack={() => {
-            setCurrentTabName('edit-member-info');
-          }}
+          goBack={() => setCurrentTabName('edit-member-info')}
         />
       ),
     },

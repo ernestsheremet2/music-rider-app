@@ -127,7 +127,7 @@ export const ruTranslations: TranslationStructure = {
   active: 'Активный',
   selectEquipment: 'Выбор оборудования',
   selectInstruments: 'Выберите инструменты',
-  customInstrumentName: 'Свой имя инструмента',
+  customInstrumentName: 'Своё имя инструмента',
 
   // EDIT PARTICIPANT MODAL
   nameNick: 'Имя / Ник',

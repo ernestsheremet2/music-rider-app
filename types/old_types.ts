@@ -26,7 +26,7 @@ export interface EquipmentSetup {
   };
   count?: number; // undefined = 1 - temporary
   acceptSimilar?: boolean;
-  exceptedTag?: string;
+  exceptedTag?: TagsKey;
   exceptedCountItems?: number;
 }
 

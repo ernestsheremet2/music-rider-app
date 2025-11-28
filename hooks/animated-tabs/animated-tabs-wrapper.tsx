@@ -3,6 +3,7 @@ import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { cn } from '@/lib/utils';
 import { isNil } from 'es-toolkit';
 import { useCountRender } from '@/hooks/use-count-render';
+import { useEffectNotFirstRender } from '@/hooks/use-effect-not-first-render';
 
 export interface AnimatedTabItem<T extends string = string> {
   name: T;
@@ -23,9 +24,11 @@ const AnimatedTabsWrapper = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.E
   const [isTransition, setIsTransition] = useState(false);
   const [isLeftDirection, setLeftDirection] = useState(true);
 
+  index = tabs.findIndex(t => t.name === currentTabName);
+
   //
 
-  useEffect(() => {
+  useEffectNotFirstRender(() => {
     const newIndex = tabs.findIndex(t => t.name === currentTabName);
     if (newIndex === index || newIndex === -1) return;
 
@@ -43,10 +46,6 @@ const AnimatedTabsWrapper = ({ currentTabName, tabs }: AnimatedTabsProps): JSX.E
       clearTimeout(timer);
     };
   }, [currentTabName]);
-
-  useEffect(() => {
-    index = 0;
-  }, []);
 
   return (
     <FlexSizeWrapper waitTime={300} className={'relative'}>

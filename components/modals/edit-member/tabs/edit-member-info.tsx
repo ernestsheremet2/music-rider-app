@@ -55,29 +55,29 @@ const EditMemberInfo: FC<EditMemberInfo> = ({
 
   //
 
-  const handlerChangeName = (e: ChangeEvent<HTMLInputElement>) => {
+  const handlerChangeName = (newName: string) => {
     dispatch(
       changeMemberName({
         id: currentMusician.id,
-        newName: e.target.value,
+        newName,
       }),
     );
   };
 
-  const handlerChangePhone = (e: ChangeEvent<HTMLInputElement>) => {
+  const handlerChangePhone = (phone: string) => {
     dispatch(
       changeMemberPhone({
         memberId: currentMusician.id,
-        phone: e.target.value,
+        phone,
       }),
     );
   };
 
-  const handlerChangeEmail = (e: ChangeEvent<HTMLInputElement>) => {
+  const handlerChangeEmail = (email: string) => {
     dispatch(
       changeMemberEmail({
         memberId: currentMusician.id,
-        email: e.target.value,
+        email,
       }),
     );
   };
@@ -99,6 +99,7 @@ const EditMemberInfo: FC<EditMemberInfo> = ({
             <AvatarImage src={currentMusician.avatarUrl} alt="Member avatar" />
             <AvatarFallback>{currentMusician.fullName?.charAt(0) || 'M'}</AvatarFallback>
           </Avatar>
+
           <Button
             size="icon"
             className="absolute bottom-2 right-2 rounded-full bg-blue-500 hover:bg-blue-600"
