@@ -117,14 +117,10 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({ children, title, description })
 const ModalWrapper: FC<ModalWrapper> = ({ children, ...props }): JSX.Element => {
   const isMobile = useIsMobile();
 
-  const innerComponent = (
-    <ModalErrorBoundary modalTitle={props.title}>{children}</ModalErrorBoundary>
-  );
-
   return isMobile ? (
-    <MobileDrawerWrapper {...{ ...props }}>{innerComponent}</MobileDrawerWrapper>
+    <MobileDrawerWrapper {...{ ...props }}>{children}</MobileDrawerWrapper>
   ) : (
-    <DesktopDialogWrapper {...{ ...props }}>{innerComponent}</DesktopDialogWrapper>
+    <DesktopDialogWrapper {...{ ...props }}>{children}</DesktopDialogWrapper>
   );
 };
 
