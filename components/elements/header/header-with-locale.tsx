@@ -2,10 +2,10 @@
 
 import React from 'react';
 import { LanguageSelector } from '@/components/elements/language-selector/language-selector';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { useSelector } from 'react-redux';
-import { getCurrentPageProps } from '@/redux/selectors/appStateSelectors';
 import { TypographyH4, TypographySmall } from '@/components/ui/typography';
+import {getCurrentPageProps} from "@/redux/selectors/dynamic-app-state-selectors";
 
 interface HeaderProps {
   showLanguageSelector?: boolean;

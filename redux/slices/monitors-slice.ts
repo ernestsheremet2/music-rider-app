@@ -1,5 +1,5 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { monitorsInitial } from '@/data/old-structure/monitorsInitial';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { monitorsInitial } from '@/data/old-structure/monitors-initial';
 import { IdType, MonitorLine } from '@/types/old_types';
 
 const monitorsSlice = createSlice({
@@ -8,12 +8,10 @@ const monitorsSlice = createSlice({
   reducers: {
     setMonitorNameById(
       state,
-      action: {
-        payload: {
-          id: IdType;
-          customName: string;
-        };
-      },
+      action: PayloadAction<{
+        id: IdType;
+        customName: string;
+      }>,
     ) {
       const { id, customName } = action.payload;
 
@@ -21,12 +19,10 @@ const monitorsSlice = createSlice({
     },
     setMonitorEquipment(
       state,
-      action: {
-        payload: {
-          monitorId: IdType;
-          equipmentId: IdType;
-        };
-      },
+      action: PayloadAction<{
+        monitorId: IdType;
+        equipmentId: IdType;
+      }>,
     ) {
       const { monitorId, equipmentId } = action.payload;
 
@@ -34,11 +30,9 @@ const monitorsSlice = createSlice({
     },
     addMonitorLine(
       state,
-      action: {
-        payload: {
-          id: IdType;
-        };
-      },
+      action: PayloadAction<{
+        id: IdType;
+      }>,
     ) {
       const { id } = action.payload;
 
@@ -46,17 +40,15 @@ const monitorsSlice = createSlice({
     },
     deleteMonitorLine(
       state,
-      action: {
-        payload: {
-          id: IdType;
-        };
-      },
+      action: PayloadAction<{
+        id: IdType;
+      }>,
     ) {
       const { id } = action.payload;
 
       return state.filter(m => m.id !== id);
     },
-    setMonitorsState: (state, action: { payload: MonitorLine[] }) => {
+    setMonitorsState: (state, action: PayloadAction<MonitorLine[]>) => {
       return action.payload;
     },
     resetMonitorsState: () => monitorsInitial,

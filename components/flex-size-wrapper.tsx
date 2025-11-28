@@ -2,13 +2,15 @@ import { FC, JSX, useEffect, useRef, useState } from 'react';
 
 interface FlexSizeWrapperProps {
   children: JSX.Element | JSX.Element[];
+  waitTime?: number;
   className?: string;
 }
 
-const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
+const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, waitTime = 0, className }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<number | undefined>(undefined);
   const [height, setHeight] = useState<number | undefined>(undefined);
+  const [windowResized, setWindowResized] = useState(0);
 
   useEffect(() => {
     const resizeObserve = new ResizeObserver(entries => {
@@ -18,28 +20,36 @@ const FlexSizeWrapper: FC<FlexSizeWrapperProps> = ({ children, className }) => {
           entry.target.getBoundingClientRect().height,
         ];
 
-        if (newWidth) {
-          setWidth(newWidth);
-        }
-
-        if (newHeight) {
-          setHeight(newHeight);
-        }
+        if (newWidth) setWidth(newWidth);
+        if (newHeight) setHeight(newHeight);
       });
     });
 
-    if (ref.current) {
-      resizeObserve.observe(ref.current);
-    }
+    setTimeout(() => {
+      if (ref.current) {
+        resizeObserve.observe(ref.current);
+      }
+    }, waitTime);
 
     return () => (ref.current ? resizeObserve.unobserve(ref.current) : undefined);
+  }, [windowResized]);
+
+  useEffect(() => {
+    const triggerWindowResized = () => {
+      setWindowResized(prev => prev + 1);
+
+      setWidth(undefined);
+      setHeight(undefined);
+    };
+
+    window.addEventListener('resize', triggerWindowResized);
+    return () => window.removeEventListener('resize', triggerWindowResized);
   }, []);
 
   return (
     <div
+      className={'transition-all duration-300 ease overflow-hidden'}
       style={{
-        transition: '0.3s ease all',
-        overflow: 'hidden',
         height: height || undefined,
         width: width || undefined,
       }}

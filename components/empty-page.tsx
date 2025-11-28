@@ -2,9 +2,10 @@
 
 import { TypographyH1 } from '@/components/ui/typography';
 import React, { FC, JSX } from 'react';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { useSelector } from 'react-redux';
-import { getCurrentPageProps } from '@/redux/selectors/appStateSelectors';
+
+import {getCurrentPageProps} from "@/redux/selectors/dynamic-app-state-selectors";
 
 interface EmptyPageProp {
   children?: JSX.Element;

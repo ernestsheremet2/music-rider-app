@@ -121,7 +121,7 @@ export function TypographyLead({ children, className }: TypographyProps) {
 
 export function TypographyLarge({ children, className }: TypographyProps) {
   return (
-    <div className={cn("text-lg font-semibold", className)}>
+    <div className={cn("text-lg font-semibold leading-none", className)}>
       {children}
     </div>
   );

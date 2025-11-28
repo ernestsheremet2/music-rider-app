@@ -6,6 +6,7 @@ import { HeaderWithLocale } from '@/components/elements/header/header-with-local
 import Providers from '@/components/providers/providers';
 import AppMainFunctions from '@/components/app-main-functions/app-main-functions';
 import { Toaster } from '@/components/ui/sonner';
+import ModalController from '@/components/modals/entity/modal-controller';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -37,17 +38,21 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-muted `}
         style={{ flex: 1 }}
       >
         <Providers>
           <AppMainFunctions />
           {/*header - 69px temporary */}
-          <div className="h-screen w-screen bg-muted flex flex-col overflow-hidden overflow-y-scroll pt-[69px]">
+          <main
+            className="h-screen w-screen flex flex-col overflow-hidden overflow-y-scroll pt-[69px]"
+            id={'main-content'}
+          >
             {/*<Header />*/}
             <HeaderWithLocale />
             {children}
-          </div>
+          </main>
+          <ModalController />
         </Providers>
         <Toaster position={'top-center'} richColors />
       </body>

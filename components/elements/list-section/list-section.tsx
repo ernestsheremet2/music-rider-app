@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ListSectionProps } from '@/types/old_types';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { Button } from '@/components/ui/button';
-import { Edit, Plus } from 'lucide-react';
+import { Edit, PencilIcon, Plus } from 'lucide-react';
 import ListItem from '@/components/elements/list-section/list-item';
 
 // Map action types to Lucide icons
@@ -22,6 +22,7 @@ export const ListSection = ({
   selectedIndexes = [],
 }: ListSectionProps) => {
   const { t } = useI18n();
+  // data is readonly - why usestate here
   const [listData, setListData] = useState(data || []);
 
   const handleDelete = (index: number) => {
@@ -35,6 +36,15 @@ export const ListSection = ({
   };
 
   const ActionIcon = actionIconMap[actionType];
+
+  //
+
+  // data is props - why don't changed state????
+  useEffect(() => {
+    if (!data) return;
+
+    setListData(data);
+  }, [data]);
 
   return (
     <>
@@ -50,7 +60,7 @@ export const ListSection = ({
             onClick={handlerPressAction}
             className="text-muted-foreground hover:text-foreground"
           >
-            <ActionIcon className="w-5 h-5" />
+            <PencilIcon className="w-5 h-5" />
           </Button>
         )}
       </div>
@@ -63,7 +73,7 @@ export const ListSection = ({
               key={item.id || index}
               item={item}
               isSelected={selectedIndexes.includes(index)}
-              onPress={() => handlerPressItem && handlerPressItem(index)}
+              onPress={() => handlerPressItem?.(index)}
               onDelete={() => handleDelete(index)}
               onMore={() => handleMore(index)}
             />

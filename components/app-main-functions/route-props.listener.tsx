@@ -6,7 +6,7 @@ import { PathProps, PathPropsWithChildren } from '@/types/route-types';
 import { AppPaths } from '@/global/routes';
 import { omit } from 'es-toolkit';
 import { useDispatch } from 'react-redux';
-import { updatePageProps } from '@/redux/slices/appStateSlice';
+import { updatePageProps } from '@/redux/slices/dynamic-app-state-slice';
 
 const RoutePropsListener: FC = (): JSX.Element => {
   const pathname = usePathname();

@@ -4,7 +4,7 @@ import React, { FC, JSX } from 'react';
 import { useSelector } from 'react-redux';
 import { useEffectNotFirstRender } from '@/hooks/use-effect-not-first-render';
 import { getLocalStorageItem, updateLocalStorageItem } from '@/redux/helpers/storage-helpers';
-import { getCurrentRiderId } from '@/redux/selectors/appStateSelectors';
+import { getCurrentRiderId } from '@/redux/selectors/app-state-selectors';
 import {
   getRiderStorageKey,
   LocalStorageKeys,

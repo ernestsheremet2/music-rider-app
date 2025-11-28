@@ -1,30 +1,34 @@
 import { AppPaths } from '@/global/routes';
 import { PathProps } from '@/types/route-types';
+import { ModalNames, ModalParams } from '@/components/modals/entity/type';
+
+type Modals = {
+  currentModalName?: ModalNames;
+  params?: ModalParams;
+  triggerClose: number;
+};
 
 export const appSliceInitialStates = {
   appState: {
+    lastUpdateCheck: null as string | null, // Date
+    currentRiderId: undefined as string | undefined,
+    // currentGroupId: undefined as string | undefined,
+    //---------------
+    setting: {
+      pageInstrument: {
+        hideNotActive: false as boolean,
+        hideWithoutMusicians: false as boolean,
+      },
+
+    },
+  },
+  dynamicAppState: {
     currentPageProps: {
       ...AppPaths.main,
     } as PathProps,
-    // currentGroupId: undefined as string | undefined,
-    currentRiderId: undefined as string | undefined,
-
     isOnline: true as boolean,
-    lastUpdateCheck: null as string | null, // Date
-    //---------------
-    setting: {
-      screens: {
-        // [InfoRoutes.INSTRUMENTS]: {
-        //   hideNotActive: true as boolean,
-        //   hideWithoutMusicians: false as boolean,
-        // },
-      },
-      modals: {
-        openedModalName: '',
-        // [InstrumentChainTabsRoutes.EDIT_INSTR_CHAIN]: {
-        //   isOptimizedView: false,
-        // },
-      },
-    },
-  },
+    modals: {
+      triggerClose: 0,
+    } as Modals | undefined, // move to separate controller
+  }
 } as const;

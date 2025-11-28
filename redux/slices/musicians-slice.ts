@@ -1,25 +1,23 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { emptyMusician, musiciansInitial } from '@/data/old-structure/musiciansInitial';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { emptyMusician, musiciansInitial } from '@/data/old-structure/musicians-initial';
 import { GroupMember, IdType, MemberRole, MonitorLine } from '@/types/old_types';
 
 const musiciansSlice = createSlice({
   name: 'musicians',
   initialState: musiciansInitial,
   reducers: {
-    addMusician(state, action: { payload: IdType }) {
+    addMusician(state, action: PayloadAction<IdType>) {
       return [...state, { ...emptyMusician, id: action.payload }];
     },
-    deleteMusician(state, action: { payload: IdType }) {
+    deleteMusician(state, action: PayloadAction<IdType>) {
       return state.filter(m => m.id !== action.payload);
     },
     changeMemberName(
       state,
-      action: {
-        payload: {
-          id: IdType;
-          newName: string;
-        };
-      },
+      action: PayloadAction<{
+        id: IdType;
+        newName: string;
+      }>,
     ) {
       const { id, newName } = action.payload;
 
@@ -27,12 +25,10 @@ const musiciansSlice = createSlice({
     },
     changeMemberPhone(
       state,
-      action: {
-        payload: {
-          memberId: IdType;
-          phone: string;
-        };
-      },
+      action: PayloadAction<{
+        memberId: IdType;
+        phone: string;
+      }>,
     ) {
       const { memberId, phone } = action.payload;
 
@@ -40,12 +36,10 @@ const musiciansSlice = createSlice({
     },
     changeMemberEmail(
       state,
-      action: {
-        payload: {
-          memberId: IdType;
-          email: string;
-        };
-      },
+      action: PayloadAction<{
+        memberId: IdType;
+        email: string;
+      }>,
     ) {
       const { memberId, email } = action.payload;
 
@@ -53,18 +47,16 @@ const musiciansSlice = createSlice({
     },
     changeMemberRoles(
       state,
-      action: {
-        payload: {
-          memberId: IdType;
-          roleSlugs: MemberRole[];
-        };
-      },
+      action: PayloadAction<{
+        memberId: IdType;
+        roleSlugs: MemberRole[];
+      }>,
     ) {
       const { memberId, roleSlugs } = action.payload;
 
       return state.map(m => (m.id === memberId ? { ...m, roleSlugs } : m));
     },
-    setMusiciansState: (state, action: { payload: GroupMember[] }) => {
+    setMusiciansState: (state, action: PayloadAction<GroupMember[]>) => {
       return action.payload;
     },
     resetMusiciansState: () => musiciansInitial,

@@ -10,7 +10,7 @@ import {
   RiderChain,
 } from '@/types/old_types';
 import { enhanceRiderState } from '@/helpers/enhancers';
-import { entityRelationsBuilder } from '@/helpers/entity_relations';
+import { entityRelationsBuilder } from '@/helpers/entity-relations';
 import { getRoleBySlugs } from '@/helpers/getters';
 import { locale } from '@/helpers/locale';
 import store from '@/redux/store/store';
@@ -89,7 +89,7 @@ export const adaptersBuilder = ({
   const chainsToDataListAdapter = (chains = actualRiderState): ListSectionItem[] => {
     return chains
       .map(chain => {
-        if (!chain.instrument || chain.instrument.tags.includes(tags.mixer)) return [];
+        if (!chain.instrument || chain.instrument.tags?.includes(tags.mixer)) return [];
 
         return {
           id: chain.id,
@@ -109,16 +109,15 @@ export const adaptersBuilder = ({
     return [
       { channel: 'CH', label: 'INSTRUMENT', micType: 'MIC TYPE', stand: 'STANDS' },
       ...actualRiderState
-        .map(chain => {
-          if (!chain.instrument || chain.instrument.tags.includes(tags.mixer) || !chain.isActive)
-            return;
+        .flatMap(chain => {
+          if (!chain.instrument || chain.instrument.tags?.includes(tags.mixer) || !chain.isActive)
+            return [];
 
           return !!chain.nested?.length
-            ? chain.nested.map((n: EnhancedRiderChain) => getInputListItemsData(n)).flat()
+            ? chain.nested.flatMap((n: EnhancedRiderChain) => getInputListItemsData(n))
             : getInputListItemsData(chain);
         })
-        .flat(),
-    ].filter(Boolean);
+    ]
   };
 
   // PRIVATE

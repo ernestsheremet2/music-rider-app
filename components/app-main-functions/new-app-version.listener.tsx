@@ -1,11 +1,12 @@
 'use client';
 
 import React, { FC, JSX, useCallback, useEffect, useState } from 'react';
-import { useI18n } from '@/hooks/useI18n';
+import { useI18n } from '@/hooks/use-i18n';
 import { toast } from 'sonner';
 import { useDispatch, useSelector } from 'react-redux';
-import { getIsOnline } from '@/redux/selectors/appStateSelectors';
-import { updateAppState } from '@/redux/slices/appStateSlice';
+import { updateAppState } from '@/redux/slices/app-state-slice';
+import { getIsOnline } from '@/redux/selectors/dynamic-app-state-selectors';
+import { updateDynamicAppState } from '@/redux/slices/dynamic-app-state-slice';
 
 interface NewUpdateListenerProps {
   registration: ServiceWorkerRegistration;
@@ -17,7 +18,7 @@ const UpdateChecker: FC<NewUpdateListenerProps> = ({ registration }): JSX.Elemen
 
   const checkForUpdate = async () => {
     try {
-      console.log('Client: check for update');
+      // console.log('Client: check for update');
 
       await registration.update();
       dispatch(updateAppState({ lastUpdateCheck: new Date().toISOString() }));
@@ -72,12 +73,10 @@ const UpdateNotification: FC = (): JSX.Element => {
 
   useEffect(() => {
     if (navigator.serviceWorker.controller) {
-      // console.log('Adding controllerchange listener...');
       navigator.serviceWorker.addEventListener('controllerchange', showUpdateNotification);
     }
 
     return () => {
-      // console.log('Remove controllerchange listener...');
       navigator.serviceWorker.removeEventListener('controllerchange', showUpdateNotification);
     };
   }, [showUpdateNotification]);
@@ -92,8 +91,8 @@ const NewAppVersionListener: FC = (): JSX.Element => {
   const isOnline = useSelector(getIsOnline);
   const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
 
-  const setOnline = () => dispatch(updateAppState({ isOnline: true }));
-  const setOffline = () => dispatch(updateAppState({ isOnline: false }));
+  const setOnline = () => dispatch(updateDynamicAppState({ isOnline: true }));
+  const setOffline = () => dispatch(updateDynamicAppState({ isOnline: false }));
 
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;

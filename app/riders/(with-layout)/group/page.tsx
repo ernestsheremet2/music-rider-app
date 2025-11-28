@@ -1,13 +1,12 @@
 'use client';
 
 import React, { FC, JSX, useState } from 'react';
-import { useI18n } from '@/hooks/useI18n';
 import GroupLogo from '@/app/riders/(with-layout)/group/componants/group-logo';
 import GroupNameFiled from '@/app/riders/(with-layout)/group/componants/group-name-filed';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { useDispatch, useSelector } from 'react-redux';
-import { getGroupInfoState } from '@/redux/selectors/groupInfoSelectors';
-import { changeGroupName } from '@/redux/slices/groupInfoSlice';
+import { getGroupInfoState } from '@/redux/selectors/group-info-selectors';
+import { changeGroupName } from '@/redux/slices/group-info-slice';
 import GroupMember from '@/app/riders/(with-layout)/group/componants/group-member';
 import { Card } from '@/components/ui/card';
 

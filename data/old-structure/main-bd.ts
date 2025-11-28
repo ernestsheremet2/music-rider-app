@@ -6,7 +6,7 @@ import {
 } from '@/types/old_types';
 import { slugs } from '@/data/old-structure/slugs';
 import { tags } from '@/data/old-structure/tags';
-import { generateID } from '@/helpers/BD_helpers';
+import { generateID } from '@/helpers/bd-helpers';
 import { icons } from '@/data/old-structure/icons';
 
 export const bassAmpCategory = {
