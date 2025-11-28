@@ -1,4 +1,4 @@
-import { updateModalsSetting } from '@/redux/slices/appStateSlice';
+import { updateModalsSetting } from '@/redux/slices/dynamic-app-state-slice';
 import { useDispatch } from 'react-redux';
 
 export const useCloseModal = () => {

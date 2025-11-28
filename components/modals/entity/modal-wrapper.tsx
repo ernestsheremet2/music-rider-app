@@ -7,7 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { updateModalsSetting } from '@/redux/slices/appStateSlice';
+import { updateModalsSetting } from '@/redux/slices/dynamic-app-state-slice';
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsMobile } from '@/hooks/use-mobile';
 import {
@@ -19,7 +19,8 @@ import {
 } from '@/components/ui/drawer';
 import { cn } from '@/lib/utils';
 import { useEffectNotFirstRender } from '@/hooks/use-effect-not-first-render';
-import { getTriggerCloseModal } from '@/redux/selectors/appStateSelectors';
+import { ModalErrorBoundary } from '@/components/error-boundary';
+import { getTriggerCloseModal } from '@/redux/selectors/dynamic-app-state-selectors';
 
 type ModalWrapper = ComponentWithChildren & {
   title: string;
@@ -116,10 +117,14 @@ const MobileDrawerWrapper: FC<ModalWrapper> = ({ children, title, description })
 const ModalWrapper: FC<ModalWrapper> = ({ children, ...props }): JSX.Element => {
   const isMobile = useIsMobile();
 
+  const innerComponent = (
+    <ModalErrorBoundary modalTitle={props.title}>{children}</ModalErrorBoundary>
+  );
+
   return isMobile ? (
-    <MobileDrawerWrapper {...{ ...props }}>{children}</MobileDrawerWrapper>
+    <MobileDrawerWrapper {...{ ...props }}>{innerComponent}</MobileDrawerWrapper>
   ) : (
-    <DesktopDialogWrapper {...{ ...props }}>{children}</DesktopDialogWrapper>
+    <DesktopDialogWrapper {...{ ...props }}>{innerComponent}</DesktopDialogWrapper>
   );
 };
 

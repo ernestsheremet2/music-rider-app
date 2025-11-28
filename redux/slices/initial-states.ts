@@ -10,23 +10,25 @@ type Modals = {
 
 export const appSliceInitialStates = {
   appState: {
-    currentPageProps: {
-      ...AppPaths.main,
-    } as PathProps,
-    // currentGroupId: undefined as string | undefined,
-    currentRiderId: undefined as string | undefined,
-
-    isOnline: true as boolean,
     lastUpdateCheck: null as string | null, // Date
+    currentRiderId: undefined as string | undefined,
+    // currentGroupId: undefined as string | undefined,
     //---------------
     setting: {
       pageInstrument: {
         hideNotActive: false as boolean,
         hideWithoutMusicians: false as boolean,
       },
-      modals: {
-        triggerClose: 0,
-      } as Modals | undefined, // move to separate controller
+
     },
   },
+  dynamicAppState: {
+    currentPageProps: {
+      ...AppPaths.main,
+    } as PathProps,
+    isOnline: true as boolean,
+    modals: {
+      triggerClose: 0,
+    } as Modals | undefined, // move to separate controller
+  }
 } as const;

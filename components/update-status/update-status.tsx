@@ -8,7 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { CheckCircle, Clock, Download, RefreshCw, Trash2, Wifi, WifiOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSelector } from 'react-redux';
-import { getAppState, getIsOnline } from '@/redux/selectors/appStateSelectors';
+import { getAppState } from '@/redux/selectors/appStateSelectors';
+import { getDynamicAppState, getIsOnline } from '@/redux/selectors/dynamic-app-state-selectors';
 
 interface UpdateStatusProps {
   className?: string;
@@ -17,7 +18,8 @@ interface UpdateStatusProps {
 // TODO rework with redux state
 export const UpdateStatus: React.FC<UpdateStatusProps> = ({ className, showClearCache = true }) => {
   const { t } = useI18n();
-  const { isOnline, lastUpdateCheck } = useSelector(getAppState);
+  const { lastUpdateCheck } = useSelector(getAppState);
+  const { isOnline } = useSelector(getDynamicAppState);
 
   const formatLastCheck = (date: string | null) => {
     if (!date) return 'Never';

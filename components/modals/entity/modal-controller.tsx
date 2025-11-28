@@ -2,10 +2,9 @@
 
 import React, { FC, JSX } from 'react';
 import { useSelector } from 'react-redux';
-import { getCurrentModal } from '@/redux/selectors/appStateSelectors';
 import dynamic from 'next/dynamic';
 import { ModalNames, ModalParams } from '@/components/modals/entity/type';
-import { ModalErrorBoundary } from '@/components/error-boundary';
+import { getCurrentModal } from '@/redux/selectors/dynamic-app-state-selectors';
 
 const EditMemberModal = dynamic(() => import('@/components/modals/edit-member/edit-member-modal'), {
   ssr: false,
@@ -28,15 +27,7 @@ const ModalController: FC = (): JSX.Element => {
 
   //
 
-  return currentModalName ? (
-    <>
-      {/*<ModalErrorBoundary modalTitle={currentModalName}>*/}
-      {modalNameComponentMap[currentModalName](params)}
-      {/*</ModalErrorBoundary>*/}
-    </>
-  ) : (
-    <></>
-  );
+  return currentModalName ? modalNameComponentMap[currentModalName](params) : <></>;
 };
 
 export default ModalController;

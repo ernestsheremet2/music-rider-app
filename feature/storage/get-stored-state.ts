@@ -14,7 +14,7 @@ export const getStoredState = (): Partial<RootState> => {
 
     if (!fieldData) return;
 
-    result[fieldName] = patchObject(cloneDeep(appSliceInitialStates[fieldName]), fieldData); // lost fieldData unique fields
+    result[fieldName] = patchObject(cloneDeep(appSliceInitialStates[fieldName]), fieldData);
   });
 
   const savedRiderId = result.appState?.currentRiderId;

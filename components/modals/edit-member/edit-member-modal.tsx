@@ -8,8 +8,6 @@ import { ModalParams } from '@/components/modals/entity/type';
 import dynamic from 'next/dynamic';
 import { useCountRender } from '@/hooks/use-count-render';
 import { useAnimatedTabs } from '@/hooks/animated-tabs/use-animated-tabs';
-import { GroupMember } from '@/types/old_types';
-import { useCloseModal } from '@/components/modals/entity/use-close-modal';
 
 import EditMemberInfo from '@/components/modals/edit-member/tabs/edit-member-info';
 
