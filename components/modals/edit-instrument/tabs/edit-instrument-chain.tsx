@@ -10,7 +10,7 @@ import { ListSection } from '@/components/elements/list-section/list-section';
 import { useI18n } from '@/hooks/use-i18n';
 import { slugs } from '@/data/old-structure/slugs';
 import { tags, TagsKey } from '@/data/old-structure/tags';
-import SwitchFields from '@/components/elements/form/switch-fields';
+import SwitchField from '@/components/elements/form/switch-field';
 import InputField from '@/components/elements/form/input-field';
 import { DialogFooterActions } from '@/components/modals/entity/dialog-footer-actions';
 import { useCloseModal } from '@/components/modals/entity/use-close-modal';
@@ -190,13 +190,13 @@ const EditInstrumentChain: FC<EditInstrumentChainProps> = ({
           />
         )}
 
-        <SwitchFields
+        <SwitchField
           defaultChecked={isOptimizedView}
           label={t('optimizeView')}
           onChange={setOptimizedView}
         />
 
-        <SwitchFields
+        <SwitchField
           defaultChecked={chain.isActive}
           label={t('active')}
           onChange={handlerToggleActive}

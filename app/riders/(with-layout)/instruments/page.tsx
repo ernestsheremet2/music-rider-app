@@ -11,7 +11,7 @@ import { useI18n } from '@/hooks/use-i18n';
 import { getAppSettings } from '@/redux/selectors/app-state-selectors';
 import { updateModalsSetting } from '@/redux/slices/dynamic-app-state-slice';
 import { updateInstrumentsPageSetting } from '@/redux/slices/app-state-slice';
-import SwitchFields from '@/components/elements/form/switch-fields';
+import SwitchField from '@/components/elements/form/switch-field';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { ModalNames } from '@/components/modals/entity/type';
 
@@ -81,13 +81,13 @@ const Page: FC = (): JSX.Element => {
   return (
     <div className={'container flex flex-col gap-y-4'}>
       <Card>
-        <SwitchFields
+        <SwitchField
           defaultChecked={hideNotActive}
           label={t('hideInactiveInstruments')}
           onChange={onChangeHideInactiveInstr}
         />
 
-        <SwitchFields
+        <SwitchField
           defaultChecked={hideWithoutMusicians}
           label={t('hideUnassignedInstruments')}
           onChange={onChangeHideUnassignedInstr}

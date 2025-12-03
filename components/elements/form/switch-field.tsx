@@ -8,7 +8,7 @@ interface SwitchFieldInterface {
   onChange: (checked: boolean) => void;
 }
 
-const SwitchFields: FC<SwitchFieldInterface> = ({
+const SwitchField: FC<SwitchFieldInterface> = ({
   label,
   defaultChecked,
   onChange,
@@ -21,4 +21,4 @@ const SwitchFields: FC<SwitchFieldInterface> = ({
   );
 };
 
-export default SwitchFields;
+export default SwitchField;
