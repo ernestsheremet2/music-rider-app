@@ -5,17 +5,17 @@ import { LanguageSelector } from '@/components/elements/language-selector/langua
 import { useI18n } from '@/hooks/use-i18n';
 import { useSelector } from 'react-redux';
 import { TypographyH4, TypographySmall } from '@/components/ui/typography';
-import {getCurrentPageProps} from "@/redux/selectors/dynamic-app-state-selectors";
+import { getCurrentPageProps } from '@/redux/selectors/dynamic-app-state-selectors';
+import { SettingsIcon, ShareIcon } from 'lucide-react';
+import Link from 'next/link';
+import { p } from '@/global/routes';
+import { Button } from '@/components/ui/button';
 
 interface HeaderProps {
-  showLanguageSelector?: boolean;
   className?: string;
 }
 
-export const HeaderWithLocale: React.FC<HeaderProps> = ({
-  showLanguageSelector = true,
-  className = '',
-}) => {
+export const HeaderWithLocale: React.FC<HeaderProps> = ({ className = '' }) => {
   const { t } = useI18n();
   const { titleTransKey } = useSelector(getCurrentPageProps);
 
@@ -23,9 +23,24 @@ export const HeaderWithLocale: React.FC<HeaderProps> = ({
     <header className={`fixed top-0 w-full z-2 p-4 bg-muted ${className}`}>
       <div className={'container flex items-center justify-between '}>
         <TypographyH4 className={'text-gray-900'}>{titleTransKey && t(titleTransKey)}</TypographyH4>
-        <TypographySmall className={'text-muted-foreground'}>version: {process.env.APP_VERSION}</TypographySmall>
+        <TypographySmall className={'text-muted-foreground'}>
+          version: {process.env.APP_VERSION}
+        </TypographySmall>
 
-        {showLanguageSelector && <LanguageSelector />}
+        <div className={'flex items-center'}>
+          <Button variant="ghost" size="icon-lg">
+            <Link href={p('/riders/export/document/')}>
+              <ShareIcon />
+            </Link>
+          </Button>
+
+          <Button variant="ghost" size="icon-lg">
+            <Link href={p('/settings/')} className={'block'}>
+              <SettingsIcon />
+            </Link>
+          </Button>
+
+        </div>
       </div>
     </header>
   );

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -24,7 +26,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   const { currentLanguage, changeLanguage } = useI18n();
 
   const handleLanguageChange = (locale: Locale) => {
-    changeLanguage(locale);
+    void changeLanguage(locale);
   };
 
   return (

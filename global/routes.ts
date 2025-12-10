@@ -50,7 +50,20 @@ export const AppPaths = {
       ['pa-system-foh']: {
         titleTransKey: 'paSystemFoh',
       },
+      export: {
+        children: {
+          document: {
+            titleTransKey: 'export',
+          },
+          ['equipment-list']: {
+            titleTransKey: 'allNeeds',
+          },
+        },
+      },
     },
+  },
+  settings: {
+    titleTransKey: 'settings',
   },
   products: (id: string) => `/product/${id}`,
 } as const satisfies Paths;
