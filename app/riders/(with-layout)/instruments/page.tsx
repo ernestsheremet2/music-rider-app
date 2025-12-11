@@ -3,7 +3,6 @@
 import React, { FC, JSX } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetRiderEnhState } from '@/redux/selectors/rider-selectors';
-import { entityRelationsBuilder } from '@/helpers/entity-relations';
 import { adaptersBuilder } from '@/helpers/adapters-builder';
 import { IdType, ListSectionItem } from '@/types/old_types';
 import { ListSection } from '@/components/elements/list-section/list-section';
@@ -12,7 +11,7 @@ import { useI18n } from '@/hooks/use-i18n';
 import { getAppSettings } from '@/redux/selectors/app-state-selectors';
 import { updateModalsSetting } from '@/redux/slices/dynamic-app-state-slice';
 import { updateInstrumentsPageSetting } from '@/redux/slices/app-state-slice';
-import SwitchFields from '@/components/elements/form/switch-fields';
+import SwitchField from '@/components/elements/form/switch-field';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { ModalNames } from '@/components/modals/entity/type';
 
@@ -51,18 +50,29 @@ const Page: FC = (): JSX.Element => {
   //
 
   const handlerPressAddInstrument = () => {
-    //
+    dispatch(
+      updateModalsSetting({
+        currentModalName: ModalNames.EditInstrument,
+        params: {
+          entityId: undefined,
+          title: t('createNewInstrument'),
+          mode: 'create',
+        },
+      }),
+    );
   };
 
   const handlerPressItem = (index: number) => {
-    const id: IdType = instrumentsData?.[index]?.id;
+    const chainId: IdType = instrumentsData?.[index]?.id;
+    if (!chainId) throw new Error('Current instrument have no id');
 
     dispatch(
       updateModalsSetting({
         currentModalName: ModalNames.EditInstrument,
         params: {
-          entityId: id,
-          title: instrumentsData.find(i => i.id === id)?.title,
+          entityId: chainId,
+          title: instrumentsData.find(i => i.id === chainId)?.title,
+          mode: 'update',
         },
       }),
     );
@@ -71,13 +81,13 @@ const Page: FC = (): JSX.Element => {
   return (
     <div className={'container flex flex-col gap-y-4'}>
       <Card>
-        <SwitchFields
+        <SwitchField
           defaultChecked={hideNotActive}
           label={t('hideInactiveInstruments')}
           onChange={onChangeHideInactiveInstr}
         />
 
-        <SwitchFields
+        <SwitchField
           defaultChecked={hideWithoutMusicians}
           label={t('hideUnassignedInstruments')}
           onChange={onChangeHideUnassignedInstr}
@@ -89,7 +99,7 @@ const Page: FC = (): JSX.Element => {
           <ListSection
             title={t('instruments')}
             data={instrumentsData}
-            // showDisabled={!hideNotActiveElem}
+            actionType={'add'}
             handlerPressAction={handlerPressAddInstrument}
             handlerPressItem={handlerPressItem}
           />

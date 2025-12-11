@@ -4,13 +4,13 @@ import React, { useEffect, useState } from 'react';
 import { ListSectionProps } from '@/types/old_types';
 import { useI18n } from '@/hooks/use-i18n';
 import { Button } from '@/components/ui/button';
-import { Edit, PencilIcon, Plus } from 'lucide-react';
+import { PencilIcon, Plus } from 'lucide-react';
 import ListItem from '@/components/elements/list-section/list-item';
 
 // Map action types to Lucide icons
 const actionIconMap = {
   add: Plus,
-  edit: Edit,
+  edit: PencilIcon,
 } as const;
 
 export const ListSection = ({
@@ -60,7 +60,7 @@ export const ListSection = ({
             onClick={handlerPressAction}
             className="text-muted-foreground hover:text-foreground"
           >
-            <PencilIcon className="w-5 h-5" />
+            <ActionIcon className="w-5 h-5" />
           </Button>
         )}
       </div>

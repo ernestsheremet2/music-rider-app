@@ -22,6 +22,8 @@ const BottomTab: FC<BottomTabProps> = ({ tabs }) => {
   const pathname = usePathname();
   const { t } = useI18n();
 
+  // TODO: check if not selected tab - set to first
+
   return (
     <div className="mob-container fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
       <div className="relative bg-white/90 border border-gray-200/10 rounded-2xl p-2">

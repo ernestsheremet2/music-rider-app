@@ -113,7 +113,7 @@ export const enTranslations = {
   choiceLanguage: 'Choice language',
   russian: 'Russian',
   english: 'English',
-  resetApplication: 'Reset application',
+  resetSettings: 'Reset settings',
 
   // EDIT INSTRUMENT MODAL
   musician: 'Musician',
@@ -139,7 +139,6 @@ export const enTranslations = {
 
   defaultPASystemDescription: [
     'The PA system should be capable of producing a clear continuous 110DbA at the FOH mixer and be capable of providing good, clear coverage of the venue.',
-    '',
     'Suggested minimum Power:',
     '- 2x6 kW for Venue capacities up to 800 People',
     '- 2x10 kW for 800 to 1200 People V-Dosc',

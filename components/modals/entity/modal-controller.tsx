@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { ModalNames, ModalParams } from '@/components/modals/entity/type';
 import { getCurrentModal } from '@/redux/selectors/dynamic-app-state-selectors';
+import EditMonitorModal from '@/components/modals/edit-monitor/edit-monitor-modal';
 
 const EditMemberModal = dynamic(() => import('@/components/modals/edit-member/edit-member-modal'), {
   ssr: false,
@@ -23,6 +24,7 @@ const ModalController: FC = (): JSX.Element => {
   const modalNameComponentMap: Record<ModalNames, (props?: ModalParams) => JSX.Element> = {
     [ModalNames.EditMember]: props => <EditMemberModal {...{ ...props }} />,
     [ModalNames.EditInstrument]: props => <EditInstrumentModal {...{ ...props }} />,
+    [ModalNames.EditMonitor]: props => <EditMonitorModal {...{ ...props }} />,
   };
 
   //

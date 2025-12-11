@@ -50,6 +50,32 @@ export const AppPaths = {
       ['pa-system-foh']: {
         titleTransKey: 'paSystemFoh',
       },
+      export: {
+        children: {
+          document: {
+            titleTransKey: 'export',
+          },
+          ['equipment-list']: {
+            titleTransKey: 'allNeeds',
+          },
+        },
+      },
+    },
+  },
+  common: {
+    children: {
+      settings: {
+        titleTransKey: 'settings',
+      },
+      about: {
+        titleTransKey: 'aboutProgram',
+      },
+      help: {
+        titleTransKey: 'help',
+      },
+      donate: {
+        titleTransKey: 'donate',
+      },
     },
   },
   products: (id: string) => `/product/${id}`,

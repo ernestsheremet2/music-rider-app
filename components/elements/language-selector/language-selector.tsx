@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useI18n } from '@/hooks/use-i18n';
 import { Locale, LocaleLabels } from '@/types/localization';
+import SelectField from '@/components/elements/form/select-field';
 
 interface LanguageSelectorProps {
   className?: string;
@@ -21,43 +24,53 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   variant = 'ghost',
   size = 'default',
 }) => {
-  const { currentLanguage, changeLanguage } = useI18n();
+  const { t, currentLanguage, changeLanguage } = useI18n();
 
   const handleLanguageChange = (locale: Locale) => {
-    changeLanguage(locale);
+    void changeLanguage(locale);
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant={variant}
-          size={size}
-          className={`flex items-center gap-2 ${className}`}
-        >
-          <Globe className="h-4 w-4" />
-          <span className="hidden sm:inline">
-            {LocaleLabels[currentLanguage]}
-          </span>
-        </Button>
-      </DropdownMenuTrigger>
+    <SelectField
+      defaultValue={currentLanguage}
+      label={t('choiceLanguage')}
+      onChange={handleLanguageChange}
+      options={Object.entries(LocaleLabels).map(([locale, label]) => ({
+        label,
+        value: locale as Locale,
+      }))}
+    />
 
-      <DropdownMenuContent align="end">
-        {Object.entries(LocaleLabels).map(([locale, label]) => (
-          <DropdownMenuItem
-            key={locale}
-            onClick={() => handleLanguageChange(locale as Locale)}
-            className={`flex items-center gap-2 cursor-pointer ${
-              currentLanguage === locale ? 'bg-accent' : ''
-            }`}
-          >
-            <span>{label}</span>
-            {currentLanguage === locale && (
-              <span className="text-xs text-muted-foreground">✓</span>
-            )}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    // <DropdownMenu>
+    //   <DropdownMenuTrigger asChild>
+    //     <Button
+    //       variant={variant}
+    //       size={size}
+    //       className={`flex items-center gap-2 ${className}`}
+    //     >
+    //       <Globe className="h-4 w-4" />
+    //       <span className="hidden sm:inline">
+    //         {LocaleLabels[currentLanguage]}
+    //       </span>
+    //     </Button>
+    //   </DropdownMenuTrigger>
+    //
+    //   <DropdownMenuContent align="end">
+    //     {Object.entries(LocaleLabels).map(([locale, label]) => (
+    //       <DropdownMenuItem
+    //         key={locale}
+    //         onClick={() => handleLanguageChange(locale as Locale)}
+    //         className={`flex items-center gap-2 cursor-pointer ${
+    //           currentLanguage === locale ? 'bg-accent' : ''
+    //         }`}
+    //       >
+    //         <span>{label}</span>
+    //         {currentLanguage === locale && (
+    //           <span className="text-xs text-muted-foreground">✓</span>
+    //         )}
+    //       </DropdownMenuItem>
+    //     ))}
+    //   </DropdownMenuContent>
+    // </DropdownMenu>
   );
 };

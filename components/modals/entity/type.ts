@@ -1,9 +1,11 @@
 export enum ModalNames {
   EditMember = 'edit-member',
   EditInstrument = 'edit-instrument',
+  EditMonitor = 'edit-monitor',
 }
 
 export interface ModalParams {
-  entityId?: string;
   title?: string;
+  entityId?: string;
+  mode?: 'create' | 'update';
 }

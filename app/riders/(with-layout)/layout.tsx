@@ -10,39 +10,16 @@ import { getRiderStorageKey } from '@/feature/storage/const';
 import { getLocalStorageItem } from '@/redux/helpers/storage-helpers';
 import { useRiderStoreInit } from '@/hooks/use-rider-store-init';
 import { getGroupInfoState } from '@/redux/selectors/group-info-selectors';
-import {StoredRiderData} from "@/redux/store/type";
+import { StoredRiderData } from '@/redux/store/type';
 import { toast } from 'sonner';
+import { useGetRiderLoaded } from '@/hooks/data-hooks/use-get-rider-loaded';
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
 const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
-  const [isRiderLoaded, setIsRiderLoaded] = useState(false);
-
-  const currentRiderId = useSelector(getCurrentRiderId);
-  const { id: storeRiderId } = useSelector(getGroupInfoState);
-  const { initRider } = useRiderStoreInit();
-
-  useEffect(() => {
-    if (!currentRiderId) {
-      throw new Error('Rider not defined');
-    }
-
-    if (currentRiderId === storeRiderId) {
-      setIsRiderLoaded(true);
-      return;
-    }
-
-    const savedRiderData: StoredRiderData = getLocalStorageItem(getRiderStorageKey(currentRiderId));
-
-    if (!savedRiderData) {
-      throw new Error('Saved rider data not found');
-    }
-
-    initRider(savedRiderData);
-    setIsRiderLoaded(true);
-  }, []);
+  const { isRiderLoaded } = useGetRiderLoaded();
 
   const tabs: TabItem[] = [
     {

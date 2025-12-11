@@ -1,0 +1,13 @@
+// TODO delete
+
+@media print {
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .no-break-inside {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}

@@ -125,10 +125,7 @@ export const entityRelationsBuilder = ({
   const haveMusicianInstrument = (id: IdType): boolean => !!getInstrumentsByMusicianId(id)?.length;
 
   const getMusiciansByChainIds = (ids: IdType[]) =>
-    getChainsByIds(ids)
-      .map(ch => ch.musicians)
-      .filter(Boolean)
-      .flat();
+    getChainsByIds(ids).flatMap(ch => ch.musicians ?? []);
 
   //
 

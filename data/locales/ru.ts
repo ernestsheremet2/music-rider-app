@@ -115,7 +115,7 @@ export const ruTranslations: TranslationStructure = {
   choiceLanguage: 'Выбор языка',
   russian: 'Русский',
   english: 'Английски',
-  resetApplication: 'Сброс настроек',
+  resetSettings: 'Сброс настроек',
 
   // EDIT INSTRUMENT MODAL
   musician: 'Музыкант',
@@ -127,7 +127,7 @@ export const ruTranslations: TranslationStructure = {
   active: 'Активный',
   selectEquipment: 'Выбор оборудования',
   selectInstruments: 'Выберите инструменты',
-  customInstrumentName: 'Свой имя инструмента',
+  customInstrumentName: 'Своё имя инструмента',
 
   // EDIT PARTICIPANT MODAL
   nameNick: 'Имя / Ник',
@@ -141,7 +141,6 @@ export const ruTranslations: TranslationStructure = {
 
   defaultPASystemDescription: [
     'Звуковое давление в районе микшерного пульта должно составлять не менее 110дБ. Звуковая система должна обеспечивать хорошее покрытие помещения.',
-    '',
     'Параметры мощности:',
     '- 2x6 кВт для площадок вместимостью до 800 человек',
     '- 2x10 кВт для площадок вместимостью от 800 до 1200 человек',
