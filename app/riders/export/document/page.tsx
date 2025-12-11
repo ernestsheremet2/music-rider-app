@@ -15,9 +15,21 @@ import { useI18n } from '@/hooks/use-i18n';
 import { tags } from '@/data/old-structure/tags';
 import InputList from '@/components/elements/input-list/inputList';
 import { Card } from '@/components/ui/card';
+import { usePDF } from 'react-to-pdf';
+import { Button } from '@/components/ui/button';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
+  const { toPDF, targetRef } = usePDF({
+    filename: 'page.pdf',
+    method: 'open',
+    page: {
+      format: 'A4',
+      margin: { top: 20, right: 20, bottom: 20, left: 20 },
+    },
+  });
+
+  //
 
   const { generateMonitorTitle, haveMonitorMusician } = entityRelationsBuilder({
     onlyActiveChains: true,
@@ -149,16 +161,22 @@ const Page: FC = (): JSX.Element => {
   return (
     <div className={'container flex flex-col gap-y-4'}>
       <Card>
-        <div dangerouslySetInnerHTML={{ __html: html }} />
+        <div ref={targetRef}>
+          {/*<link rel="stylesheet" href={'/styles/print-stylest.css'} />*/}
+          <div dangerouslySetInnerHTML={{ __html: html }} />
 
-        <InputList />
+          <div style={{ pageBreakAfter: 'always' }}></div>
 
-        <div dangerouslySetInnerHTML={{ __html: htmlComments }} />
+          <InputList />
+
+          <div dangerouslySetInnerHTML={{ __html: htmlComments }} />
+        </div>
       </Card>
 
-      {/*<BottomActions>*/}
+      <Card>
+        <Button onClick={() => toPDF()}>{t('common.downloadPdf')}</Button>
+      </Card>
       {/*  <SavePdfButton contentHtml={html + htmlComments} />*/}
-      {/*</BottomActions>*/}
     </div>
   );
 };

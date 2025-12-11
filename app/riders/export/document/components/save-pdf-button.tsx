@@ -11,7 +11,7 @@ const SavePdfButton: FC<{ contentHtml: string }> = ({ contentHtml }) => {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 
-      <style>
+      <style media="print">
           /* Example of a basic CSS Reset */
         html, body, div, span, applet, object, iframe,
         h1, h2, h3, h4, h5, h6, p, blockquote, pre,
