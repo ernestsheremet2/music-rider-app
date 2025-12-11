@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
 import { Locale } from '@/types/localization';
 import { TranslationKey } from '@/types/translation-keys';
 

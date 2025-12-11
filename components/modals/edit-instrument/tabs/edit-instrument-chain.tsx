@@ -95,10 +95,6 @@ const EditInstrumentChain: FC<EditInstrumentChainProps> = ({
   return (
     <div className="grid gap-4">
       <div className={'space-y-4'}>
-        {/*<Center mb={4}>*/}
-        {/*  <Heading>{locale(chain.instrument.name)}</Heading>*/}
-        {/*</Center>*/}
-
         {!musiciansListData?.length && isOptimizedView ? (
           <></>
         ) : (
@@ -147,7 +143,11 @@ const EditInstrumentChain: FC<EditInstrumentChainProps> = ({
               }
             />
 
-            {/*<SwitchSection label={locale(txts.WATCH_ANALOG)} onChange={() => undefined} />*/}
+            <SwitchField
+              label={t('watchAnalog')}
+              defaultChecked={true}
+              onChange={() => undefined}
+            />
           </>
         )}
 

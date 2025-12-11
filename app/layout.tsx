@@ -7,7 +7,6 @@ import Providers from '@/components/providers/providers';
 import AppMainFunctions from '@/components/app-main-functions/app-main-functions';
 import { Toaster } from '@/components/ui/sonner';
 import ModalController from '@/components/modals/entity/modal-controller';
-import Header from '@/components/elements/header/header';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

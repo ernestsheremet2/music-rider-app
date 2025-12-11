@@ -62,8 +62,21 @@ export const AppPaths = {
       },
     },
   },
-  settings: {
-    titleTransKey: 'settings',
+  common: {
+    children: {
+      settings: {
+        titleTransKey: 'settings',
+      },
+      about: {
+        titleTransKey: 'aboutProgram',
+      },
+      help: {
+        titleTransKey: 'help',
+      },
+      donate: {
+        titleTransKey: 'donate',
+      },
+    },
   },
   products: (id: string) => `/product/${id}`,
 } as const satisfies Paths;

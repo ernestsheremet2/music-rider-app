@@ -113,7 +113,7 @@ export const enTranslations = {
   choiceLanguage: 'Choice language',
   russian: 'Russian',
   english: 'English',
-  resetApplication: 'Reset application',
+  resetSettings: 'Reset settings',
 
   // EDIT INSTRUMENT MODAL
   musician: 'Musician',

@@ -115,7 +115,7 @@ export const ruTranslations: TranslationStructure = {
   choiceLanguage: 'Выбор языка',
   russian: 'Русский',
   english: 'Английски',
-  resetApplication: 'Сброс настроек',
+  resetSettings: 'Сброс настроек',
 
   // EDIT INSTRUMENT MODAL
   musician: 'Музыкант',

@@ -35,11 +35,10 @@ export const HeaderWithLocale: React.FC<HeaderProps> = ({ className = '' }) => {
           </Button>
 
           <Button variant="ghost" size="icon-lg">
-            <Link href={p('/settings/')} className={'block'}>
+            <Link href={p('/common/settings/')} className={'block'}>
               <SettingsIcon />
             </Link>
           </Button>
-
         </div>
       </div>
     </header>
