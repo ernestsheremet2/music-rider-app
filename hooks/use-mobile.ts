@@ -1,6 +1,5 @@
 import * as React from 'react';
-
-const MOBILE_BREAKPOINT = 640;
+import { MOBILE_BREAKPOINT } from '@/global/consts';
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined);

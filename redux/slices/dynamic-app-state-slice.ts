@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { patchObject } from '@/helpers/helpers';
 import { PathProps } from '@/types/route-types';
-import { appSliceInitialStates } from '@/redux/slices/initial-states';
+import { appSliceInitialStates, ScreenType } from '@/redux/slices/initial-states';
 import { PartialDeep } from 'type-fest';
 
 const name = 'dynamicAppState' as const;
@@ -24,6 +24,12 @@ const dynamicAppStateSlice = createSlice({
         modals: action.payload,
       });
     },
+    setScreenType(state, action: PayloadAction<ScreenType>) {
+      return {
+        ...state,
+        screenType: action.payload,
+      };
+    },
     resetDynamicAppStateState: () => appSliceInitialStates[name],
   },
 });
@@ -32,6 +38,7 @@ export const {
   updateDynamicAppState,
   updatePageProps,
   updateModalsSetting,
+  setScreenType,
   resetDynamicAppStateState,
 } = dynamicAppStateSlice.actions;
 

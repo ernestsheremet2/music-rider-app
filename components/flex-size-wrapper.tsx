@@ -1,7 +1,7 @@
-import { FC, JSX, useEffect, useRef, useState } from 'react';
+import { FC, ReactNode, useEffect, useRef, useState } from 'react';
 
 interface FlexSizeWrapperProps {
-  children: JSX.Element | JSX.Element[];
+  children: ReactNode;
   waitTime?: number;
   className?: string;
 }

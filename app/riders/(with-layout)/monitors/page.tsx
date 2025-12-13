@@ -12,6 +12,7 @@ import { Card } from '@/components/ui/card';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { updateModalsSetting } from '@/redux/slices/dynamic-app-state-slice';
 import { ModalNames } from '@/components/modals/entity/type';
+import ContentContainer from '@/components/elements/content-container';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
@@ -52,7 +53,7 @@ const Page: FC = (): JSX.Element => {
   };
 
   return (
-    <div className={'container flex flex-col gap-y-4'}>
+    <ContentContainer>
       <Card>
         <FlexSizeWrapper>
           <ListSection
@@ -85,7 +86,7 @@ const Page: FC = (): JSX.Element => {
       {/*  <p>В любом случае - мониторы через человека прикрепляются к инструментам(для авто нейминга - drums, bass, vox - можно переименовать)</p>*/}
       {/*`}*/}
       {/*/>*/}
-    </div>
+    </ContentContainer>
   );
 };
 

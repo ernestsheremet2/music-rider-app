@@ -8,6 +8,8 @@ type Modals = {
   triggerClose: number;
 };
 
+export type ScreenType = 'desktop' | 'tablet' | 'mobile';
+
 export const appSliceInitialStates = {
   appState: {
     lastUpdateCheck: null as string | null, // Date
@@ -27,6 +29,7 @@ export const appSliceInitialStates = {
       ...AppPaths.main,
     } as PathProps,
     isOnline: true as boolean,
+    screenType: null as ScreenType | null,
     modals: {
       triggerClose: 0,
     } as Modals | undefined, // move to separate controller

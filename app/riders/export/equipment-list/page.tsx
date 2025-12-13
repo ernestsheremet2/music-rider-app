@@ -4,12 +4,13 @@ import React, { FC, JSX } from 'react';
 import { useI18n } from '@/hooks/use-i18n';
 import { tags } from '@/data/old-structure/tags';
 import EquipmentSection from '@/app/riders/export/components/equipment-section';
+import ContentContainer from '@/components/elements/content-container';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
 
   return (
-    <div className={'container flex flex-col gap-y-4'}>
+    <ContentContainer>
       <EquipmentSection title={t('microphones')} tags={[tags.microphone]} />
 
       <EquipmentSection
@@ -21,7 +22,7 @@ const Page: FC = (): JSX.Element => {
       <EquipmentSection title={t('extras')} tags={[tags.extra]} />
 
       <EquipmentSection title={t('other')} tags={[tags.stand, tags.cable, tags.di_box]} />
-    </div>
+    </ContentContainer>
   );
 };
 

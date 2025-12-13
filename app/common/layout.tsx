@@ -1,16 +1,13 @@
 'use client';
 
-import BottomTab, { type TabItem } from '@/components/elements/bottom-tab/bottom-tab';
 import { HeartIcon, HelpCircleIcon, InfoIcon, SettingsIcon } from 'lucide-react';
 import React, { FC, JSX } from 'react';
-import { useGetRiderLoaded } from '@/hooks/data-hooks/use-get-rider-loaded';
+import { ComponentWithChildren } from '@/types/common-types';
+import BaseLayout from '@/components/layouts/base-layout/base-layout';
+import { NavigationTabItem } from '@/components/layouts/base-layout/type';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
-  const tabs: TabItem[] = [
+const Layout: FC<ComponentWithChildren> = ({ children }): JSX.Element => {
+  const tabs: NavigationTabItem[] = [
     {
       labelTransKey: 'settings',
       path: '/common/settings/',
@@ -33,12 +30,7 @@ const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
     },
   ];
 
-  return (
-    <div className={'pb-15'}>
-      <BottomTab tabs={tabs} />
-      {children}
-    </div>
-  );
+  return <BaseLayout tabs={tabs}>{children}</BaseLayout>;
 };
 
 export default Layout;

@@ -80,7 +80,7 @@ class ErrorBoundary extends Component<Props, State> {
 
       // Default error UI
       return (
-        <div className="min-h-screen flex items-center justify-center container">
+        <div className="min-h-screen flex items-center justify-center content-container">
           <Card className="w-full my-4">
             <CardHeader className="text-center">
               <div className="mx-auto w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">

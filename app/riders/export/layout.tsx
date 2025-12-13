@@ -1,25 +1,16 @@
 'use client';
 
-import BottomTab, { type TabItem } from '@/components/elements/bottom-tab/bottom-tab';
 import { FileTextIcon, ListIcon } from 'lucide-react';
-import React, { FC, JSX, useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { getCurrentRiderId } from '@/redux/selectors/app-state-selectors';
-import { getRiderStorageKey } from '@/feature/storage/const';
-import { getLocalStorageItem } from '@/redux/helpers/storage-helpers';
-import { useRiderStoreInit } from '@/hooks/use-rider-store-init';
-import { getGroupInfoState } from '@/redux/selectors/group-info-selectors';
-import { StoredRiderData } from '@/redux/store/type';
+import React, { FC, JSX } from 'react';
 import { useGetRiderLoaded } from '@/hooks/data-hooks/use-get-rider-loaded';
+import { ComponentWithChildren } from '@/types/common-types';
+import BaseLayout from '@/components/layouts/base-layout/base-layout';
+import { NavigationTabItem } from '@/components/layouts/base-layout/type';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
+const Layout: FC<ComponentWithChildren> = ({ children }): JSX.Element => {
   const { isRiderLoaded } = useGetRiderLoaded();
 
-  const tabs: TabItem[] = [
+  const tabs: NavigationTabItem[] = [
     {
       labelTransKey: 'export',
       path: '/riders/export/document/',
@@ -32,14 +23,7 @@ const Layout: FC<LayoutProps> = ({ children }): JSX.Element => {
     },
   ];
 
-  return isRiderLoaded ? (
-    <div className={'pb-15'}>
-      <BottomTab tabs={tabs} />
-      {children}
-    </div>
-  ) : (
-    <></>
-  );
+  return isRiderLoaded ? <BaseLayout tabs={tabs}>{children}</BaseLayout> : <></>;
 };
 
 export default Layout;

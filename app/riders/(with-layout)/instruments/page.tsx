@@ -14,6 +14,7 @@ import { updateInstrumentsPageSetting } from '@/redux/slices/app-state-slice';
 import SwitchField from '@/components/elements/form/switch-field';
 import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { ModalNames } from '@/components/modals/entity/type';
+import ContentContainer from '@/components/elements/content-container';
 
 // TODO Иконки активных инструментов - цветные.
 const Page: FC = (): JSX.Element => {
@@ -79,7 +80,7 @@ const Page: FC = (): JSX.Element => {
   };
 
   return (
-    <div className={'container flex flex-col gap-y-4'}>
+    <ContentContainer>
       <Card>
         <SwitchField
           defaultChecked={hideNotActive}
@@ -112,7 +113,7 @@ const Page: FC = (): JSX.Element => {
       {/*  <p>Свайп - удалить</p>*/}
       {/*`}*/}
       {/*/>*/}
-    </div>
+    </ContentContainer>
   );
 };
 

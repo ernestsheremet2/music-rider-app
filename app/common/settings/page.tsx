@@ -7,12 +7,13 @@ import { useI18n } from '@/hooks/use-i18n';
 import SelectField from '@/components/elements/form/select-field';
 import { Button } from '@/components/ui/button';
 import { LanguageSelector } from '@/components/elements/language-selector/language-selector';
+import ContentContainer from '@/components/elements/content-container';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
 
   return (
-    <div className={'container flex flex-col gap-y-4'}>
+    <ContentContainer>
       <Card>
         <SwitchField label={t('darkTheme')} onChange={() => undefined} defaultChecked={false} />
         <SwitchField label={t('easyMode')} onChange={() => undefined} defaultChecked={false} />
@@ -36,7 +37,7 @@ const Page: FC = (): JSX.Element => {
 
         <Button variant={'destructive'}>{t('resetSettings')}</Button>
       </Card>
-    </div>
+    </ContentContainer>
   );
 };
 

@@ -1,7 +1,8 @@
 import { cn } from '@/lib/utils';
+import { ReactNode } from 'react';
 
 interface TypographyProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }
 
@@ -141,6 +142,10 @@ export function TypographyLarge({ children, className }: TypographyProps) {
 
 export function TypographySmall({ children, className }: TypographyProps) {
   return <small className={cn('text-sm font-medium leading-none', className)}>{children}</small>;
+}
+
+export function TypographyMicro({ children, className }: TypographyProps) {
+  return <small className={cn('text-[12px] text-muted-foreground', className)}>{children}</small>;
 }
 
 export function TypographyMuted({ children, className }: TypographyProps) {

@@ -11,6 +11,7 @@ import SwitchField from '@/components/elements/form/switch-field';
 import { Card } from '@/components/ui/card';
 import { useTranslation } from 'react-i18next';
 import InputList from '@/components/elements/input-list/inputList';
+import ContentContainer from '@/components/elements/content-container';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
@@ -20,7 +21,7 @@ const Page: FC = (): JSX.Element => {
   const { equipmentToListDataAdapter } = adaptersBuilder({ riderState });
 
   return (
-    <div className={'container space-y-4'}>
+    <ContentContainer>
       <Card>
         <TypographyH3 className={'text-center'}>{t('paSystem')}</TypographyH3>
         {/* TODO: use mardown text */}
@@ -55,7 +56,7 @@ const Page: FC = (): JSX.Element => {
       {/*    <p>Input list - drag drop переместить последовательность. По умолчанию - правило "последовательность инструментов"(настройки)</p>*/}
       {/*  `}*/}
       {/*/>*/}
-    </div>
+    </ContentContainer>
   );
 };
 

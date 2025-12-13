@@ -1,5 +1,5 @@
-import { JSX } from 'react';
+import { ReactNode } from 'react';
 
 export interface ComponentWithChildren {
-  children: JSX.Element;
+  children: ReactNode;
 }

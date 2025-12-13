@@ -3,13 +3,13 @@
 import React, { FC, JSX } from 'react';
 import ModalWrapper from '@/components/modals/entity/modal-wrapper';
 import { useI18n } from '@/hooks/use-i18n';
-import { getMusicianById } from '@/helpers/getters';
 import { ModalParams } from '@/components/modals/entity/type';
 import dynamic from 'next/dynamic';
 import { useCountRender } from '@/hooks/use-count-render';
 import { useAnimatedTabs } from '@/hooks/animated-tabs/use-animated-tabs';
 
 import EditMemberInfo from '@/components/modals/edit-member/tabs/edit-member-info';
+import { useGetMusicianById } from '@/redux/selectors/musicians-selectors';
 
 const ChoiceMemberInstruments = dynamic(
   () => import('@/components/modals/edit-member/tabs/choice-member-instruments'),
@@ -24,7 +24,11 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
   }
 
   const { t } = useI18n();
-  const currentMusician = getMusicianById(currentMusicianId);
+  const currentMusician = useGetMusicianById(currentMusicianId);
+
+  if (!currentMusician) {
+    throw new Error(`Musician with id=${currentMusicianId} not found`);
+  }
 
   //
 

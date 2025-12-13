@@ -2,7 +2,6 @@
 html {
   min-width: 385px;
   width: 100%;
-
 }
 
 * {
@@ -11,6 +10,10 @@ html {
 
 .container {
   @apply px-4 mx-auto;
+}
+
+.content-container {
+  @apply px-4 mx-auto w-full max-w-3xl;
 }
 
 .mob-container {

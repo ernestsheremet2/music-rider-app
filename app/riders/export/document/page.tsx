@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/typography';
 import EquipmentSection from '@/app/riders/export/components/equipment-section';
 import ContactCard from '@/app/riders/export/components/contact-card';
+import ContentContainer from '@/components/elements/content-container';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
@@ -42,7 +43,7 @@ const Page: FC = (): JSX.Element => {
 
   //
 
-  const monitors = useSelector(useGetEnhancedMonitorsState);
+  const monitors = useGetEnhancedMonitorsState();
   const monitorsWithMusicians = monitors?.filter(m => haveMonitorMusician(m.id));
   const monitorsList: string[] = monitorsWithMusicians.map(m => generateMonitorTitle(m));
 
@@ -55,72 +56,74 @@ const Page: FC = (): JSX.Element => {
   //
 
   return (
-    <div className={'container flex flex-col gap-y-4'}>
-      <Card>
-        {groupInfo.logoUrl && <Image src={groupInfo.logoUrl} alt={groupInfo.name ?? ''} />}
-        <TypographyH2>{groupInfo.name}</TypographyH2>
-      </Card>
-
-      <Card>
-        <TypographyH3>{t('paSystem')}</TypographyH3>
-        <TypographyP>{t('defaultPASystemDescription', { returnObjects: true })}</TypographyP>
-      </Card>
-
-      {!!monitorsWithMusicians?.length && (
+    <ContentContainer>
+      <>
         <Card>
-          <TypographyH3>{t('monitorLines')}</TypographyH3>
-          <TypographyList items={monitorsList} ordered />
+          {groupInfo.logoUrl && <Image src={groupInfo.logoUrl} alt={groupInfo.name ?? ''} />}
+          <TypographyH2>{groupInfo.name}</TypographyH2>
         </Card>
-      )}
 
-      <EquipmentSection title={t('backline')} tags={[tags.backline]} excludeTags={[tags.extra]} />
-      {/*<li>Басовый комбик Gallien-Krueger, Ampeq, Hartke</li>*/}
-      {/*<li>Гитарный комбик ENGL</li>*/}
+        <Card>
+          <TypographyH3>{t('paSystem')}</TypographyH3>
+          <TypographyP>{t('defaultPASystemDescription', { returnObjects: true })}</TypographyP>
+        </Card>
 
-      <EquipmentSection title={t('drumKit')} tags={[tags.drumkit]} excludeTags={[tags.extra]} />
+        {!!monitorsWithMusicians?.length && (
+          <Card>
+            <TypographyH3>{t('monitorLines')}</TypographyH3>
+            <TypographyList items={monitorsList} ordered />
+          </Card>
+        )}
 
-      <EquipmentSection title={t('extras')} tags={[tags.extra]} />
+        <EquipmentSection title={t('backline')} tags={[tags.backline]} excludeTags={[tags.extra]} />
+        {/*<li>Басовый комбик Gallien-Krueger, Ampeq, Hartke</li>*/}
+        {/*<li>Гитарный комбик ENGL</li>*/}
 
-      <EquipmentSection title={t('foh')} tags={[tags.foh]} />
+        <EquipmentSection title={t('drumKit')} tags={[tags.drumkit]} excludeTags={[tags.extra]} />
 
-      {/* TODO: refactor with FOH page*/}
-      <Card>
-        <TypographyH3 className={'text-center'}>{t('inputList')}</TypographyH3>
+        <EquipmentSection title={t('extras')} tags={[tags.extra]} />
 
-        <InputList />
-      </Card>
+        <EquipmentSection title={t('foh')} tags={[tags.foh]} />
 
-      <Card>
-        <TypographyH3>{t('contacts')}</TypographyH3>
+        {/* TODO: refactor with FOH page*/}
+        <Card>
+          <TypographyH3 className={'text-center'}>{t('inputList')}</TypographyH3>
 
-        <div className={'flex *:basis-1/2'}>
-          <div className={'flex flex-col'}>
-            {soundEngineers.map((soundEngineer, index) => (
-              <ContactCard key={index} title={t('soundEngineer')} member={soundEngineer} />
-            ))}
+          <InputList />
+        </Card>
+
+        <Card>
+          <TypographyH3>{t('contacts')}</TypographyH3>
+
+          <div className={'flex *:basis-1/2'}>
+            <div className={'flex flex-col'}>
+              {soundEngineers.map((soundEngineer, index) => (
+                <ContactCard key={index} title={t('soundEngineer')} member={soundEngineer} />
+              ))}
+            </div>
+
+            <div className={'flex flex-col'}>
+              {managers.map((manager, index) => (
+                <ContactCard key={index} title={t('manager')} member={manager} />
+              ))}
+            </div>
           </div>
+        </Card>
 
-          <div className={'flex flex-col'}>
-            {managers.map((manager, index) => (
-              <ContactCard key={index} title={t('manager')} member={manager} />
-            ))}
-          </div>
-        </div>
-      </Card>
+        <Card>
+          <TypographyH3>{t('comment')}</TypographyH3>
 
-      <Card>
-        <TypographyH3>{t('comment')}</TypographyH3>
+          <TypographyP>
+            Замена микрофонов на типичные обсуждаема. Гитарный комбик ENGL мы везем с собой
+          </TypographyP>
+        </Card>
 
-        <TypographyP>
-          Замена микрофонов на типичные обсуждаема. Гитарный комбик ENGL мы везем с собой
-        </TypographyP>
-      </Card>
-
-      <Card>
-        <Button onClick={() => toPDF()}>{t('common.downloadPdf')}</Button>
-      </Card>
-      {/*  <SavePdfButton contentHtml={html + htmlComments} />*/}
-    </div>
+        <Card>
+          <Button onClick={() => toPDF()}>{t('common.downloadPdf')}</Button>
+        </Card>
+        {/*  <SavePdfButton contentHtml={html + htmlComments} />*/}
+      </>
+    </ContentContainer>
   );
 };
 

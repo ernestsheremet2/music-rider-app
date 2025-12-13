@@ -1,13 +1,13 @@
 'use client';
 
-import React, { FC, JSX } from 'react';
+import React, { FC, JSX, ReactNode } from 'react';
 import { LocaleProvider } from '@/components/providers/locale-provider';
 import { Provider } from 'react-redux';
 import store from '@/redux/store/store';
 import { ErrorBoundary } from '@/components/error-boundary';
 
 interface ProvidersProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 const Providers: FC<ProvidersProps> = ({ children }): JSX.Element => {

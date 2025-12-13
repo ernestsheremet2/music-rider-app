@@ -9,6 +9,7 @@ import { getGroupInfoState } from '@/redux/selectors/group-info-selectors';
 import { changeGroupName } from '@/redux/slices/group-info-slice';
 import GroupMember from '@/app/riders/(with-layout)/group/componants/group-member';
 import { Card } from '@/components/ui/card';
+import ContentContainer from '@/components/elements/content-container';
 
 const Page: FC = (): JSX.Element => {
   const dispatch = useDispatch();
@@ -37,7 +38,7 @@ const Page: FC = (): JSX.Element => {
   };
 
   return (
-    <div className={'container flex flex-col gap-y-4'}>
+    <ContentContainer>
       <Card>
         <FlexSizeWrapper>
           <GroupLogo
@@ -54,7 +55,7 @@ const Page: FC = (): JSX.Element => {
       </Card>
 
       <GroupMember />
-    </div>
+    </ContentContainer>
   );
 };
 
