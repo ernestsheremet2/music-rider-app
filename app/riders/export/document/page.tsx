@@ -6,17 +6,21 @@ import { useSelector } from 'react-redux';
 import { useGetEnhancedMonitorsState } from '@/redux/selectors/monitors-selectors';
 import { getMusicians } from '@/redux/selectors/musicians-selectors';
 import { getGroupInfoState } from '@/redux/selectors/group-info-selectors';
-import {
-  getHtmlSubtitle,
-  getHtmlTitle,
-  useGetEquipmentHtmlListByTags,
-} from '@/helpers/generate-html-helpers';
 import { useI18n } from '@/hooks/use-i18n';
 import { tags } from '@/data/old-structure/tags';
 import InputList from '@/components/elements/input-list/inputList';
 import { Card } from '@/components/ui/card';
 import { usePDF } from 'react-to-pdf';
 import { Button } from '@/components/ui/button';
+import Image from 'next/image';
+import {
+  TypographyH2,
+  TypographyH3,
+  TypographyList,
+  TypographyP,
+} from '@/components/ui/typography';
+import EquipmentSection from '@/app/riders/export/components/equipment-section';
+import ContactCard from '@/app/riders/export/components/contact-card';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
@@ -40,6 +44,7 @@ const Page: FC = (): JSX.Element => {
 
   const monitors = useSelector(useGetEnhancedMonitorsState);
   const monitorsWithMusicians = monitors?.filter(m => haveMonitorMusician(m.id));
+  const monitorsList: string[] = monitorsWithMusicians.map(m => generateMonitorTitle(m));
 
   const musician = useSelector(getMusicians);
   const groupInfo = useSelector(getGroupInfoState);
@@ -47,130 +52,68 @@ const Page: FC = (): JSX.Element => {
   const soundEngineers = musician.filter(m => m.roleSlugs?.includes('sound-engineer'));
   const managers = musician.filter(m => m.roleSlugs?.includes('manager'));
 
-  const htmlGroupInfo = `
-    <div style="text-align: center">
-      <img src="${groupInfo.logoUrl}" width="300" />
-      <h1>${groupInfo.name}</h1>
-      ${getHtmlTitle(t('techRiderHead'))}
-    </div>
-  `;
-
-  const htmlAudioSystem = `
-    ${getHtmlSubtitle(t('paSystem'))}
-    ${t('defaultPASystemDescription', { returnObjects: true })}
-  `;
-
-  // ${locale(txts.MONITORS_CAPTION).replace('{{count}}', monitors.length.toString())}
-  const htmlMonitors = !monitorsWithMusicians?.length
-    ? ''
-    : `
-    ${getHtmlSubtitle(t('monitorLines'))}
-    <ol>
-      ${monitorsWithMusicians
-        ?.map(
-          m => `
-        <li>${generateMonitorTitle(m)}</li>
-      `,
-        )
-        .join('')}
-    </ol>`;
-
-  const htmlBackline = `
-    ${useGetEquipmentHtmlListByTags({
-      title: t('backline'),
-      tags: [tags.backline],
-      excludeTags: [tags.extra],
-    })}
-<!--      <li>Басовый комбик Gallien-Krueger, Ampeq, Hartke</li>-->
-<!--      <li>Гитарный комбик ENGL</li>-->
-  `;
-
-  const htmlDrumKit = `
-    ${useGetEquipmentHtmlListByTags({
-      title: t('drumKit'),
-      tags: [tags.drumkit],
-      excludeTags: [tags.extra],
-    })}
-<!--      <li>Ударная установка DW, Pearl. Не Ludwig, не Gretsch</li>-->
-<!--      <li>Бочка 22”/20”</li>-->
-<!--      <li>Стойка для малого барабана увесистая топовой модели</li>-->
-<!--      <li>1 навесной том 10”/12”</li>-->
-<!--      <li>2 навесной том 12”</li>-->
-<!--      <li>Напольный том 14”/16”</li>-->
-<!--      <li>Стойка под хэт двуногая, или вращающаяся трехногая</li>-->
-  `;
-
-  const htmlExtras = `
-    ${useGetEquipmentHtmlListByTags({
-      title: t('extras'),
-      tags: [tags.extra],
-    })}
-<!--      <li>Стул для барабанщика</li>-->
-<!--      <li>Коврик, если сцена гладкая</li> -->
-<!--      <li>Гитарная стойка Quik Lock: 2 шт.</li> -->
-<!--      <li>Клавишная стойка Quik Lock</li> -->
-<!--      <li>Планшет с софтом от пульта</li> -->
-  `;
-
-  const htmlFOH = `
-    ${useGetEquipmentHtmlListByTags({
-      title: t('foh'),
-      tags: [tags.foh],
-    })}
-  `;
-
-  const htmlContacts = `
-    ${getHtmlSubtitle(t('contacts'))}
-    ${soundEngineers
-      .map(
-        soundEngineer => `
-      <p>
-        <strong>${t('soundEngineer')}</strong> - ${soundEngineer.fullName} <br>${[soundEngineer.phone, soundEngineer.email].filter(Boolean).join(', ')}
-      </p>
-    `,
-      )
-      .join('')}
-    ${managers
-      .map(
-        manager => `
-      <p>
-        <strong>${t('manager')}</strong> - ${manager.fullName} <br>${[manager.phone, manager.email].filter(Boolean).join(', ')}
-      </p>
-    `,
-      )
-      .join('')}
-    `;
-
-  const htmlComments = `
-    ${getHtmlSubtitle(t('comment'))}
-    <p>Замена микрофонов на типичные обсуждаема. Гитарный комбик ENGL мы везем с собой</p>`;
-
-  const html = `
-      ${htmlGroupInfo}
-      ${htmlAudioSystem}
-      ${htmlMonitors}
-      ${htmlBackline}
-      ${htmlDrumKit}
-      ${htmlExtras}
-      ${htmlFOH}
-      ${htmlContacts}
-    `;
-
   //
 
   return (
     <div className={'container flex flex-col gap-y-4'}>
       <Card>
-        <div ref={targetRef}>
-          {/*<link rel="stylesheet" href={'/styles/print-stylest.css'} />*/}
-          <div dangerouslySetInnerHTML={{ __html: html }} />
+        {groupInfo.logoUrl && <Image src={groupInfo.logoUrl} alt={groupInfo.name ?? ''} />}
+        <TypographyH2>{groupInfo.name}</TypographyH2>
+      </Card>
 
-          <div style={{ pageBreakAfter: 'always' }}></div>
+      <Card>
+        <TypographyH3>{t('paSystem')}</TypographyH3>
+        <TypographyP>{t('defaultPASystemDescription', { returnObjects: true })}</TypographyP>
+      </Card>
 
-          <InputList />
+      {!!monitorsWithMusicians?.length && (
+        <Card>
+          <TypographyH3>{t('monitorLines')}</TypographyH3>
+          <TypographyList items={monitorsList} ordered />
+        </Card>
+      )}
 
-          <div dangerouslySetInnerHTML={{ __html: htmlComments }} />
+      <EquipmentSection title={t('backline')} tags={[tags.backline]} excludeTags={[tags.extra]} />
+      {/*<li>Басовый комбик Gallien-Krueger, Ampeq, Hartke</li>*/}
+      {/*<li>Гитарный комбик ENGL</li>*/}
+
+      <EquipmentSection title={t('drumKit')} tags={[tags.drumkit]} excludeTags={[tags.extra]} />
+
+      <EquipmentSection title={t('extras')} tags={[tags.extra]} />
+
+      <EquipmentSection title={t('foh')} tags={[tags.foh]} />
+
+      {/* TODO: refactor with FOH page*/}
+      <Card>
+        <TypographyH3 className={'text-center'}>{t('inputList')}</TypographyH3>
+
+        <InputList />
+      </Card>
+
+      <Card>
+        <TypographyH3>{t('contacts')}</TypographyH3>
+
+        <div className={'flex *:basis-1/2'}>
+          <div className={'flex flex-col'}>
+            {soundEngineers.map((soundEngineer, index) => (
+              <ContactCard key={index} title={t('soundEngineer')} member={soundEngineer} />
+            ))}
+          </div>
+
+          <div className={'flex flex-col'}>
+            {managers.map((manager, index) => (
+              <ContactCard key={index} title={t('manager')} member={manager} />
+            ))}
+          </div>
         </div>
+      </Card>
+
+      <Card>
+        <TypographyH3>{t('comment')}</TypographyH3>
+
+        <TypographyP>
+          Замена микрофонов на типичные обсуждаема. Гитарный комбик ENGL мы везем с собой
+        </TypographyP>
       </Card>
 
       <Card>

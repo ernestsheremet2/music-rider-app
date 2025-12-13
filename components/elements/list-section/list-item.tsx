@@ -18,16 +18,12 @@ interface ListItemProps {
   item: ListSectionItem;
   isSelected: boolean;
   onPress: () => void;
-  onDelete: () => void;
-  onMore: () => void;
 }
 
 const ListItem: FC<ListItemProps> = ({
   item,
   isSelected,
   onPress,
-  onDelete,
-  onMore,
 }): JSX.Element => {
   const { t } = useI18n();
 
@@ -88,41 +84,41 @@ const ListItem: FC<ListItemProps> = ({
       </div>
 
       {/* Actions dropdown */}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8 w-8 p-0 ml-2"
-            onClick={e => {
-              e.stopPropagation();
-            }}
-          >
-            <MoreHorizontal className="w-4 h-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem
-            onClick={e => {
-              e.stopPropagation();
-              onMore();
-            }}
-          >
-            <MoreHorizontal className="w-4 h-4 mr-2" />
-            {t('common.edit')}
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={e => {
-              e.stopPropagation();
-              onDelete();
-            }}
-            className="text-destructive focus:text-destructive"
-          >
-            <Trash2 className="w-4 h-4 mr-2" />
-            {t('common.delete')}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {/*<DropdownMenu>*/}
+      {/*  <DropdownMenuTrigger asChild>*/}
+      {/*    <Button*/}
+      {/*      variant="ghost"*/}
+      {/*      size="sm"*/}
+      {/*      className="h-8 w-8 p-0 ml-2"*/}
+      {/*      onClick={e => {*/}
+      {/*        e.stopPropagation();*/}
+      {/*      }}*/}
+      {/*    >*/}
+      {/*      <MoreHorizontal className="w-4 h-4" />*/}
+      {/*    </Button>*/}
+      {/*  </DropdownMenuTrigger>*/}
+      {/*  <DropdownMenuContent align="end">*/}
+      {/*    <DropdownMenuItem*/}
+      {/*      onClick={e => {*/}
+      {/*        e.stopPropagation();*/}
+      {/*        onMore();*/}
+      {/*      }}*/}
+      {/*    >*/}
+      {/*      <MoreHorizontal className="w-4 h-4 mr-2" />*/}
+      {/*      {t('common.edit')}*/}
+      {/*    </DropdownMenuItem>*/}
+      {/*    <DropdownMenuItem*/}
+      {/*      onClick={e => {*/}
+      {/*        e.stopPropagation();*/}
+      {/*        onDelete();*/}
+      {/*      }}*/}
+      {/*      className="text-destructive focus:text-destructive"*/}
+      {/*    >*/}
+      {/*      <Trash2 className="w-4 h-4 mr-2" />*/}
+      {/*      {t('common.delete')}*/}
+      {/*    </DropdownMenuItem>*/}
+      {/*  </DropdownMenuContent>*/}
+      {/*</DropdownMenu>*/}
     </div>
   );
 };

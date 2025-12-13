@@ -22,7 +22,7 @@ export function TypographyH2({ children, className }: TypographyProps) {
   return (
     <h2
       className={cn(
-        'scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0',
+        'scroll-m-20 text-3xl font-semibold tracking-tight first:mt-0',
         className,
       )}
     >
@@ -48,7 +48,8 @@ export function TypographyH4({ children, className }: TypographyProps) {
 }
 
 export function TypographyP({ children, className }: TypographyProps) {
-  return <p className={cn('leading-7 [&:not(:first-child)]:mt-6', className)}>{children}</p>;
+  return <p className={cn('leading-7', className)}>{children}</p>;
+  // [&:not(:last-child)]:mb-6
 }
 
 export function TypographyBlockquote({ children, className }: TypographyProps) {
@@ -105,8 +106,8 @@ interface TypographyListProps {
 export function TypographyList({ items, ordered = false }: TypographyListProps) {
   const ListComponent = ordered ? 'ol' : 'ul';
   const listClass = ordered
-    ? 'my-6 ml-6 list-decimal [&>li]:mt-2'
-    : 'my-6 ml-6 list-disc [&>li]:mt-2';
+    ? 'ml-6 list-decimal [&>li]:mt-2'
+    : 'ml-6 list-disc [&>li]:mt-2';
 
   return (
     <ListComponent className={listClass}>

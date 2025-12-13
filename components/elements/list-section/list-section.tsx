@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { ListSectionProps } from '@/types/old_types';
 import { useI18n } from '@/hooks/use-i18n';
 import { Button } from '@/components/ui/button';
@@ -22,33 +22,13 @@ export const ListSection = ({
   selectedIndexes = [],
 }: ListSectionProps) => {
   const { t } = useI18n();
-  // data is readonly - why usestate here
-  const [listData, setListData] = useState(data || []);
-
-  const handleDelete = (index: number) => {
-    const newData = [...listData];
-    newData.splice(index, 1);
-    setListData(newData);
-  };
-
-  const handleMore = (index: number) => {
-    console.log('More action for item:', index);
-  };
 
   const ActionIcon = actionIconMap[actionType];
 
   //
 
-  // data is props - why don't changed state????
-  useEffect(() => {
-    if (!data) return;
-
-    setListData(data);
-  }, [data]);
-
   return (
     <>
-      {/* Header */}
       <div className="flex items-center justify-between mb-4">
         {title && <h3 className="text-lg font-semibold">{title}</h3>}
         <div className="flex-1" />
@@ -65,17 +45,14 @@ export const ListSection = ({
         )}
       </div>
 
-      {/* Content */}
       <div className="flex flex-col gap-y-4 bg-background">
-        {listData.length > 0 ? (
-          listData.map((item, index) => (
+        {!!data?.length ? (
+          data.map((item, index) => (
             <ListItem
               key={item.id || index}
               item={item}
               isSelected={selectedIndexes.includes(index)}
               onPress={() => handlerPressItem?.(index)}
-              onDelete={() => handleDelete(index)}
-              onMore={() => handleMore(index)}
             />
           ))
         ) : (
