@@ -4,22 +4,22 @@ import { generateID } from '@/helpers/bd-helpers';
 export const monitorsInitial: MonitorLine[] = [
   {
     customName: 'Духовые',
-    id: generateID(),
+    id: '1',
     equipmentId: 'mon-floor',
   },
   {
     customName: '',
-    id: generateID(),
+    id: '2',
     equipmentId: 'mon-floor',
   },
   {
     customName: 'Клавишные',
-    id: generateID(),
+    id: '3',
     equipmentId: 'mon-floor',
   },
   {
     customName: '',
-    id: generateID(),
+    id: '4',
     equipmentId: 'mon-inEar',
   },
 ];

@@ -10,6 +10,7 @@ import { useAnimatedTabs } from '@/hooks/animated-tabs/use-animated-tabs';
 
 import EditMemberInfo from '@/components/modals/edit-member/tabs/edit-member-info';
 import { useGetMusicianById } from '@/redux/selectors/musicians-selectors';
+import { GroupMember } from '@/types/old_types';
 
 const ChoiceMemberInstruments = dynamic(
   () => import('@/components/modals/edit-member/tabs/choice-member-instruments'),
@@ -23,14 +24,26 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
     throw new Error('currentMusicianId not defined');
   }
 
-  const { t } = useI18n();
   const currentMusician = useGetMusicianById(currentMusicianId);
 
   if (!currentMusician) {
-    throw new Error(`Musician with id=${currentMusicianId} not found`);
+    return <></>;
+    // throw new Error(`Musician with id=${currentMusicianId} not found`);
   }
 
   //
+
+  return <EditMembersModalAnimatedTabs currentMusician={currentMusician} />;
+};
+
+//
+
+interface EditMembersModalAnimatedTabs {
+  currentMusician: GroupMember;
+}
+
+const EditMembersModalAnimatedTabs = ({ currentMusician }: EditMembersModalAnimatedTabs) => {
+  const { t } = useI18n();
 
   const { setCurrentTabName, animatedTabs } = useAnimatedTabs([
     {
@@ -46,7 +59,7 @@ const EditMemberModal: FC<ModalParams> = ({ entityId: currentMusicianId }): JSX.
       name: 'choice-member-instruments',
       component: () => (
         <ChoiceMemberInstruments
-          currentMusicianId={currentMusicianId}
+          currentMusicianId={currentMusician.id}
           goBack={() => setCurrentTabName('edit-member-info')}
         />
       ),

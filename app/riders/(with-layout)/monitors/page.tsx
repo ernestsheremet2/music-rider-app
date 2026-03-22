@@ -13,12 +13,14 @@ import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { updateModalsSetting } from '@/redux/slices/dynamic-app-state-slice';
 import { ModalNames } from '@/components/modals/entity/type';
 import ContentContainer from '@/components/elements/content-container';
+import { useGetRiderEnhState } from '@/redux/selectors/rider-selectors';
 
 const Page: FC = (): JSX.Element => {
   const { t } = useI18n();
   const dispatch = useDispatch();
+  const riderState = useGetRiderEnhState();
 
-  const { monitorsToListDataAdapter } = adaptersBuilder({ onlyActiveChains: true });
+  const { monitorsToListDataAdapter } = adaptersBuilder({ riderState, onlyActiveChains: true });
 
   const monitors = useGetEnhancedMonitorsState();
   const monitorsListData = monitorsToListDataAdapter(monitors);

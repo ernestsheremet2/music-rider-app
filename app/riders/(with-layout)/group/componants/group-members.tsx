@@ -10,15 +10,17 @@ import { useI18n } from '@/hooks/use-i18n';
 import { updateModalsSetting } from '@/redux/slices/dynamic-app-state-slice';
 import { ModalNames } from '@/components/modals/entity/type';
 import { useCountRender } from '@/hooks/use-count-render';
+import { useGetRiderEnhState } from '@/redux/selectors/rider-selectors';
 
-const GroupMember: FC = (): JSX.Element => {
+const GroupMembers: FC = (): JSX.Element => {
   useCountRender('GroupMember');
 
   const { t } = useI18n();
   const dispatch = useDispatch();
   const musiciansState = useSelector(getMusicians);
 
-  const { musiciansToListDataAdapter } = adaptersBuilder({ onlyActiveChains: true });
+  const riderState = useGetRiderEnhState();
+  const { musiciansToListDataAdapter } = adaptersBuilder({ riderState, onlyActiveChains: true });
   const musiciansListData = musiciansToListDataAdapter(musiciansState);
 
   const handlerAddMember = () => {
@@ -50,4 +52,4 @@ const GroupMember: FC = (): JSX.Element => {
   );
 };
 
-export default GroupMember;
+export default GroupMembers;

@@ -10,9 +10,25 @@ import { useGetRiderEnhState } from '@/redux/selectors/rider-selectors';
 import ChoiceMonitorEquipment from '@/components/modals/edit-monitor/tabs/choice-monitor-equipment';
 import ChoiceMonitorInstruments from '@/components/modals/edit-monitor/tabs/choice-monitor-instruments';
 import ChoiceMonitorMusician from '@/components/modals/edit-monitor/tabs/choice-monitor-musician';
+import { MonitorLine } from '@/types/old_types';
 
 const EditMonitorModal: FC<ModalParams> = ({ entityId: monitorId }): JSX.Element => {
   if (!monitorId) throw new Error('monitorId is not defined');
+
+  const monitorLine = useGetEnhancedMonitorLine(monitorId);
+  if (!monitorLine) {
+    return <></>;
+    // throw new Error('Monitor Line not found');
+  }
+
+  return <EditMonitorModalAnimatedTab monitorLine={monitorLine} />;
+};
+
+interface EditMonitorModalAnimatedTabProps {
+  monitorLine: MonitorLine;
+}
+
+const EditMonitorModalAnimatedTab = ({ monitorLine }: EditMonitorModalAnimatedTabProps) => {
   const { t } = useI18n();
 
   // TODO: refactor with edit-monitor tab
@@ -23,9 +39,6 @@ const EditMonitorModal: FC<ModalParams> = ({ entityId: monitorId }): JSX.Element
     onlyActiveChains: true,
   });
 
-  const monitorLine = useGetEnhancedMonitorLine(monitorId);
-  if (!monitorLine) throw new Error('Monitor Line not found');
-
   const title = generateMonitorTitle(monitorLine);
 
   const { setCurrentTabName, animatedTabs } = useAnimatedTabs([
@@ -33,7 +46,7 @@ const EditMonitorModal: FC<ModalParams> = ({ entityId: monitorId }): JSX.Element
       name: 'edit-monitor',
       component: () => (
         <EditMonitor
-          monitorId={monitorId}
+          monitorId={monitorLine.id}
           handlerEditEquipment={() => setCurrentTabName('choice-monitor-equipment')}
           handlerEditMusicians={() => setCurrentTabName('choice-monitor-musician')}
           handlerEditInstruments={() => setCurrentTabName('choice-monitor-instruments')}
@@ -62,7 +75,7 @@ const EditMonitorModal: FC<ModalParams> = ({ entityId: monitorId }): JSX.Element
       name: 'choice-monitor-musician',
       component: () => (
         <ChoiceMonitorMusician
-          monitorId={monitorId}
+          monitorId={monitorLine.id}
           goBack={() => setCurrentTabName('edit-monitor')}
         />
       ),

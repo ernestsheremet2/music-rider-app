@@ -7,7 +7,7 @@ import FlexSizeWrapper from '@/components/flex-size-wrapper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getGroupInfoState } from '@/redux/selectors/group-info-selectors';
 import { changeGroupName } from '@/redux/slices/group-info-slice';
-import GroupMember from '@/app/riders/(with-layout)/group/componants/group-member';
+import GroupMembers from '@/app/riders/(with-layout)/group/componants/group-members';
 import { Card } from '@/components/ui/card';
 import ContentContainer from '@/components/elements/content-container';
 
@@ -54,7 +54,7 @@ const Page: FC = (): JSX.Element => {
         </FlexSizeWrapper>
       </Card>
 
-      <GroupMember />
+      <GroupMembers />
     </ContentContainer>
   );
 };

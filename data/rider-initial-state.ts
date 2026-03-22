@@ -4,74 +4,70 @@ import { tags } from '@/data/old-structure/tags';
 import { slugs } from '@/data/old-structure/slugs';
 import { generateID } from '@/helpers/bd-helpers';
 import { getEqInBDById } from '@/data/old-structure/main-bd';
-import { monitorsInitial } from '@/data/old-structure/monitors-initial';
 
 // ------- КУБИК_РУБИК - ОБЬЕДЕНИТЕЛЬ ВСЕГО КОНЦЕНТРАТОР ------
 
 export const riderInitialState: RiderChain[] = [
   {
-    id: generateID(),
+    id: 'rider_1',
     musicianIds: ['5'],
     instrument: {
-      id: generateID(),
-      slugs:    [slugs.instrument],
-      tags: 		[tags.instrument],
-      name: 		['Drums'],
-      picture:  icons.drums,
-      count: 		1,
+      id: 'rider_2',
+      slugs: [slugs.instrument],
+      tags: [tags.instrument],
+      name: ['Drums'],
+      picture: icons.drums,
+      count: 1,
     },
-    equipment: {...getEqInBDById('dr-drums'), exceptedTag: tags.drumkit},
+    equipment: { ...getEqInBDById('dr-drums'), exceptedTag: tags.drumkit },
     extensions: [
-      {...getEqInBDById('dr-drumStool'), exceptedTag: tags.drumkit },
-      {...getEqInBDById('dr-drumShield'), exceptedTag: tags.drumkit },
+      { ...getEqInBDById('dr-drumStool'), exceptedTag: tags.drumkit },
+      { ...getEqInBDById('dr-drumShield'), exceptedTag: tags.drumkit },
     ],
     // monitorIds: [
     //   monitorsInitial[0].id
     // ],
     isActive: true,
 
-    nested: [{
-      id: generateID(),
-      instrument: {
-        id: generateID(),
-        slugs: [slugs.instrument],
-        tags: 		[tags.drumkit],
-        name: 		['Kick in'],
-        picture:  icons.drums,
-        count: 		1,
+    nested: [
+      {
+        id: 'rider_3',
+        instrument: {
+          id: 'rider_20',
+          slugs: [slugs.instrument],
+          tags: [tags.drumkit],
+          name: ['Kick in'],
+          picture: icons.drums,
+          count: 1,
+        },
+        microphones: [getEqInBDById('beta91A')],
+        connect: [getEqInBDById('XLR-XLR-3')],
+        equipment: { ...getEqInBDById('dr-Kick'), exceptedTag: tags.drumkit },
+        isActive: true,
       },
-      microphones: [ getEqInBDById('beta91A') ],
-      connect: [ getEqInBDById('XLR-XLR-3') ],
-      equipment: {...getEqInBDById('dr-Kick'), exceptedTag: tags.drumkit},
-      isActive: true,
-    }, {
-      id: generateID(),
-      instrument: {
-        id: generateID(),
-        slugs: [slugs.instrument],
-        tags: [tags.drumkit],
-        name: ['Overheads'],
-        picture: icons.drums,
-        count: 1
+      {
+        id: 'rider_4',
+        instrument: {
+          id: 'rider_21',
+          slugs: [slugs.instrument],
+          tags: [tags.drumkit],
+          name: ['Overheads'],
+          picture: icons.drums,
+          count: 1,
+        },
+        equipment: { ...getEqInBDById('dr-CymStands'), exceptedTag: tags.drumkit },
+        microphones: [getEqInBDById('sm81'), getEqInBDById('sm57')],
+        stands: [getEqInBDById('small stand'), getEqInBDById('high stand')],
+        connect: [getEqInBDById('XLR-XLR-3'), getEqInBDById('XLR-XLR-3')],
+        isActive: true,
       },
-      equipment: {...getEqInBDById('dr-CymStands'), exceptedTag: tags.drumkit},
-      microphones: [ getEqInBDById('sm81'), getEqInBDById('sm57') ],
-      stands: [
-        getEqInBDById('small stand'),
-        getEqInBDById('high stand')
-      ],
-      connect: [
-        getEqInBDById('XLR-XLR-3'),
-        getEqInBDById('XLR-XLR-3')
-      ],
-      isActive: true,
-    }],
+    ],
   },
-{
-    id: generateID(),
+  {
+    id: 'rider_5',
     musicianIds: ['3'],
     instrument: {
-      id: generateID(),
+      id: 'rider_6',
       slugs: [slugs.instrument],
       tags: [tags.instrument],
       name: ['Bass', 'Бас'],
@@ -79,20 +75,19 @@ export const riderInitialState: RiderChain[] = [
       count: 1,
     },
     equipment: { ...getEqInBDById('sel-bass-combo'), exceptedTag: tags.bass_amp },
-    microphones: [ {...getEqInBDById('sel-xlr-out'), exceptedTag: tags.xlr_out} ],
-    connect: [ getEqInBDById('XLR-XLR-3') ],
-    extensions: [
-      {...getEqInBDById('sel-gtr-stand'), exceptedTag: tags.gtr_stand}],
+    microphones: [{ ...getEqInBDById('sel-xlr-out'), exceptedTag: tags.xlr_out }],
+    connect: [getEqInBDById('XLR-XLR-3')],
+    extensions: [{ ...getEqInBDById('sel-gtr-stand'), exceptedTag: tags.gtr_stand }],
     // monitorIds: [
     //   monitorsInitial[1].id
     // ],
     isActive: true,
   },
   {
-    id: generateID(),
+    id: 'rider_7',
     musicianIds: ['2'],
     instrument: {
-      id: generateID(),
+      id: 'rider_8',
       slugs: [slugs.instrument],
       tags: [tags.instrument],
       name: ['El Guitar', 'Электро гитара'],
@@ -100,88 +95,86 @@ export const riderInitialState: RiderChain[] = [
       count: 1,
     },
     equipment: { ...getEqInBDById('sel-gtr-amp'), exceptedTag: tags.gtr_amp },
-    microphones: [ {...getEqInBDById('sm57'), exceptedTag: tags.dynamic} ],
-    connect: [ getEqInBDById('XLR-XLR-3') ],
-    extensions: [
-      {...getEqInBDById('sel-gtr-stand'), exceptedTag: tags.gtr_stand}],
+    microphones: [{ ...getEqInBDById('sm57'), exceptedTag: tags.dynamic }],
+    connect: [getEqInBDById('XLR-XLR-3')],
+    extensions: [{ ...getEqInBDById('sel-gtr-stand'), exceptedTag: tags.gtr_stand }],
     // monitorIds: [
     //   monitorsInitial[2].id
     // ],
     isActive: true,
-  }, {
-    id: generateID(),
+  },
+  {
+    id: 'rider_9',
     musicianIds: ['4'],
     instrument: {
-      id: generateID(),
+      id: 'rider_10',
       slugs: [slugs.instrument],
       tags: [tags.instrument],
       name: ['Keys'],
       picture: icons.keys,
-      count: 1
+      count: 1,
     },
     microphones: [
-      {...getEqInBDById('sel-DI-box'), exceptedTag: tags.di_box},
-      {...getEqInBDById('sel-DI-box'), exceptedTag: tags.di_box},
+      { ...getEqInBDById('sel-DI-box'), exceptedTag: tags.di_box },
+      { ...getEqInBDById('sel-DI-box'), exceptedTag: tags.di_box },
     ],
-    connect: [
-      getEqInBDById('XLR-XLR-3'),
-      getEqInBDById('XLR-XLR-3')
-    ],
-    extensions: [
-      {...getEqInBDById('sel-key-stand'), exceptedTag: tags.key_stand}
-    ],
+    connect: [getEqInBDById('XLR-XLR-3'), getEqInBDById('XLR-XLR-3')],
+    extensions: [{ ...getEqInBDById('sel-key-stand'), exceptedTag: tags.key_stand }],
     // monitorIds: [
     //   monitorsInitial[1].id
     // ],
     isActive: true,
-  }, {
-    id: generateID(),
+  },
+  {
+    id: 'rider_11',
     musicianIds: ['0'],
     instrument: {
-      id: generateID(),
+      id: 'rider_12',
       slugs: [slugs.instrument],
       tags: [tags.vox],
       name: ['Main VOX'],
       picture: icons.vox,
-      count: 1
+      count: 1,
     },
-    microphones: [ getEqInBDById('sm58b') ],
-    stands: [ getEqInBDById('high stand') ],
-    connect: [ getEqInBDById('radio') ],
+    microphones: [getEqInBDById('sm58b')],
+    stands: [getEqInBDById('high stand')],
+    connect: [getEqInBDById('radio')],
     // monitorIds: [
     //   monitorsInitial[2].id,
     //   monitorsInitial[3].id
     // ],
     isActive: true,
-  }, {
-    id: generateID(),
+  },
+  {
+    id: 'rider_13',
     instrument: {
-      id: generateID(),
+      id: 'rider_14',
       slugs: [slugs.instrument],
       tags: [tags.vox],
       name: ['Back(gtr)', 'Бэк-вокал (гитарист)'],
       picture: icons.vox,
       count: 1,
     },
-    microphones: [ getEqInBDById('sm58') ],
-    stands: [ getEqInBDById('high stand') ],
-    connect: [ getEqInBDById('XLR-XLR-3') ],
+    microphones: [getEqInBDById('sm58')],
+    stands: [getEqInBDById('high stand')],
+    connect: [getEqInBDById('XLR-XLR-3')],
     // monitorIds: [
     //   monitorsInitial[3].id
     // ],
     isActive: true,
-  }, {
-    id: generateID(),
+  },
+  {
+    id: 'rider_15',
     musicianIds: ['2'],
     instrument: {
-      id: generateID(),
+      id: 'rider_16',
       slugs: [slugs.instrument],
       tags: [tags.instrument],
       name: ['Kalimba', 'Калимба'],
-      count: 1
+      count: 1,
     },
     // TODO (in Vox mic) - mic by id. If is the same as in Vox - write text about this
-    microphones: [ getEqInBDById('sm58') ],
+    microphones: [getEqInBDById('sm58')],
     // monitorIds: [
     //   monitorsInitial[0].id
     // ],
@@ -190,10 +183,10 @@ export const riderInitialState: RiderChain[] = [
   // TODO mixer in separate named state
   // fix error with deleting sound man
   {
-    id: generateID(),
-    musicianIds: ['2'],
+    id: 'rider_17',
+    musicianIds: [], // exclude 2
     instrument: {
-      id: generateID(),
+      id: 'rider_18',
       slugs: [slugs.instrument],
       tags: [tags.mixer],
       name: ['Mixer'],
